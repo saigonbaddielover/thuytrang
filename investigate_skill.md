@@ -41,12 +41,12 @@
 ## Cấu trúc mỗi thư mục đề
 
 - `de_*/original/` chứa toàn bộ ảnh đề, ảnh lời giải và `giai.md` nguyên bản; giữ bất biến. Bản Markdown gốc được khôi phục đúng byte từ commit `99518f3`.
-- Root của mỗi `de_*/` chỉ có hai file: `de_*.docx` và `giai.md` (working copy). Với 7 đề chưa kiểm chứng, working copy được tạo từ baseline nguyên bản và chưa phải lời giải đã xác nhận. Chỉ sửa working copy, không sửa original.
+- Root của mỗi `de_*/` chỉ có hai file: `de_*.docx` và `giai.md` (working copy). Với 6 đề chưa kiểm chứng, working copy được tạo từ baseline nguyên bản và chưa phải lời giải đã xác nhận. Chỉ sửa working copy, không sửa original.
 - Khi tham chiếu ảnh trong Markdown working copy, sử dụng đường dẫn tương đối `original/<tên ảnh>`. Đọc ảnh gốc trong original, chép bảng tính thành bảng chỉnh sửa được trước khi ghép.
 
 ## Phạm vi hiện tại
 
-Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra và sửa lời giải đề `ktc/de_9212_1`; đã nối lời giải vào DOCX (6 trang: 2 đề + 4 lời giải). 7 đề còn lại chưa được kiểm chứng lại.
+Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra và sửa lời giải đề `ktc/de_9212_1`; đã nối lời giải vào DOCX (6 trang: 2 đề + 4 lời giải). Đã kiểm chứng và ghép lời giải đề 9212.2. Còn 6 đề chưa kiểm chứng lại.
 
 | Thư mục | Ảnh đề trong original/ | Tệp lời giải trong original/ |
 | --- | --- | --- |
@@ -226,3 +226,16 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - Đã sửa cách biểu diễn trong giai.md và DOCX: Câu 1.1 và 1.5 chốt B theo cách hiểu về đơn vị sự nghiệp công lập và nguồn kinh phí; các cách hiểu khác, căn cứ và lưu ý chấm giữ ở mục kiểm chứng phía trên. Câu 1.4 chốt C, ghi bút toán trực tiếp. NV1, NV5, NV7 dùng giả định ngắn ngay cạnh bút toán; bỏ diễn giải về thủ tục Kho bạc ngoài phạm vi NV7. Câu 3 giữ giả định cần thiết, công thức và kết quả đã tính lại.
 - Không thay đổi các kết quả tính toán hay định khoản đã chốt; không sửa ảnh hoặc lời giải nguyên bản. Đây là lượt chuẩn hóa cách trình bày, không phải lượt kiểm chứng lại pháp lý hay đọc lại ảnh gốc.
 - DOCX sau cập nhật có 6 trang (2 đề + 4 lời giải). Hai trang đề khớp pixel với bản tối giản trước cập nhật; 122 dòng lời giải khớp Markdown sau khi bỏ ký hiệu định dạng. Đã render và xem cả 6 trang bằng LibreOffice, chưa kiểm tra Word desktop.
+
+## Kết quả kiểm chứng — Kế toán công, đề 9212.2 — 11/12/2026
+
+- Đọc trực tiếp cả hai ảnh original/1.jpg và original/2.jpg, đối chiếu DOCX; đủ 5 câu trắc nghiệm, 11 nghiệp vụ và Câu 3. Đề ngày 21/09/2025 yêu cầu hệ thống tài khoản TT107; sử dụng TT107 cho bài thi, không áp dụng nhầm TT24 có hiệu lực năm 2025.
+- Câu 1: giữ C, C, A, A, A. TK 152 mục 3.13 ghi vật liệu thừa vào TK 3388; TK 141 mục 3.3–3.4 cho bút toán A. Câu 1.5 không nêu nguồn tạm ứng: nếu là tạm ứng từ dự toán NSNN chưa ghi thu thì phải ghi thêm Nợ 3371/Có 511: 15.000 (B); chọn A với giả định không phát sinh kết chuyển nguồn này. TK 131 và 1383 phân biệt phải thu khách hàng với phí, lệ phí phải thu.
+- NV1: ảnh ghi rõ dùng ngay, vận chuyển chưa trả; TK 614/331: 206.100, không qua TK 152/36632. NV6 chọn thanh toán riêng tiền mua 204.600, còn vận chuyển 1.500 chưa thanh toán; ghi 3373/514 và Có 014 theo thực chi. Nếu thanh toán cả vận chuyển thì thu phí tăng 1.500 và kết quả tăng tương ứng.
+- NV2, NV3, NV5, NV9, NV10 giữ bút toán; tỷ lệ trích theo lương 23,5% và 10,5% theo giả định toàn bộ lương là căn cứ đóng và áp dụng các khoản bảo hiểm/KPCĐ thông thường. NV4 tách tiền mặt 4.200 và chuyển khoản 28.000; giả định 28.000 là chi hoạt động khác nguồn, do câu không xác định rõ nguồn của khoản này; không tự ghi tăng 514/014 cho khoản đó. Nếu cùng nguồn phí được để lại và đủ điều kiện chi, ghi thêm kết chuyển nguồn tương ứng và tính lại kết quả.
+- NV7: giả định TSCĐ hình thành từ phí để lại; ghi giảm 36631 và 214 như bản gốc; chi nhượng bán TK 8111, thu được để lại TK 7111 (không nêu thuế GTGT). TK 3378 dùng trường hợp chênh lệch phải nộp NSNN; TK 018 chỉ áp dụng khoản thu khác thuộc diện báo cáo quyết toán theo MLNS, đề không nêu điều kiện này nên không tự ghi. Nếu thuộc diện đó, theo dõi thu/chi ngoài bảng theo cơ chế áp dụng.
+- NV8 xuất đúng 1.000 kg tồn đầu kỳ đơn giá 63, trị giá 63.000; NV11 nhập lại 30 kg giá 63, trị giá 1.890. Không sử dụng lô 3.000 kg dùng ngay. Tồn cuối 30 kg, 1.890. Câu 3 kết chuyển NVL từ 36632: 71.110 (giả định tồn kho và vật liệu đã xuất 11 tháng từ nguồn phí).
+- Hao mòn: giữ phép tính theo quy ước bài tập 80.000 + 60.000 - 106.000 = 34.000, giả định ô tô đã đưa vào sử dụng, tài sản bán đã nằm trong cơ sở tính hao mòn kỳ trước, không có biến động khác. Có điểm bất nhất tiềm tàng: mức hao mòn năm trước 80.000 nhỏ hơn hao mòn cả năm của thiết bị bán 106.000; không đủ dữ liệu lịch sử tài sản để xác nhận phép tính ngoài quy ước đề. Không sửa dữ kiện đề.
+- Câu 3: TK 614 = 1.010.410; TK 514 = 898.910; riêng hoạt động thu phí thâm hụt 111.500. Kết chuyển thêm TK 611 = 28.000 theo dữ liệu phát sinh, TK 7111 = 250.000 và TK 8111 = 6.000. TK 9111 thâm hụt 139.500, TK 91181 thặng dư 244.000; tổng thặng dư theo dữ liệu và giả định các số dư thu chi không cung cấp bằng 0 là 104.500. Không khẳng định đây là kết quả toàn đơn vị khi thiếu các số dư khác. Chi phí NVL 11 tháng đã nằm trong dư 614, không cộng lại.
+- Căn cứ tra cứu: [TT107 Phụ lục 02, TK 141, 152, 131](https://vbpl.webketoan.vn/topics/Giai_thich_noi_dung_ket_cau_va_phuong_phap_ghi_chep_tai_khoan_ke_toan_Loai_1.htm); [TK 331, 337, 338](https://vbpl.webketoan.vn/topics/Giai_thich_noi_dung_ket_cau_va_phuong_phap_ghi_chep_tai_khoan_ke_toan_Loai_3.htm); [TT107 toàn văn, TK 211, 214, 514, 614, 711, 811, 911, 014, 018](https://luatvietnam.vn/ke-toan/thong-tu-107-2017-tt-btc-bo-tai-chinh-118117-d1.html). Các phương án và lưu ý trên chỉ lưu ở tài liệu kiểm chứng; giai.md là bài làm theo một cách hiểu nhất quán.
+- Đã sửa working giai.md, nối lời giải vào DOCX, kiểm tra 135 dòng lời giải khớp Markdown, 6 trang render (2 đề + 4 lời giải), 2 trang đề khớp pixel với bản trước, không thay đổi original/. Chưa kiểm tra Word desktop.
