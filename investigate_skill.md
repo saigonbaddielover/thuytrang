@@ -318,3 +318,5 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 - Xuất đủ 8 DOCX hoàn chỉnh bằng LibreOffice Writer sang PDF tại root repository, tên ktc_9212_1.pdf, ktc_9212_2.pdf, ktc_10046_1.pdf, ktc_10046_3.pdf, ktc_10046_4.pdf, ttck_3.pdf, ttck_4.pdf, ttck_6.pdf. Giữ cách đặt mã theo thư mục đề.
 - Tổng 40 trang; toàn bộ trang khớp pixel ở 150 dpi và văn bản pdftotext -layout với các PDF QA đã duyệt trước đó. Không thay đổi DOCX, giai.md hoặc original/. PDF là bản xuất để đọc/in; khi chỉnh DOCX cần xuất lại PDF tương ứng.
+
+- Gộp các PDF đã xuất theo môn: ktc.pdf (27 trang, thứ tự 9212.1, 9212.2, 10046.1, 10046.3, 10046.4), ttck.pdf (13 trang, thứ tự 03, 04, 06). Dùng pdfunite, kiểm tra văn bản và từng trang render 150 dpi khớp PDF riêng. Giữ đủ 8 PDF riêng; khi cập nhật đề, xuất lại PDF riêng và gộp lại môn tương ứng.
