@@ -5,10 +5,11 @@
 - **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, xử lý trong lời giải bằng giả định có căn cứ hoặc hướng dẫn chấm phù hợp.
 - **Dùng lời giải đã soạn làm bản gốc.** Khi cần sửa, chỉnh trực tiếp phần sai hoặc bổ sung phần thiếu theo đúng định dạng sẵn có của lời giải đó. Giữ thứ tự câu và nghiệp vụ, cách đánh số, bố cục, cách xuống dòng và cách trình bày công thức, bảng biểu, định khoản Nợ/Có. Giữ nguyên những đoạn đã đúng. Với mẫu `ktc/de_9212_1`, giữ mục `Câu`, nhãn `NV`, các ý `a)`, `b)` và các dòng Nợ/Có theo mẫu tác giả đã dùng.
 - **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
+- **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script ở thư mục gốc và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
 
 ## Phạm vi hiện tại
 
-Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã kiểm tra đề và lời giải `ktc/de_9212_1`, đồng thời dựng và đối chiếu bản Word của hai đề `9212.1` và `9212.2`. Sáu đề còn lại mới được kiểm kê tệp.
+Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra lời giải đề `ktc/de_9212_1`.
 
 | Thư mục | Ảnh đề tìm thấy | Tệp lời giải tìm thấy |
 | --- | --- | --- |
@@ -46,6 +47,11 @@ Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng
 ```powershell
 .\list_exam_files.ps1 | Format-Table -AutoSize
 
+.\export_exam_photo_region.ps1 `
+  -ImagePath .\ktc\de_10046_1\1.jpg `
+  -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
+  -Crop 0,0,963,150 -Scale 2
+
 .\build_exam_docx.ps1 `
   -SpecPath "$env:TEMP\ban-chep.json" `
   -OutputPath .\ktc\de_9212_2\de_9212_2.docx `
@@ -59,6 +65,8 @@ Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng
 ```
 
 `list_exam_files.ps1` liệt kê ảnh đề, tệp lời giải và file Word trong từng thư mục đề. Có thể dùng `-Root` để kiểm kê riêng một môn.
+
+`export_exam_photo_region.ps1` trích và phóng to vùng nhỏ để đọc chữ. Script tự xoay ảnh theo thông tin EXIF trước khi cắt, nên tọa độ `-Crop` lấy theo ảnh hiển thị đúng chiều. Để xem cả ảnh, bỏ `-Crop`. Có thể dùng `-Grayscale` với logo từ ảnh ám màu. Script dựng DOCX dùng cùng thao tác này khi nhúng logo.
 
 `render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
 
@@ -84,9 +92,10 @@ Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi ch�
 ```
 
 - Các thông số lề, khổ giấy và khoảng cách dùng đơn vị point. Có thể ghi đè trong `paper` bằng các trường `width`, `height`, `left`, `right`, `top`, `bottom`, `header` và `footer`. Giá trị mặc định theo mẫu A4 9212.1.
-- `header` và `footer` dùng danh sách khối tương tự `blocks`. Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Đặt hai cột trong `header` để dựng đầu trang như đề 9212.1.
-- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Với logo trích từ ảnh giấy sẫm, có thể thêm `levels: [đen, trắng]` theo thang 0–255 để chỉnh độ tương phản trong Word. Dùng `align`, `line`, `before`, `after`, `size`, `bold` và `italic` để căn từng đoạn. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
-- Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
+- `header` và `footer` dùng danh sách khối tương tự `blocks`. Khi đề có đầu hoặc chân trang riêng ở trang 1, khai báo `firstPage.header` và `firstPage.footer`. Phần bỏ trống trong `firstPage` sẽ để trắng ở trang 1. Ví dụ các đề `ttck` có đầu trang riêng ở trang 1 và chân trang mặc định hiện ở trang 2.
+- Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Có thể dùng `indent` để dịch khung mã đề hoặc thụt dòng phương án. Đoạn văn còn hỗ trợ `firstLineIndent` để căn dòng đầu.
+- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Có thể thêm `grayscale: true` để chuyển logo sang thang xám và `levels: [đen, trắng]` theo thang 0–255 để chỉnh độ tương phản. Dùng `align`, `line`, `before`, `after`, `size`, `bold`, `italic` và `underline` để căn từng đoạn. Đặt `verticalAlign: "subscript"` hoặc `"superscript"` trên một phần tử của `runs` để tạo chỉ số thật trong Word. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
+- Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. Với `-SpecPath`, script còn so văn bản thân đề, đầu trang và chân trang với bản chép JSON. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
 
 ## Kết quả mẫu — Kế toán công, đề 9212.1
 
@@ -149,3 +158,20 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 - [de_9212_2.docx](ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](ktc/de_9212_2/1.jpg) và [ảnh trang 2](ktc/de_9212_2/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
 - Đã so câu hỏi, phương án, số liệu, chỗ xuống dòng, đầu trang và chân trang với ảnh in. Cỡ chữ và lề được căn theo ảnh. Logo lấy từ ảnh trang 2 và tăng độ tương phản trong bản Word.
+
+## Bản Word — Kế toán công, đề 10046.1
+
+- [de_10046_1.docx](ktc/de_10046_1/de_10046_1.docx) có một trang A4. Đã đối chiếu đủ bốn câu, số liệu và hai dòng chân trang với [ảnh đề 10046.1](ktc/de_10046_1/1.jpg). Cỡ chữ và lề được căn theo ảnh.
+- Mép trên ảnh 10046.1 bị cắt. Phần đọc được ghi ngày 04/10/2026, ca 06 và thời gian 90 phút, trùng với đầu trang của [đề 10046.3](ktc/de_10046_3/1.jpg) và [đề 10046.4](ktc/de_10046_4/1.jpg). Dùng đầu trang chung của bộ đề và logo từ ảnh 10046.4 để dựng phần bị khuất.
+
+## Bản Word — Kế toán công, đề 10046.3 và 10046.4
+
+- [de_10046_3.docx](ktc/de_10046_3/de_10046_3.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.3](ktc/de_10046_3/1.jpg). Mép phải ảnh cắt một phần chữ “của” ở dòng hai của Câu 4. Đã khôi phục theo cụm “mức hao mòn năm trước của” in đầy đủ ở đề 10046.4 cùng bộ.
+- [de_10046_4.docx](ktc/de_10046_4/de_10046_4.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.4](ktc/de_10046_4/1.jpg). Mép dưới ảnh cắt chân trang. Dùng đủ hai dòng chân trang cùng mẫu từ ảnh 10046.3.
+- Đã mở lại hai bản Word và đối chiếu câu hỏi, số liệu, chỗ xuống dòng và đầu trang với ảnh của từng đề. Mỗi bản dùng logo trích từ chính ảnh đề đó. Cỡ chữ và lề được căn theo ảnh.
+
+## Bản Word — Thị trường chứng khoán, đề 03, 04 và 06
+
+- [Đề 03](ttck/de_3/de_3.docx), [đề 04](ttck/de_4/de_4.docx) và [đề 06](ttck/de_6/de_6.docx) đều có hai trang A4. Trang 1 kết thúc sau Câu 4. Trang 2 bắt đầu từ Câu 5 và có ghi chú cuối đề. Đã đối chiếu tám câu của từng mã với sáu ảnh nguồn, gồm cả số liệu và các chỉ số dưới của Câu 8. Cỡ chữ và lề được căn theo ảnh.
+- Mép trên [ảnh đề 04](ttck/de_4/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](ttck/de_3/1.jpg) và [đề 06](ttck/de_6/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
+- Giữ nguyên cách đánh phương án D–G ở Câu 4 và chữ “niêm kim” ở Câu 6 của đề 06.

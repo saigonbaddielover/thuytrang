@@ -40,54 +40,21 @@ function Write-PackagePart([string]$partPath, [string]$xml) {
 }
 
 function New-PictureRun($picture, [string]$part) {
-    Add-Type -AssemblyName System.Drawing.Common
     $path = $picture.image
     if (![IO.Path]::IsPathRooted($path)) { $path = Join-Path $specFolder $path }
-    $original = [Drawing.Bitmap]::FromFile($path)
-    $bitmap = $null
-    try {
-        $box = [Drawing.Rectangle]::new(0, 0, $original.Width, $original.Height)
-        if ($picture.crop) {
-            if ($picture.crop.Count -ne 4) { throw 'Image crop must be [x, y, width, height].' }
-            $box = [Drawing.Rectangle]::new([int]$picture.crop[0], [int]$picture.crop[1], [int]$picture.crop[2], [int]$picture.crop[3])
-            if ($box.Width -lt 1 -or $box.Height -lt 1 -or $box.X -lt 0 -or $box.Y -lt 0 -or $box.Right -gt $original.Width -or $box.Bottom -gt $original.Height) {
-                throw "Image crop is outside $path."
-            }
-        }
-        $bitmap = $original.Clone($box, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
-        if ($picture.levels) {
-            if ($picture.levels.Count -ne 2) { throw 'Image levels must be [black, white].' }
-            $black = [double]$picture.levels[0]
-            $white = [double]$picture.levels[1]
-            if ($black -lt 0 -or $white -gt 255 -or $black -ge $white) { throw 'Image levels must be increasing values between 0 and 255.' }
-            $scale = [single](255 / ($white - $black))
-            $offset = [single](-$black / ($white - $black))
-            $matrix = [Drawing.Imaging.ColorMatrix]::new()
-            $matrix.Matrix00 = $matrix.Matrix11 = $matrix.Matrix22 = $scale
-            $matrix.Matrix40 = $matrix.Matrix41 = $matrix.Matrix42 = $offset
-            $attributes = [Drawing.Imaging.ImageAttributes]::new()
-            $graphics = [Drawing.Graphics]::FromImage($bitmap)
-            try {
-                $attributes.SetColorMatrix($matrix)
-                $destination = [Drawing.Rectangle]::new(0, 0, $box.Width, $box.Height)
-                $graphics.DrawImage($original, $destination, $box.X, $box.Y, $box.Width, $box.Height, [Drawing.GraphicsUnit]::Pixel, $attributes)
-            } finally {
-                $graphics.Dispose()
-                $attributes.Dispose()
-            }
-        }
-        $imageId = $pictures.document.Count + $pictures.header1.Count + $pictures.footer1.Count + 1
-        $sizeX = [int](([double]($picture.width ?? 28)) * 12700)
-        $sizeY = [int](([double]($picture.height ?? ($sizeX / 12700 * $box.Height / $box.Width))) * 12700)
-        $mediaFolder = Join-Path $package 'word/media'
-        [void][IO.Directory]::CreateDirectory($mediaFolder)
-        $imageName = "image$imageId.png"
-        $bitmap.Save((Join-Path $mediaFolder $imageName), [Drawing.Imaging.ImageFormat]::Png)
-        $pictures[$part].Add((New-PackageRelationship "rIdImage$imageId" 'image' "media/$imageName"))
-    } finally {
-        if ($null -ne $bitmap) { $bitmap.Dispose() }
-        $original.Dispose()
-    }
+    $imageId = 1
+    foreach ($images in $pictures.Values) { $imageId += $images.Count }
+    $mediaFolder = Join-Path $package 'word/media'
+    [void][IO.Directory]::CreateDirectory($mediaFolder)
+    $imageName = "image$imageId.png"
+    $imageOptions = @{ ImagePath = $path; OutputPath = Join-Path $mediaFolder $imageName }
+    if ($picture.Contains('crop')) { $imageOptions.Crop = $picture.crop }
+    if ($picture.Contains('levels')) { $imageOptions.Levels = $picture.levels }
+    if ($picture.grayscale) { $imageOptions.Grayscale = $true }
+    $asset = & (Join-Path $PSScriptRoot 'export_exam_photo_region.ps1') @imageOptions
+    $sizeX = [int](([double]($picture.width ?? 28)) * 12700)
+    $sizeY = [int](([double]($picture.height ?? ($sizeX / 12700 * $asset.Height / $asset.Width))) * 12700)
+    $pictures[$part].Add((New-PackageRelationship "rIdImage$imageId" 'image' "media/$imageName"))
     $alt = Escape-Xml ($picture.alt ?? 'Exam illustration')
     @"
 <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"
@@ -109,6 +76,12 @@ function New-ExamParagraph($block, [string]$part, [bool]$pageBreak = $false) {
     $line = Measure-Twips ($block.line ?? $spec.lineSpacing ?? 17.85)
     $align = Escape-Xml ($block.align ?? 'left')
     $break = if ($pageBreak) { '<w:pageBreakBefore/>' }
+    $indent = if ($block.indent -or $block.firstLineIndent) {
+        $leftIndent = Measure-Twips ($block.indent ?? 0)
+        $firstIndent = Measure-Twips ($block.firstLineIndent ?? 0)
+        $firstAttribute = if ($firstIndent -lt 0) { 'w:hanging="' + (-$firstIndent) + '"' } else { 'w:firstLine="' + $firstIndent + '"' }
+        '<w:ind w:left="{0}" {1}/>' -f $leftIndent, $firstAttribute
+    }
     $tabs = if ($block.tabs) {
         $stops = foreach ($position in $block.tabs) { '<w:tab w:val="left" w:pos="{0}"/>' -f (Measure-Twips $position) }
         '<w:tabs>' + ($stops -join '') + '</w:tabs>'
@@ -123,21 +96,27 @@ function New-ExamParagraph($block, [string]$part, [bool]$pageBreak = $false) {
             $size = [int]([double]($item.size ?? $defaultSize) * 2)
             $bold = if ($item.bold ?? $block.bold) { '<w:b/>' }
             $italic = if ($item.italic ?? $block.italic) { '<w:i/>' }
+            $underline = if ($item.underline ?? $block.underline) { '<w:u w:val="single"/>' }
+            $script = if ($item.verticalAlign) {
+                if ($item.verticalAlign -cnotin 'subscript', 'superscript') { throw 'verticalAlign must be subscript or superscript.' }
+                '<w:vertAlign w:val="{0}"/>' -f $item.verticalAlign
+            }
             $textRuns = foreach ($token in ([string]$item.text -split '(\r\n|\r|\n|\t)')) {
                 if ($token -eq [string][char]9) { '<w:tab/>' }
                 elseif ($token -match '^[\r\n]+$') { '<w:br/>' }
                 elseif ($token) { '<w:t xml:space="preserve">{0}</w:t>' -f (Escape-Xml $token) }
             }
-            '<w:r><w:rPr>{0}{1}<w:sz w:val="{2}"/><w:szCs w:val="{2}"/></w:rPr>{3}</w:r>' -f $bold, $italic, $size, ($textRuns -join '')
+            '<w:r><w:rPr>{0}{1}<w:sz w:val="{2}"/><w:szCs w:val="{2}"/>{3}{4}</w:rPr>{5}</w:r>' -f $bold, $italic, $size, $underline, $script, ($textRuns -join '')
         }
     }
-    '<w:p><w:pPr>{0}{1}<w:spacing w:before="{2}" w:after="{3}" w:line="{4}" w:lineRule="exact"/><w:jc w:val="{5}"/></w:pPr>{6}</w:p>' -f $break, $tabs, $before, $after, $line, $align, ($runs -join '')
+    '<w:p><w:pPr>{0}{1}<w:spacing w:before="{2}" w:after="{3}" w:line="{4}" w:lineRule="exact"/>{5}<w:jc w:val="{6}"/></w:pPr>{7}</w:p>' -f $break, $tabs, $before, $after, $line, $indent, $align, ($runs -join '')
 }
 
 function New-ExamTable($table, [string]$part) {
     $widths = foreach ($width in $table.widths) { Measure-Twips $width }
     $total = ($widths | Measure-Object -Sum).Sum
-    if ($total -le 0 -or $total -gt $textWidth + 1) { throw "Table in $part must fit within the page margins." }
+    $indent = Measure-Twips ($table.indent ?? 0)
+    if ($total -le 0 -or $indent -lt -$left -or $total + $indent -gt $textWidth + 1) { throw "Table in $part extends beyond the available page width." }
     $borders = if ($table.rule) {
         $edges = if ($table.rule -eq 'grid') { 'top', 'left', 'bottom', 'right', 'insideH', 'insideV' } else { @($table.rule) }
         $lines = foreach ($edge in $edges) {
@@ -159,7 +138,7 @@ function New-ExamTable($table, [string]$part) {
         '<w:tr>' + ($cells -join '') + '</w:tr>'
     }
     @"
-<w:tbl><w:tblPr><w:tblW w:w="$total" w:type="dxa"/><w:jc w:val="left"/>$borders<w:tblLayout w:type="fixed"/>
+<w:tbl><w:tblPr><w:tblW w:w="$total" w:type="dxa"/><w:jc w:val="left"/><w:tblInd w:w="$indent" w:type="dxa"/>$borders<w:tblLayout w:type="fixed"/>
 <w:tblCellMar><w:top w:w="$vertical" w:type="dxa"/><w:left w:w="$horizontal" w:type="dxa"/>
 <w:bottom w:w="$vertical" w:type="dxa"/><w:right w:w="$horizontal" w:type="dxa"/></w:tblCellMar></w:tblPr>
 <w:tblGrid>$($grid -join '')</w:tblGrid>$($rows -join '')</w:tbl>
@@ -238,6 +217,28 @@ pre, code { font-family: Consolas, monospace; font-size: 11pt; }
 "@
 }
 
+function Normalize-PrintText([string]$text) {
+    ($text -replace '[\s\u0001\u0007]+', ' ').Trim()
+}
+
+function Get-ExamSpecText($blocks) {
+    $paragraphs = foreach ($block in $blocks) {
+        if ($block -is [string]) {
+            $block
+        } elseif ($block.rows) {
+            foreach ($row in $block.rows) {
+                foreach ($cell in $row) { Get-ExamSpecText $cell }
+            }
+        } elseif (!$block.image) {
+            $runs = foreach ($run in ($block.runs ?? @(@{ text = $block.text }))) {
+                if ($run -is [string]) { $run } else { $run.text }
+            }
+            $runs -join ''
+        }
+    }
+    Normalize-PrintText ($paragraphs -join ' ')
+}
+
 function Get-WordStoryText($range) {
     # Ignore Word's non-text placeholder for each inline picture.
     $cursor = $range.Start
@@ -251,7 +252,7 @@ function Get-WordStoryText($range) {
     $last = $range.Duplicate
     $last.SetRange($cursor, $range.End)
     [void]$text.Append($last.Text)
-    ($text.ToString() -replace '[\s\u0001\u0007]+', ' ').Trim()
+    Normalize-PrintText ($text.ToString())
 }
 
 function Get-WordPrintInfo($document) {
@@ -310,7 +311,8 @@ try {
         $spec = Get-Content -Raw -Encoding UTF8 -LiteralPath $resolvedSpec | ConvertFrom-Json -AsHashtable -Depth 64
         if (!$spec.pages -or ($spec.pages | Where-Object { !$_.blocks })) { throw 'The spec needs a nonempty blocks list for each page.' }
         $package = Join-Path $working 'package'
-        $pictures = @{ document = [Collections.Generic.List[string]]::new(); header1 = [Collections.Generic.List[string]]::new(); footer1 = [Collections.Generic.List[string]]::new() }
+        $pictures = @{ document = [Collections.Generic.List[string]]::new() }
+        $types = [ordered]@{ document = 'document.main'; styles = 'styles'; settings = 'settings' }
         $paper = $spec.paper ?? @{}
         $width = Measure-Twips ($paper.width ?? 595.3)
         $height = Measure-Twips ($paper.height ?? 841.9)
@@ -325,16 +327,23 @@ try {
         $wordRelationships = [Collections.Generic.List[string]]::new()
         $wordRelationships.Add((New-PackageRelationship 'rIdStyles' 'styles' 'styles.xml'))
         $wordRelationships.Add((New-PackageRelationship 'rIdSettings' 'settings' 'settings.xml'))
-        $sectionRefs = foreach ($side in 'header', 'footer') {
-            if (!$spec[$side]) { continue }
-            $part = $side + '1'
-            $tag = if ($side -eq 'header') { 'hdr' } else { 'ftr' }
-            $blocks = @(New-ExamBlocks $spec[$side] $part)
-            if ($blocks[-1].TrimEnd().EndsWith('</w:tbl>')) { $blocks += New-ExamParagraph @{ line = 1 } $part }
-            Write-PackagePart "word/$part.xml" ('<w:{0} xmlns:w="{1}" xmlns:r="{2}">{3}</w:{0}>' -f $tag, $wordNs, $officeRel, ($blocks -join ''))
-            $wordRelationships.Add((New-PackageRelationship "rId$part" $side "$part.xml"))
-            '<w:{0}Reference w:type="default" r:id="rId{0}1"/>' -f $side
+        $layouts = @(@{ Content = $spec; Type = 'default'; Suffix = 1 })
+        if ($null -ne $spec.firstPage) { $layouts += @{ Content = $spec.firstPage; Type = 'first'; Suffix = 2 } }
+        $sectionRefs = foreach ($layout in $layouts) {
+            foreach ($side in 'header', 'footer') {
+                if (!$layout.Content[$side]) { continue }
+                $part = $side + $layout.Suffix
+                $tag = if ($side -eq 'header') { 'hdr' } else { 'ftr' }
+                $pictures[$part] = [Collections.Generic.List[string]]::new()
+                $types[$part] = $side
+                $blocks = @(New-ExamBlocks $layout.Content[$side] $part)
+                if ($blocks[-1].TrimEnd().EndsWith('</w:tbl>')) { $blocks += New-ExamParagraph @{ line = 1 } $part }
+                Write-PackagePart "word/$part.xml" ('<w:{0} xmlns:w="{1}" xmlns:r="{2}">{3}</w:{0}>' -f $tag, $wordNs, $officeRel, ($blocks -join ''))
+                $wordRelationships.Add((New-PackageRelationship "rId$part" $side "$part.xml"))
+                '<w:{0}Reference w:type="{1}" r:id="rId{2}"/>' -f $side, $layout.Type, $part
+            }
         }
+        $firstPage = if ($null -ne $spec.firstPage) { '<w:titlePg/>' }
         $body = for ($i = 0; $i -lt $spec.pages.Count; $i++) {
             New-ExamBlocks $spec.pages[$i].blocks 'document' ($i -gt 0)
         }
@@ -342,7 +351,7 @@ try {
         $size = [int]([double]($spec.fontSize ?? 13) * 2)
         Write-PackagePart 'word/document.xml' @"
 <w:document xmlns:w="$wordNs" xmlns:r="$officeRel"><w:body>$($body -join '')<w:sectPr>$($sectionRefs -join '')
-<w:pgSz w:w="$width" w:h="$height"$orientation/><w:pgMar w:top="$top" w:right="$right" w:bottom="$bottom" w:left="$left" w:header="$headDistance" w:footer="$footDistance" w:gutter="0"/>
+<w:pgSz w:w="$width" w:h="$height"$orientation/><w:pgMar w:top="$top" w:right="$right" w:bottom="$bottom" w:left="$left" w:header="$headDistance" w:footer="$footDistance" w:gutter="0"/>$firstPage
 </w:sectPr></w:body></w:document>
 "@
         Write-PackagePart 'word/styles.xml' @"
@@ -354,14 +363,11 @@ try {
         Write-PackagePart '_rels/.rels' ('<Relationships xmlns="{0}">{1}</Relationships>' -f $packageRel, (New-PackageRelationship 'rId1' 'officeDocument' 'word/document.xml'))
         $wordRelationships.AddRange($pictures.document)
         Write-PackagePart 'word/_rels/document.xml.rels' ('<Relationships xmlns="{0}">{1}</Relationships>' -f $packageRel, ($wordRelationships -join ''))
-        foreach ($part in 'header1', 'footer1') {
-            if ($pictures[$part].Count) {
+        foreach ($part in $pictures.Keys) {
+            if ($part -ne 'document' -and $pictures[$part].Count) {
                 Write-PackagePart "word/_rels/$part.xml.rels" ('<Relationships xmlns="{0}">{1}</Relationships>' -f $packageRel, ($pictures[$part] -join ''))
             }
         }
-        $types = [ordered]@{ document = 'document.main'; styles = 'styles'; settings = 'settings' }
-        if ($spec.header) { $types.header1 = 'header' }
-        if ($spec.footer) { $types.footer1 = 'footer' }
         $overrides = foreach ($name in $types.Keys) {
             '<Override PartName="/word/{0}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{1}+xml"/>' -f $name, $types[$name]
         }
@@ -412,7 +418,17 @@ try {
         $after.Body -cne $before.Body -or $after.Stories -cne $before.Stories -or $after.MainImages -ne $before.MainImages) {
         throw 'Word format, page breaks, text or images changed during save.'
     }
-    if ($spec -and $after.Pages -ne $spec.pages.Count) { throw "Word rendered $($after.Pages) pages. The spec contains $($spec.pages.Count)." }
+    if ($spec) {
+        if ($after.Pages -ne $spec.pages.Count) { throw "Word rendered $($after.Pages) pages. The spec contains $($spec.pages.Count)." }
+        $bodyBlocks = foreach ($page in $spec.pages) { $page.blocks }
+        if ($after.Body -cne (Get-ExamSpecText $bodyBlocks)) { throw 'The Word body text differs from the spec.' }
+        $stories = $after.Stories | ConvertFrom-Json
+        for ($layoutIndex = 0; $layoutIndex -lt $layouts.Count; $layoutIndex++) {
+            $layout = $layouts[$layoutIndex]
+            if ($stories[2 * $layoutIndex].Text -cne (Get-ExamSpecText $layout.Content.header)) { throw "The $($layout.Type) Word header text differs from the spec." }
+            if ($stories[2 * $layoutIndex + 1].Text -cne (Get-ExamSpecText $layout.Content.footer)) { throw "The $($layout.Type) Word footer text differs from the spec." }
+        }
+    }
     if ($preview) { $doc.ExportAsFixedFormat($checkedPdf, 17) }
     $format = $doc.SaveFormat
     $doc.Close(0)
