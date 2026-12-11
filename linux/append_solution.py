@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import zipfile, re, copy, argparse, tempfile, os
+import zipfile, re, copy, argparse, tempfile, os, subprocess
 from lxml import etree as E
 from pathlib import Path
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -57,6 +57,34 @@ def para(text,size=26,bold=False,italic=False,center=False,keep=False,before=0,a
 # Group lines to keep each debit/credit pair together.
 lines=args.markdown.read_text(encoding='utf-8-sig').splitlines()
 if any('![' in line for line in lines): parser.error('Transcribe image references to editable text/tables before append')
+# Opt-in single-line display math: compile once to editable Word OMML.
+MATH='http://schemas.openxmlformats.org/officeDocument/2006/math'
+math_indices=[i for i,l in enumerate(lines) if re.fullmatch(r'\$\$.+\$\$',l.strip())]
+if any('$$' in l and i not in math_indices for i,l in enumerate(lines)):
+    parser.error('Display math must occupy a single line: $$...$$')
+math_nodes={}
+if math_indices:
+    with tempfile.TemporaryDirectory(prefix='thuytrang-math-') as tmp:
+        src=Path(tmp)/'equations.md'; dest=Path(tmp)/'equations.docx'
+        src.write_text('\n\n'.join(lines[i].strip() for i in math_indices)+'\n',encoding='utf-8')
+        cp=subprocess.run(['pandoc','-f','markdown+tex_math_dollars','-t','docx',str(src),'-o',str(dest)],
+                          capture_output=True,text=True,timeout=90,check=True)
+        if cp.stderr.strip():
+            parser.error('Pandoc equation conversion warning: '+cp.stderr.strip())
+        with zipfile.ZipFile(dest) as z:
+            mx=E.fromstring(z.read('word/document.xml'))
+        nodes=mx.xpath('//m:oMathPara',namespaces={'m':MATH})
+        if len(nodes)!=len(math_indices) or any(not n.xpath('.//m:oMath',namespaces={'m':MATH}) for n in nodes):
+            parser.error('Equation conversion did not preserve all display math blocks')
+        math_nodes=dict(zip(math_indices,nodes))
+def equation(node,keep=False):
+    p=el('p');pr=add(p,'pPr')
+    if keep:add(pr,'keepNext')
+    add(pr,'spacing',before=40,after=80,line=280,lineRule='auto')
+    add(pr,'jc',val='center')
+    rp=add(pr,'rPr');add(rp,'sz',val=26);add(rp,'szCs',val=26)
+    p.append(copy.deepcopy(node));body.append(p)
+
 def table_rows(start):
     rows=[]; j=start
     while j<len(lines) and lines[j].strip().startswith('|'):
@@ -88,17 +116,22 @@ for i,raw in enumerate(lines):
     if i==0:
         para(title,size=32,bold=True,center=True,keep=True,after=140)
         if re.fullmatch(r'Đề\s+\d+[.\d]*',line,re.I): continue
+    if i in math_nodes:
+        nxt=next((j for j in range(i+1,len(lines)) if lines[j].strip()),-1)
+        equation(math_nodes[i],keep=nxt in math_nodes);continue
     if line.startswith('|'):
         rows,skip_until=table_rows(i);table(rows);continue
     if line.startswith('#') and re.match(r'^#{1,6} ',line):
-        para(line.lstrip('#').strip(),size=30,bold=True,keep=True,before=160,after=60);continue
+        level=len(line)-len(line.lstrip('#'))
+        para(line.lstrip('#').strip(),size=30 if level==1 else 28,bold=True,keep=True,before=160 if level==1 else 100,after=60);continue
     if re.match(r'^\*Câu \d+\.\d+\*',line):
         para(line.replace('*',''),bold=True,keep=True,before=100);continue
     if re.match(r'^- .NV\d+.',line):
         para(line.replace(chr(96),''),bold=True,keep=True,before=120);continue
     if re.fullmatch(r'[a-z]\)',line):
         para(line,keep=True);continue
-    para(line,keep=line.startswith('Nợ TK'),italic=line.startswith('(Giả định'))
+    nxt=next((j for j in range(i+1,len(lines)) if lines[j].strip()),-1)
+    para(line,keep=line.startswith('Nợ TK') or (line.endswith(':') and nxt in math_nodes),italic=line.startswith('(Giả định'))
 body.append(new)
 parts['word/document.xml']=xml(x);parts['word/_rels/document.xml.rels']=xml(rels);parts['[Content_Types].xml']=xml(ct)
 # verify exam element bytes, excluding the new section break property.
