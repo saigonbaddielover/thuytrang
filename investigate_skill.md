@@ -26,11 +26,17 @@
 - **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
 - **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script trong `linux/` hoặc `windows/` và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
 
+## Cấu trúc mỗi thư mục đề
+
+- `de_*/original/` chứa toàn bộ ảnh đề, ảnh lời giải và `giai.md` nguyên bản; giữ bất biến. Bản Markdown gốc được khôi phục đúng byte từ commit `99518f3`.
+- Root của mỗi `de_*/` chỉ có hai file: `de_*.docx` và `giai.md` (working copy). Với 7 đề chưa kiểm chứng, working copy được tạo từ baseline nguyên bản và chưa phải lời giải đã xác nhận. Chỉ sửa working copy, không sửa original.
+- Khi tham chiếu ảnh trong Markdown working copy, sử dụng đường dẫn tương đối `original/<tên ảnh>`. Đọc ảnh gốc trong original, chép bảng tính thành bảng chỉnh sửa được trước khi ghép.
+
 ## Phạm vi hiện tại
 
 Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra và sửa lời giải đề `ktc/de_9212_1`; đã nối lời giải vào DOCX (6 trang: 2 đề + 4 lời giải). 7 đề còn lại chưa được kiểm chứng lại.
 
-| Thư mục | Ảnh đề tìm thấy | Tệp lời giải tìm thấy |
+| Thư mục | Ảnh đề trong original/ | Tệp lời giải trong original/ |
 | --- | --- | --- |
 | `ktc/de_9212_1` | `1.jpg`, `2.jpg` | `giai.md` |
 | `ktc/de_9212_2` | `1.jpg`, `2.jpg` | `giai.md` |
@@ -43,7 +49,7 @@ Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề t
 
 ## Các bước cho từng đề
 
-1. Liệt kê tệp trong thư mục đề bằng `rg --files` hoặc `Get-ChildItem -LiteralPath`. Xem `1.jpg`, `2.jpg` theo thứ tự trang. Xác nhận qua tiêu đề, số câu và chỗ nối trang. Nếu chỉ có `1.jpg`, kiểm tra ảnh đã đến hết phần yêu cầu cuối cùng chưa rồi mới kết luận đủ hay thiếu trang.
+1. Liệt kê tệp trong thư mục đề bằng `rg --files` hoặc `Get-ChildItem -LiteralPath`. Xem `original/1.jpg`, `original/2.jpg` theo thứ tự trang. Xác nhận qua tiêu đề, số câu và chỗ nối trang. Nếu chỉ có `1.jpg`, kiểm tra ảnh đã đến hết phần yêu cầu cuối cùng chưa rồi mới kết luận đủ hay thiếu trang.
 2. Mở trực tiếp từng JPG và đọc Markdown bằng `Get-Content -Raw -Encoding UTF8 -LiteralPath <đường-dẫn>`. Phóng to vùng bảng, số liệu nhỏ hoặc chữ nghiêng khi cần. Nếu dùng OCR, đối chiếu kết quả với ảnh, ưu tiên dấu âm, dấu thập phân, phần trăm, đơn vị và số hiệu tài khoản. Ghi vị trí cụ thể của chi tiết chưa đọc chắc.
 3. Lập danh sách câu và ý theo thứ tự đề, kèm trang, dữ kiện, đơn vị và yêu cầu. Ghép từng mục với dòng trong `giai.md` và vùng tương ứng trong ảnh lời giải. Với ảnh bảng tính, đọc cả nhãn hàng/cột, đầu vào, kết quả trung gian và kết quả cuối. Ghi nhận câu thiếu hoặc hai nguồn lời giải mâu thuẫn.
 4. Tự giải từ dữ kiện của đề rồi so với lời giải. Với trắc nghiệm, xét mọi lựa chọn và kiểm tra câu có đúng một đáp án hay không. Với Kế toán công, kiểm tra thời điểm, nguồn kinh phí, thuế, tài khoản Nợ/Có, bút toán ngoài bảng, lô FIFO, hao mòn và kết chuyển. Với `ttck`, kiểm tra mốc thời gian, kỳ tính lãi, quy đổi lãi suất, đơn vị giá, quy tắc làm tròn và số liệu giữa các bảng.
@@ -67,7 +73,7 @@ Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows 
 .\windows\list_exam_files.ps1 | Format-Table -AutoSize
 
 .\windows\export_exam_photo_region.ps1 `
-  -ImagePath .\ktc\de_10046_1\1.jpg `
+  -ImagePath .\ktc\de_10046_1\original\1.jpg `
   -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
   -Crop 0,0,963,150 -Scale 2
 
@@ -89,7 +95,7 @@ Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows 
 
 `render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
 
-Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
+Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](original/giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
 
 Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi chạy script. Mỗi phần tử `pages` là một trang, gồm `blocks` theo thứ tự in. Ví dụ dưới đây minh họa cấu trúc dữ liệu, khi làm thật điền đủ nội dung từ ảnh.
 
@@ -120,8 +126,8 @@ Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi ch�
 
 ### Ảnh và phạm vi đối chiếu
 
-- [Trang 1](ktc/de_9212_1/1.jpg) đọc được tiêu đề, mã đề, Câu 1 và Câu 2 đến NV5. [Trang 2](ktc/de_9212_1/2.jpg) đọc được NV6–NV12, yêu cầu FIFO và toàn bộ Câu 3. Ảnh chụp nghiêng, mép trái sát khung ở một số dòng và chân trang hơi mờ. Đọc được toàn bộ câu hỏi và số liệu cần để giải.
-- [Lời giải Markdown](ktc/de_9212_1/giai.md) có đủ 5 ý trắc nghiệm, 12 nghiệp vụ và phần cuối năm. Đề mẫu có hai JPG và cả hai đều là trang đề.
+- [Trang 1](ktc/de_9212_1/original/1.jpg) đọc được tiêu đề, mã đề, Câu 1 và Câu 2 đến NV5. [Trang 2](ktc/de_9212_1/original/2.jpg) đọc được NV6–NV12, yêu cầu FIFO và toàn bộ Câu 3. Ảnh chụp nghiêng, mép trái sát khung ở một số dòng và chân trang hơi mờ. Đọc được toàn bộ câu hỏi và số liệu cần để giải.
+- [Lời giải Markdown gốc](ktc/de_9212_1/original/giai.md) có đủ 5 ý trắc nghiệm, 12 nghiệp vụ và phần cuối năm. Đề mẫu có hai JPG và cả hai đều là trang đề.
 - Đề ngày 21/09/2025 ghi dùng bảng hệ thống tài khoản theo Thông tư 107. Bài mẫu dùng Thông tư 107 để đối chiếu bút toán theo yêu cầu trên ảnh. Với nghiệp vụ thực tế, Điều 13 Thông tư 24/2024/TT-BTC quy định chế độ mới áp dụng từ năm tài chính 2025. [Phụ lục 02 Thông tư 107](https://luatvietnam.vn/ke-toan/thong-tu-107-2017-tt-btc-bo-tai-chinh-118117-d1.html) · [Điều 13 Thông tư 24](https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-2024-tt-btc-41775-49886?format=pdf#page=25)
 
 ### Bản Word dựng thử
@@ -175,22 +181,22 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 ## Bản Word — Kế toán công, đề 9212.2
 
-- [de_9212_2.docx](ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](ktc/de_9212_2/1.jpg) và [ảnh trang 2](ktc/de_9212_2/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
+- [de_9212_2.docx](ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](ktc/de_9212_2/original/1.jpg) và [ảnh trang 2](ktc/de_9212_2/original/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
 - Đã so câu hỏi, phương án, số liệu, chỗ xuống dòng, đầu trang và chân trang với ảnh in. Cỡ chữ và lề được căn theo ảnh. Logo lấy từ ảnh trang 2 và tăng độ tương phản trong bản Word.
 
 ## Bản Word — Kế toán công, đề 10046.1
 
-- [de_10046_1.docx](ktc/de_10046_1/de_10046_1.docx) có một trang A4. Đã đối chiếu đủ bốn câu, số liệu và hai dòng chân trang với [ảnh đề 10046.1](ktc/de_10046_1/1.jpg). Cỡ chữ và lề được căn theo ảnh.
-- Mép trên ảnh 10046.1 bị cắt. Phần đọc được ghi ngày 04/10/2026, ca 06 và thời gian 90 phút, trùng với đầu trang của [đề 10046.3](ktc/de_10046_3/1.jpg) và [đề 10046.4](ktc/de_10046_4/1.jpg). Dùng đầu trang chung của bộ đề và logo từ ảnh 10046.4 để dựng phần bị khuất.
+- [de_10046_1.docx](ktc/de_10046_1/de_10046_1.docx) có một trang A4. Đã đối chiếu đủ bốn câu, số liệu và hai dòng chân trang với [ảnh đề 10046.1](ktc/de_10046_1/original/1.jpg). Cỡ chữ và lề được căn theo ảnh.
+- Mép trên ảnh 10046.1 bị cắt. Phần đọc được ghi ngày 04/10/2026, ca 06 và thời gian 90 phút, trùng với đầu trang của [đề 10046.3](ktc/de_10046_3/original/1.jpg) và [đề 10046.4](ktc/de_10046_4/original/1.jpg). Dùng đầu trang chung của bộ đề và logo từ ảnh 10046.4 để dựng phần bị khuất.
 
 ## Bản Word — Kế toán công, đề 10046.3 và 10046.4
 
-- [de_10046_3.docx](ktc/de_10046_3/de_10046_3.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.3](ktc/de_10046_3/1.jpg). Mép phải ảnh cắt một phần chữ “của” ở dòng hai của Câu 4. Đã khôi phục theo cụm “mức hao mòn năm trước của” in đầy đủ ở đề 10046.4 cùng bộ.
-- [de_10046_4.docx](ktc/de_10046_4/de_10046_4.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.4](ktc/de_10046_4/1.jpg). Mép dưới ảnh cắt chân trang. Dùng đủ hai dòng chân trang cùng mẫu từ ảnh 10046.3.
+- [de_10046_3.docx](ktc/de_10046_3/de_10046_3.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.3](ktc/de_10046_3/original/1.jpg). Mép phải ảnh cắt một phần chữ “của” ở dòng hai của Câu 4. Đã khôi phục theo cụm “mức hao mòn năm trước của” in đầy đủ ở đề 10046.4 cùng bộ.
+- [de_10046_4.docx](ktc/de_10046_4/de_10046_4.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.4](ktc/de_10046_4/original/1.jpg). Mép dưới ảnh cắt chân trang. Dùng đủ hai dòng chân trang cùng mẫu từ ảnh 10046.3.
 - Đã mở lại hai bản Word và đối chiếu câu hỏi, số liệu, chỗ xuống dòng và đầu trang với ảnh của từng đề. Mỗi bản dùng logo trích từ chính ảnh đề đó. Cỡ chữ và lề được căn theo ảnh.
 
 ## Bản Word — Thị trường chứng khoán, đề 03, 04 và 06
 
 - [Đề 03](ttck/de_3/de_3.docx), [đề 04](ttck/de_4/de_4.docx) và [đề 06](ttck/de_6/de_6.docx) đều có hai trang A4. Trang 1 kết thúc sau Câu 4. Trang 2 bắt đầu từ Câu 5 và có ghi chú cuối đề. Đã đối chiếu tám câu của từng mã với sáu ảnh nguồn, gồm cả số liệu và các chỉ số dưới của Câu 8. Cỡ chữ và lề được căn theo ảnh.
-- Mép trên [ảnh đề 04](ttck/de_4/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](ttck/de_3/1.jpg) và [đề 06](ttck/de_6/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
+- Mép trên [ảnh đề 04](ttck/de_4/original/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](ttck/de_3/original/1.jpg) và [đề 06](ttck/de_6/original/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
 - Giữ nguyên cách đánh phương án D–G ở Câu 4 và chữ “niêm kim” ở Câu 6 của đề 06.

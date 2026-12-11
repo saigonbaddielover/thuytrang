@@ -10,10 +10,12 @@ $examFolders = Get-ChildItem -LiteralPath $rootPath -Directory -Recurse |
 
 foreach ($folder in $examFolders) {
     $files = @(Get-ChildItem -LiteralPath $folder.FullName -File | Sort-Object Name)
+    $sources = @(Get-ChildItem -LiteralPath (Join-Path $folder.FullName "original") -File | Sort-Object Name)
     [pscustomobject]@{
         Exam = [IO.Path]::GetRelativePath($rootPath, $folder.FullName)
-        ExamImages = @($files | Where-Object Name -Match '^\d+\.(jpe?g|png)$' | Sort-Object { [int]$_.BaseName } | Select-Object -ExpandProperty Name)
-        SolutionFiles = @($files | Where-Object { $_.Name -notmatch '^\d+\.' -and $_.Extension -in '.md', '.jpg', '.jpeg', '.png' } | Select-Object -ExpandProperty Name)
+        ExamImages = @($sources | Where-Object Name -Match '^\d+\.(jpe?g|png)$' | Sort-Object { [int]$_.BaseName } | Select-Object -ExpandProperty Name)
+        SolutionFiles = @($sources | Where-Object { $_.Name -notmatch '^\d+\.' -and $_.Extension -in '.md', '.jpg', '.jpeg', '.png' } | Select-Object -ExpandProperty Name)
+        WorkingMarkdown = @($files | Where-Object Extension -eq ".md" | Select-Object -ExpandProperty Name)
         WordFiles = @($files | Where-Object { $_.Extension -in '.doc', '.docx' -and !$_.Name.StartsWith('~$') } | Select-Object -ExpandProperty Name)
     }
 }

@@ -3,9 +3,11 @@
 Ubuntu dependencies: `python3`, `python3-lxml`, `python3-pil`, `pandoc`, `libreoffice-writer`, `poppler-utils` and fonts supporting Vietnamese (Liberation Serif is available). Run from repository root.
 
 - `python3 linux/list_exam_files.py`
-- `python3 linux/export_exam_photo_region.py ktc/de_9212_1/1.jpg /tmp/exam.png --scale 2`
+- `python3 linux/export_exam_photo_region.py ktc/de_9212_1/original/1.jpg /tmp/exam.png --scale 2`
 - `python3 linux/build_exam_docx.py --markdown ktc/de_9212_1/giai.md --output /tmp/giai.docx`
 - `python3 linux/append_solution.py EXAM.docx giai.md --output /tmp/combined.docx --title "LỜI GIẢI – ĐỀ SỐ 9212.1"`
 - `python3 linux/render_exam_preview.py /tmp/combined.docx /tmp/exam-review`
 
 Append uses a separate section and explicit blank headers/footers; existing exam OOXML is preserved. Existing files are not overwritten without `--force`; the combined document must not be used as its own source. Use the exam-only version from Git for re-generation. Always render and compare the original exam pages, then visually inspect solution pages. Use editable Markdown tables for solution images before append; the append script supports rectangular pipe tables and rejects unsupported images rather than omitting them. Pandoc standalone supports Markdown images but does not reproduce the original Windows formatting exactly. Windows JSON layout specification mode has not yet been ported; all eight exam DOCX files already exist. Windows scripts remain available under `windows/`.
+
+Each exam directory contains only the current DOCX and editable working copy giai.md at its root. All source photographs and the immutable original giai.md are stored under original/. The seven unreviewed working copies are not yet validated. Use original/ relative image paths in working Markdown.
