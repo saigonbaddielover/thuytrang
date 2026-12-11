@@ -29,7 +29,7 @@ Nợ TK 214: 50.000
 Có TK 211: 50.000
 Thu tiền thanh lý, đơn vị được phép giữ lại:
 Nợ TK 112: 9.000
-Có TK 711: 9.000
+Có TK 7111: 9.000
 
 - Yêu cầu 2.
 Công thức:
@@ -37,13 +37,14 @@ Hao mòn cuối kỳ = Hao mòn đầu kỳ + Hao mòn trích trong năm - Hao m
 => 900.000 = 500.000 + Hao mòn năm N - 50.000
 Suy ra:
 Hao mòn TSCĐ năm N = 450.000
-Định khoản, nếu TSCĐ thuộc hoạt động sự nghiệp không giao tự chủ:
-Nợ TK 6113: 450.000
+Định khoản hao mòn TSCĐ dùng cho hoạt động sự nghiệp:
+Nợ TK 611: 450.000
 Có TK 214: 450.000
 
 ---
 # Câu 3
 ĐVT: 1.000 đồng.
+Giả định toàn bộ tiền lương là căn cứ trích các khoản theo lương; tiền mặt chi công tác lấy từ dự toán đã rút tạm ứng về quỹ.
 
 - `NV1`:
 Lương phải trả: 750.000
@@ -61,17 +62,22 @@ Có TK 3335: 10.000
 Lương thực trả:
 750.000 - 78.750 - 10.000 = 661.250
 - `NV2`:
-Nợ TK 611: 38.500
+Thu nhập trước thuế TNCN (35.000 là số thực nhận):
+35.000 / (1 - 10%) = 38.888,889
+Thuế TNCN: 38.888,889 x 10% = 3.888,889
+Nợ TK 611: 38.888,889
 Có TK 511: 35.000
-Có TK 3335: 3.500
+Có TK 3335: 3.888,889
 Đồng thời:
 Có TK 008: 35.000
+
 - `NV3`:
 Số ứng trước: 250.000 × 20% = 50.000
 Nợ TK 331: 50.000
-Có TK 1351: 50.000
+Có TK 3378: 50.000
 Đồng thời:
-Có TK 008, chi tiết tạm ứng: 50.000
+Có TK 008211: 50.000
+
 - `NV4`:
 Nợ TK 611: 10.000 x 1,1 = 11.000
 Có TK 511: 11.000
@@ -91,26 +97,26 @@ Nợ TK 332: 255.000
 Có TK 511: 255.000
 Đồng thời:
 Có TK 008: 255.000
-Tổng thuế TNCN phải nộp: 10.000 + 3.500 = 13.500
-Nợ TK 3335: 13.500
-Có TK 511: 13.500
+Tổng thuế TNCN phải nộp: 10.000 + 3.888,889 = 13.888,889
+Nợ TK 3335: 13.888,889
+Có TK 511: 13.888,889
 Đồng thời:
-Có TK 008: 13.500
+Có TK 008: 13.888,889
 - `NV6`:
-Giá trị thiết bị: 
+a) Nhận thiết bị, đưa vào sử dụng:
 Nợ TK 211: 250.000
 Có TK 331: 250.000
-Phần còn phải trả: 250.000 - 50.000 = 200.000
-Nợ TK 331: 200.000
-Có TK 511: 200.000
-Đồng thời:
-Có TK 008, chi tiết thực chi: 200.000
-Thanh toán phần đã tạm ứng đủ điều kiện quyết toán:
-Nợ TK 1351: 50.000
-Có TK 511: 50.000
-Đồng thời chuyển dự toán từ tạm ứng sang thực chi:
-Có TK 008, chi tiết tạm ứng: (50.000)
-Có TK 008, chi tiết thực chi: 50.000
+b) Thanh toán phần còn lại:
+Nợ TK 331: 250.000 - 50.000 = 200.000
+Có TK 36611: 200.000
+Đồng thời Có TK 008212: 200.000
+c) Kết chuyển số đã ứng trước:
+Nợ TK 3378: 50.000
+Có TK 36611: 50.000
+Đồng thời thanh toán tạm ứng tại Kho bạc:
+Có TK 008211: (50.000)
+Có TK 008212: 50.000
+
 - `NV7`:
 Nợ TK 141: 15.000
 Có TK 111: 15.000
@@ -118,33 +124,46 @@ Có TK 111: 15.000
 Nợ TK 611: 16.000
 Có TK 141: 15.000
 Có TK 111: 1.000
+Đồng thời, kết chuyển kinh phí đã sử dụng:
+Nợ TK 3371: 16.000
+Có TK 511: 16.000
+Khi thanh toán tạm ứng tại Kho bạc:
+Có TK 008211: (16.000)
+Có TK 008212: 16.000
 
 ---
 # Câu 4
 ĐVT: 1000đ
+Giả định TSCĐ dùng cho hoạt động thường xuyên hình thành từ nguồn NSNN và kinh phí đã chi đủ điều kiện quyết toán trong năm N.
+
 1. Tính hao mòn TSCĐ năm N
-Hao mòn của TSCĐ hiện có từ năm trước: 165.000
-Thiết bị mua mới ở nghiệp vụ 6 có thời gian sử dụng 10 năm:
-250.000 / 10 = 25.000/năm
-Hao mòn năm N:
-165.000 + 25.000 = 190.000
+Hao mòn tăng trong năm: 250.000 / 10 = 25.000
+Hao mòn năm N: 165.000 + 25.000 = 190.000
 Định khoản:
 Nợ TK 611: 190.000
 Có TK 214: 190.000
-2. Tổng phát sinh TK 611 trong quý 4: 750.000 + 176.250 + 38.500 + 11.000 + 16.000  + 190.000 = 1.181.750
-TK 611 cuối năm: 16.000.000 + 1.181.750 = 17.181.750
-3. Tổng phát sinh TK 511 trong quý 4
-Doanh thu NSNN ghi nhận thêm: 35.000 + 11.000 + 661.250 + 255.000 + 13.500 + 200.000 + 50.000 = 1.225.750
-TK 511 cuối năm: 16.000.000 + 1.225.750 = 17.225.750
+Kết chuyển hao mòn:
+Nợ TK 36611: 190.000
+Có TK 511: 190.000
+
+2. Tổng chi hoạt động
+Phát sinh TK 611 trong quý 4:
+750.000 + 176.250 + 38.888,889 + 11.000 + 16.000 + 190.000 = 1.182.138,889
+TK 611 cuối năm:
+16.000.000 + 1.182.138,889 = 17.182.138,889
+
+3. Tổng thu hoạt động
+Phát sinh TK 511 trong quý 4:
+35.000 + 11.000 + 661.250 + 255.000 + 13.888,889 + 16.000 + 190.000 = 1.182.138,889
+TK 511 cuối năm:
+16.000.000 + 1.182.138,889 = 17.182.138,889
+
 4. Kết chuyển cuối năm
-Kết chuyển doanh thu:
-Nợ TK 511: 17.225.750
-Có TK 911: 17.225.750
-Kết chuyển chi phí:
-Nợ TK 911: 17.181.750
-Có TK 611: 17.181.750
-Chênh lệch thu lớn hơn chi: 17.225.750 - 17.181.750 = 44.000
-Kết chuyển thặng dư:
-Nợ TK 911: 44.000
-Có TK 421: 44.000
-Kết quả hoạt động năm N: thặng dư 44.000 nghìn đồng.
+Kết chuyển thu:
+Nợ TK 511: 17.182.138,889
+Có TK 911: 17.182.138,889
+Kết chuyển chi:
+Nợ TK 911: 17.182.138,889
+Có TK 611: 17.182.138,889
+Kết quả hoạt động năm N: 17.182.138,889 - 17.182.138,889 = 0.
+Thu bằng chi, không phát sinh thặng dư hoặc thâm hụt.
