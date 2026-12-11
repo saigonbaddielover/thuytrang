@@ -18,9 +18,9 @@ Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3
 | `ktc/de_10046_1` | `1.jpg` | `giai.md` |
 | `ktc/de_10046_3` | `1.jpg` | `giai.md`, `giai_3_4.jpg` |
 | `ktc/de_10046_4` | `1.jpg` | `giai.md`, `giai_3_4.jpg` |
-| `ttck/de_3` | `1.jpg`, `2.jpg` | `giai.md`, `sheet_giai_8.jpg` |
-| `ttck/de_4` | `1.jpg`, `2.jpg` | `giai.md`, `shee_giai_7.jpg`, `sheet_giai_8.jpg` |
-| `ttck/de_6` | `1.jpg`, `2.jpg` | `giai.md`, `sheet_giai_8.jpg` |
+| `ttck/de_3` | `1.jpg`, `2.jpg` | `giai.md`, `giai_8.jpg` |
+| `ttck/de_4` | `1.jpg`, `2.jpg` | `giai.md`, `giai_7.jpg`, `giai_8.jpg` |
+| `ttck/de_6` | `1.jpg`, `2.jpg` | `giai.md`, `giai_8.jpg` |
 
 ## Các bước cho từng đề
 
@@ -70,7 +70,7 @@ Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng
 
 `render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
 
-Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](sheet_giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
+Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
 
 Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi chạy script. Mỗi phần tử `pages` là một trang, gồm `blocks` theo thứ tự in. Ví dụ dưới đây minh họa cấu trúc dữ liệu, khi làm thật điền đủ nội dung từ ảnh.
 
