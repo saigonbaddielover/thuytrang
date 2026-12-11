@@ -4,6 +4,7 @@
 
 - **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, xử lý trong lời giải bằng giả định có căn cứ hoặc hướng dẫn chấm phù hợp.
 - **Dùng lời giải đã soạn làm bản gốc.** Khi cần sửa, chỉnh trực tiếp phần sai hoặc bổ sung phần thiếu theo đúng định dạng sẵn có của lời giải đó. Giữ thứ tự câu và nghiệp vụ, cách đánh số, bố cục, cách xuống dòng và cách trình bày công thức, bảng biểu, định khoản Nợ/Có. Giữ nguyên những đoạn đã đúng. Với mẫu `ktc/de_9212_1`, giữ mục `Câu`, nhãn `NV`, các ý `a)`, `b)` và các dòng Nợ/Có theo mẫu tác giả đã dùng.
+- **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
 
 ## Phạm vi hiện tại
 
@@ -28,7 +29,60 @@ Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3
 4. Tự giải từ dữ kiện của đề rồi so với lời giải. Với trắc nghiệm, xét mọi lựa chọn và kiểm tra câu có đúng một đáp án hay không. Với Kế toán công, kiểm tra thời điểm, nguồn kinh phí, thuế, tài khoản Nợ/Có, bút toán ngoài bảng, lô FIFO, hao mòn và kết chuyển. Với `ttck`, kiểm tra mốc thời gian, kỳ tính lãi, quy đổi lãi suất, đơn vị giá, quy tắc làm tròn và số liệu giữa các bảng.
 5. Dùng chế độ kế toán hoặc quy ước ghi trên đề. Khi phải tra cứu, ghi văn bản, phụ lục hoặc điều khoản làm căn cứ. Nếu một nghiệp vụ có nhiều cách hiểu do đề thiếu dữ kiện, ghi cách hiểu dùng để tính, phương án tương ứng và điều kiện chọn phương án đó.
 6. Tính lại tổng bằng máy tính hoặc mã ngắn. So Nợ/Có trong từng bút toán và tính lại các câu sau chịu ảnh hưởng từ số sửa ở câu trước. Với FIFO, kiểm lại cả số lượng và trị giá tồn cuối. Với kết chuyển, kiểm lại tổng thu, tổng chi và chênh lệch.
-7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Việc dựng `.docx` thuộc bước sau khi người dùng yêu cầu. Khi dựng Word, chép nguyên văn đề và dùng ảnh đề làm mẫu cho tiêu đề, lề, cách xếp lựa chọn và ngắt trang. Dùng lời giải đã chốt cùng định dạng sẵn có của lời giải cho tài liệu lời giải.
+7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Khi được yêu cầu dựng đề thành Word, thực hiện các bước dưới đây. Dùng lời giải đã chốt cùng định dạng sẵn có của lời giải cho tài liệu lời giải.
+
+## Dựng đề thi Word `.docx` từ ảnh
+
+1. **Xác định trang đề.** Mở từng ảnh đề theo thứ tự, xác định khổ giấy, mã đề, đầu trang, chân trang, chỗ chuyển trang và câu cuối. Phóng to vùng mờ để đọc từng ký tự. Dùng ảnh lời giải và `giai.md` khi đối chiếu lời giải. Lấy nguyên văn đề và các số liệu từ ảnh đề.
+2. **Chép nội dung thành văn bản chỉnh sửa được.** Chép đủ tiêu đề, lựa chọn trắc nghiệm, dấu câu, cách viết đơn vị, số liệu và ghi chú của đề. Giữ cả cách viết hoặc cách diễn đạt có sẵn. Nếu một ký tự vẫn chưa đọc chắc, ghi vị trí trong kết quả đối chiếu để người dùng xác nhận.
+3. **Dựng bố cục dựa trên trang in.** Căn khổ giấy, lề, phông, cỡ chữ, khoảng cách dòng và vị trí ngắt trang theo từng đề. Dùng đầu trang và chân trang Word cho phần lặp. Dùng tab hoặc bảng không viền cho nội dung xếp cột. Nếu có logo, trích đúng vùng logo từ ảnh nguồn và nhúng vào đầu trang. Các câu hỏi, phương án, bảng và dữ kiện dùng thành phần chỉnh sửa được của Word.
+4. **Lưu ở định dạng Word `.docx`.** Đặt file trong thư mục của đề, chẳng hạn `de_9212_1.docx`. Dùng `build_exam_docx.ps1` với bản chép từ ảnh đề. Khi xuất lời giải, dùng chính file Markdown đã chốt nội dung. Bản trung gian được tạo trong thư mục tạm.
+5. **Kiểm tra chính file `.docx` đã lưu.** Mở lại bằng Word và kiểm tra định dạng, số trang, nội dung từng trang, các số liệu, đầu trang, chân trang và chỗ ngắt. Xuất PDF tạm và xem từng trang để phát hiện chữ bị cắt, dòng xuống sai, trang thừa hoặc thành phần biến mất sau khi lưu. So với ảnh và chỉnh bố cục trước khi giao. Ghi điểm ước lượng như cỡ chữ, lề hoặc chất lượng logo nếu ảnh khiến việc xác định thông số gốc khó chính xác.
+
+### Script dùng lại
+
+Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng PowerShell 7. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
+
+```powershell
+.\list_exam_files.ps1 | Format-Table -AutoSize
+
+.\build_exam_docx.ps1 `
+  -SpecPath .\ktc\de_9212_1\ban-chep.json `
+  -OutputPath .\ktc\de_9212_1\de_9212_1.docx `
+  -PreviewPdf "$env:TEMP\de_9212_1-preview.pdf"
+
+.\build_exam_docx.ps1 `
+  -MarkdownPath .\ktc\de_9212_1\giai.md `
+  -OutputPath .\ktc\de_9212_1\giai.docx
+```
+
+`list_exam_files.ps1` liệt kê ảnh đề, tệp lời giải và file Word trong từng thư mục đề. Có thể dùng `-Root` để kiểm kê riêng một môn.
+
+Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](sheet_giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
+
+Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi chạy script. Mỗi phần tử `pages` là một trang, gồm `blocks` theo thứ tự in. Ví dụ dưới đây minh họa cấu trúc dữ liệu, khi làm thật điền đủ nội dung từ ảnh.
+
+```json
+{
+  "font": "Times New Roman",
+  "fontSize": 13,
+  "lineSpacing": 17.85,
+  "pages": [
+    {"blocks": [
+      {"text": "ĐỀ SỐ 9212.1", "align": "center", "size": 16, "bold": true},
+      {"runs": [{"text": "CÂU 1 ", "bold": true}, "Nội dung theo ảnh đề"],
+       "after": 2},
+      {"text": "A. Phương án A\tB. Phương án B", "tabs": [230]}
+    ]},
+    {"blocks": ["Dòng bắt đầu trang 2 theo ảnh đề"]}
+  ]
+}
+```
+
+- Các thông số lề, khổ giấy và khoảng cách dùng đơn vị point. Có thể ghi đè trong `paper` bằng các trường `width`, `height`, `left`, `right`, `top`, `bottom`, `header` và `footer`. Giá trị mặc định theo mẫu A4 9212.1.
+- `header` và `footer` dùng danh sách khối tương tự `blocks`. Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Đặt hai cột trong `header` để dựng đầu trang như đề 9212.1.
+- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Dùng `align`, `line`, `before`, `after`, `size`, `bold` và `italic` để căn từng đoạn. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
+- Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
 
 ## Kết quả mẫu — Kế toán công, đề 9212.1
 
@@ -37,6 +91,12 @@ Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3
 - [Trang 1](ktc/de_9212_1/1.jpg) đọc được tiêu đề, mã đề, Câu 1 và Câu 2 đến NV5. [Trang 2](ktc/de_9212_1/2.jpg) đọc được NV6–NV12, yêu cầu FIFO và toàn bộ Câu 3. Ảnh chụp nghiêng, mép trái sát khung ở một số dòng và chân trang hơi mờ. Đọc được toàn bộ câu hỏi và số liệu cần để giải.
 - [Lời giải Markdown](ktc/de_9212_1/giai.md) có đủ 5 ý trắc nghiệm, 12 nghiệp vụ và phần cuối năm. Đề mẫu có hai JPG và cả hai đều là trang đề.
 - Đề ngày 21/09/2025 ghi dùng bảng hệ thống tài khoản theo Thông tư 107. Bài mẫu dùng Thông tư 107 để đối chiếu bút toán theo yêu cầu trên ảnh. Với nghiệp vụ thực tế, Điều 13 Thông tư 24/2024/TT-BTC quy định chế độ mới áp dụng từ năm tài chính 2025. [Phụ lục 02 Thông tư 107](https://luatvietnam.vn/ke-toan/thong-tu-107-2017-tt-btc-bo-tai-chinh-118117-d1.html) · [Điều 13 Thông tư 24](https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-2024-tt-btc-41775-49886?format=pdf#page=25)
+
+### Bản Word dựng thử
+
+- [de_9212_1.docx](ktc/de_9212_1/de_9212_1.docx) là bản dựng từ hai ảnh đề và có hai trang A4. Trang 1 kết thúc sau nghiệp vụ 5. Trang 2 bắt đầu từ nghiệp vụ 6. Nội dung đề chỉnh sửa được trong Word.
+- Bản mẫu dùng Times New Roman 13 pt cho thân đề, ước lượng lề và khoảng cách dòng từ ảnh. Đầu trang dùng bảng hai cột và nhúng logo trích từ ảnh trang 1. Các phương án trắc nghiệm dùng điểm tab. Đường kẻ dưới đầu trang và trên chân trang dùng viền bảng.
+- Mở lại file `.docx` bằng Microsoft Word để xác nhận văn bản đầu trang, thân đề, chân trang và vị trí ngắt trang khớp bản đã đối chiếu với ảnh. Độ nét logo phụ thuộc vùng ảnh nguồn.
 
 ### Câu 1 — Trắc nghiệm
 
