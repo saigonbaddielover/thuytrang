@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+import zipfile, re, copy, argparse, tempfile, os
+from lxml import etree as E
+from pathlib import Path
+W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+P='http://schemas.openxmlformats.org/package/2006/relationships'
+C='http://schemas.openxmlformats.org/package/2006/content-types'
+def q(ns,n):return '{'+ns+'}'+n
+def el(n,**attrs):return E.Element(q(W,n),{q(W,k):str(v) for k,v in attrs.items()})
+def add(parent,n,**attrs):
+    x=el(n,**attrs); parent.append(x);return x
+def xml(x):return E.tostring(x,encoding='UTF-8',xml_declaration=True,standalone=True)
+parser=argparse.ArgumentParser(description='Append editable solution to an exam-only DOCX; preserve original body.')
+parser.add_argument('exam',type=Path)
+parser.add_argument('markdown',type=Path)
+parser.add_argument('--output',required=True,type=Path)
+parser.add_argument('--title')
+parser.add_argument('--force',action='store_true')
+args=parser.parse_args()
+if args.exam.resolve()==args.output.resolve(): parser.error('Use a separate output; verify before replacing the original')
+if args.output.exists() and not args.force: parser.error('Output exists; pass --force')
+title=args.title or 'LỜI GIẢI – '+args.exam.stem.removeprefix('de_').replace('_','.')
+with zipfile.ZipFile(args.exam) as z: parts={n:z.read(n) for n in z.namelist()}
+x=E.fromstring(parts['word/document.xml']); body=x.find(q(W,'body')); sec=body[-1]; assert sec.tag==q(W,'sectPr')
+if any('LỜI GIẢI –' in ''.join(p.itertext()) for p in body.findall(q(W,'p'))): parser.error('Source already contains a solution; use exam-only baseline')
+if any(n.startswith('word/solution-') for n in parts): parser.error('Source already contains a solution section')
+old=copy.deepcopy(sec); body.remove(sec)
+last=body[-1];assert last.tag==q(W,'p')
+pp=last.find(q(W,'pPr'))
+if pp is None:pp=el('pPr');last.insert(0,pp)
+pp.append(old)
+# Separate new section, keep original exam section and explicit blank headers.
+new=el('sectPr')
+rels=E.fromstring(parts['word/_rels/document.xml.rels']); ct=E.fromstring(parts['[Content_Types].xml'])
+for kind,tag in [('header','hdr'),('footer','ftr')]:
+    rid='rIdSolution'+kind.title();name='solution-'+kind+'.xml'
+    E.SubElement(rels,q(P,'Relationship'),Id=rid,Type=R+'/'+kind,Target=name)
+    E.SubElement(ct,q(C,'Override'),PartName='/word/'+name,ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.'+kind+'+xml')
+    blank=E.Element(q(W,tag),nsmap={'w':W});add(blank,'p');parts['word/'+name]=xml(blank)
+    for typ in ('even','default','first'):
+        a=add(new,kind+'Reference',type=typ);a.set(q(R,'id'),rid)
+add(new,'type',val='nextPage');add(new,'pgSz',w=11906,h=16838)
+add(new,'pgMar',top=1100,right=900,bottom=1100,left=900,header=450,footer=450,gutter=0)
+add(new,'cols',space=720)
+def para(text,size=26,bold=False,italic=False,center=False,keep=False,before=0,after=0,parent=None):
+    p=el('p');pr=add(p,'pPr')
+    if keep:add(pr,'keepNext')
+    add(pr,'spacing',before=before,after=after,line=280,lineRule='auto')
+    if center:add(pr,'jc',val='center')
+    run=add(p,'r');rp=add(run,'rPr');add(rp,'rFonts',ascii='Times New Roman',hAnsi='Times New Roman',eastAsia='Times New Roman',cs='Times New Roman')
+    if bold:add(rp,'b')
+    if italic:add(rp,'i')
+    add(rp,'sz',val=size);add(rp,'szCs',val=size);add(rp,'lang',val='vi-VN')
+    tt=add(run,'t');tt.set('{http://www.w3.org/XML/1998/namespace}space','preserve');tt.text=text
+    (body if parent is None else parent).append(p)
+# Group lines to keep each debit/credit pair together.
+lines=args.markdown.read_text(encoding='utf-8-sig').splitlines()
+if any('![' in line for line in lines): parser.error('Transcribe image references to editable text/tables before append')
+def table_rows(start):
+    rows=[]; j=start
+    while j<len(lines) and lines[j].strip().startswith('|'):
+        cells=[c.strip() for c in lines[j].strip().strip('|').split('|')]
+        if not all(re.fullmatch(r':?-{3,}:?',c) for c in cells): rows.append(cells)
+        j+=1
+    if not rows or any(len(r)!=len(rows[0]) for r in rows): parser.error('Invalid rectangular Markdown table')
+    return rows,j
+def table(rows):
+    tbl=el('tbl');pr=add(tbl,'tblPr');add(pr,'tblW',w=0,type='auto')
+    borders=add(pr,'tblBorders')
+    for side in ('top','left','bottom','right','insideH','insideV'):add(borders,side,val='single',sz=4,color='808080')
+    grid=add(tbl,'tblGrid')
+    width=10000//len(rows[0])
+    for _ in rows[0]:add(grid,'gridCol',w=width)
+    for k,row in enumerate(rows):
+        tr=add(tbl,'tr');trpr=add(tr,'trPr');add(trpr,'cantSplit')
+        if k==0:add(trpr,'tblHeader')
+        for cell in row:
+            tc=add(tr,'tc');tcpr=add(tc,'tcPr');add(tcpr,'tcW',w=width,type='dxa')
+            if k==0:add(tcpr,'shd',fill='E7E7E7')
+            para(cell,size=23,bold=k==0,parent=tc)
+    body.append(tbl)
+skip_until=0
+for i,raw in enumerate(lines):
+    if i<skip_until: continue
+    line=raw.strip()
+    if not line or line=='---':continue
+    if i==0:
+        para(title,size=32,bold=True,center=True,keep=True,after=140)
+        if re.fullmatch(r'Đề\s+\d+[.\d]*',line,re.I): continue
+    if line.startswith('|'):
+        rows,skip_until=table_rows(i);table(rows);continue
+    if line.startswith('#') and re.match(r'^#{1,6} ',line):
+        para(line.lstrip('#').strip(),size=30,bold=True,keep=True,before=160,after=60);continue
+    if re.match(r'^\*Câu \d+\.\d+\*',line):
+        para(line.replace('*',''),bold=True,keep=True,before=100);continue
+    if re.match(r'^- .NV\d+.',line):
+        para(line.replace(chr(96),''),bold=True,keep=True,before=120);continue
+    if re.fullmatch(r'[a-z]\)',line):
+        para(line,keep=True);continue
+    para(line,keep=line.startswith('Nợ TK'),italic=line.startswith('(Giả định'))
+body.append(new)
+parts['word/document.xml']=xml(x);parts['word/_rels/document.xml.rels']=xml(rels);parts['[Content_Types].xml']=xml(ct)
+# verify exam element bytes, excluding the new section break property.
+with zipfile.ZipFile(args.exam) as z:base=E.fromstring(z.read('word/document.xml')).find(q(W,'body'))
+pp.remove(old)
+assert len(base)-1==len(list(body)[:len(base)-1])
+assert all(E.tostring(a,method='c14n')==E.tostring(b,method='c14n') for a,b in zip(list(base)[:-1],list(body)[:len(base)-1]))
+args.output.parent.mkdir(parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory(dir=args.output.resolve().parent) as tmp:
+    dest=Path(tmp)/'combined.docx'
+    with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
+        for n,b in parts.items():z.writestr(n,b)
+    dest.replace(args.output)
+print('Original exam body preserved; merged DOCX generated:',args.output)

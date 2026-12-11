@@ -1,3 +1,7 @@
 # Temporary owner files created by Word when a document is open.
 ~$*.doc
 ~$*.docx
+
+# Python and local preview caches
+__pycache__/
+*.pyc

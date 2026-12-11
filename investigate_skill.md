@@ -1,15 +1,34 @@
 # Quy trình kiểm tra ảnh đề thi và lời giải
 
+## Workspace chính và quy trình Linux
+
+- Workspace chính: `/home/manhnd/workspace/thuytrang` (Ubuntu/Mares). Bản trên `masus:D:/workspace/thuytrang` là bản sao cũ, không chỉnh song song. Đã copy cả .git và thay đổi chưa commit. Dùng Git để khôi phục đề-only khi cần tạo lại bản ghép.
+- Script Windows cũ giữ trong `windows/`; script Linux mới trong `linux/`. Xem [linux/README.md](linux/README.md).
+- Dùng Python/Pillow để đọc ảnh gốc (EXIF-aware); lxml/OOXML để ghép lời giải; Pandoc để dựng DOCX độc lập; LibreOffice headless + Poppler để render QA. Không dùng Word COM qua SSH.
+- Quy trình: đọc ảnh và Markdown, tự giải/kiểm tra, sửa giai.md tại chỗ, dựng file ghép trong /tmp, render đề-only và file ghép trong cùng renderer, đối chiếu từng ảnh trang đề bằng cmp/sha256, xem từng trang lời giải, chỉ thay thế file chính khi đạt. Không chạy append lên file đã có lời giải; lấy đề-only từ Git (baseline trước ghép: commit `41152f7`).
+- Markdown bảng phải là bảng pipe hình chữ nhật; ảnh bảng lời giải cần chép thành bảng/chữ chỉnh sửa được trước khi ghép. Không coi việc xuất DOCX thành công là kiểm chứng lời giải. Các giả định và điểm không đọc chắc vẫn phải ghi rõ.
+- Giữ nguyên mã đề, nội dung, header/footer của phần đề. Lời giải bắt đầu tại section mới, header/footer trống. Bản 9212.1 được render 6 trang, phần đề 2 trang giữ nguyên pixel trong LibreOffice; Microsoft Word chưa được kiểm tra.
+
+### Làm remote hiệu quả qua SSH
+
+- Lệnh ngắn: ssh -o BatchMode=yes -o ConnectTimeout=8 masus hostname. Kiểm tra exit code và timeout; Windows dùng PowerShell, không dùng lệnh Linux trực tiếp.
+- Lệnh PowerShell dài: lưu script UTF-8 và truyền bằng SCP hoặc gửi base64 qua stdin cho một PowerShell command ngắn; tránh EncodedCommand quá dài (giới hạn Windows cmd.exe). Không dùng iex cho chuỗi phức tạp; tạo ScriptBlock và gọi bằng &. Dùng $ErrorActionPreference='Stop', log rõ từng bước.
+- Copy repo nhiều file nhỏ: dùng một luồng TAR qua SSH thay vì SCP -r. Ví dụ chạy từ Linux: ssh -o BatchMode=yes masus 'tar.exe -C D:/workspace -cf - thuytrang' > /tmp/thuytrang.tar; kiểm tra tar -tf, giải nén vào thư mục mới, kiểm tra git fsck và git status. Không ghi đè một workspace đang có thay đổi. SCP phù hợp file đơn.
+- Mares exec_session_start/write_stdin có thể dùng với lệnh dài có tiến độ; vẫn có idle TTL/hard TTL. Khi timeout kiểm tra file và process trước khi chạy lại, không tự động lặp lệnh ghi file. Không cần runner riêng cho repo này.
+- Word COM qua SSH non-interactive có thể treo (đã gặp ở bước ghép sau khi tạo được solution.docx); tăng timeout không chữa deadlock. Dùng OOXML + LibreOffice trên Linux; chỉ kiểm tra Word desktop nếu cần. Không kill tiến trình Word không thuộc tác vụ.
+- Khi đồng bộ trở lại Windows, chỉ chuyển file đã QA hoặc dùng Git; kiểm tra thay đổi phía Windows trước khi ghi đè.
+
+
 ## Quy tắc áp dụng cho mọi đề
 
 - **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, xử lý trong lời giải bằng giả định có căn cứ hoặc hướng dẫn chấm phù hợp.
 - **Dùng lời giải đã soạn làm bản gốc.** Khi cần sửa, chỉnh trực tiếp phần sai hoặc bổ sung phần thiếu theo đúng định dạng sẵn có của lời giải đó. Giữ thứ tự câu và nghiệp vụ, cách đánh số, bố cục, cách xuống dòng và cách trình bày công thức, bảng biểu, định khoản Nợ/Có. Giữ nguyên những đoạn đã đúng. Với mẫu `ktc/de_9212_1`, giữ mục `Câu`, nhãn `NV`, các ý `a)`, `b)` và các dòng Nợ/Có theo mẫu tác giả đã dùng.
 - **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
-- **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script ở thư mục gốc và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
+- **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script trong `linux/` hoặc `windows/` và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
 
 ## Phạm vi hiện tại
 
-Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra lời giải đề `ktc/de_9212_1`.
+Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra và sửa lời giải đề `ktc/de_9212_1`; đã nối lời giải vào DOCX (6 trang: 2 đề + 4 lời giải). 7 đề còn lại chưa được kiểm chứng lại.
 
 | Thư mục | Ảnh đề tìm thấy | Tệp lời giải tìm thấy |
 | --- | --- | --- |
@@ -37,29 +56,29 @@ Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3
 1. **Xác định trang đề.** Mở từng ảnh đề theo thứ tự, xác định khổ giấy, mã đề, đầu trang, chân trang, chỗ chuyển trang và câu cuối. Phóng to vùng mờ để đọc từng ký tự. Dùng ảnh lời giải và `giai.md` khi đối chiếu lời giải. Lấy nguyên văn đề và các số liệu từ ảnh đề.
 2. **Chép nội dung thành văn bản chỉnh sửa được.** Chép đủ tiêu đề, lựa chọn trắc nghiệm, dấu câu, cách viết đơn vị, số liệu và ghi chú của đề. Giữ cả cách viết hoặc cách diễn đạt có sẵn. Nếu một ký tự vẫn chưa đọc chắc, ghi vị trí trong kết quả đối chiếu để người dùng xác nhận.
 3. **Dựng bố cục dựa trên trang in.** Căn khổ giấy, lề, phông, cỡ chữ, khoảng cách dòng và vị trí ngắt trang theo từng đề. Dùng đầu trang và chân trang Word cho phần lặp. Dùng tab hoặc bảng không viền cho nội dung xếp cột. Nếu có logo, trích đúng vùng logo từ ảnh nguồn và nhúng vào đầu trang. Các câu hỏi, phương án, bảng và dữ kiện dùng thành phần chỉnh sửa được của Word.
-4. **Lưu ở định dạng Word `.docx`.** Đặt file trong thư mục của đề, chẳng hạn `de_9212_1.docx`. Dùng `build_exam_docx.ps1` với bản chép từ ảnh đề. Khi xuất lời giải, dùng chính file Markdown đã chốt nội dung. Bản trung gian được tạo trong thư mục tạm.
+4. **Lưu ở định dạng Word `.docx`.** Đặt file trong thư mục của đề, chẳng hạn `de_9212_1.docx`. Dùng `windows/build_exam_docx.ps1` với bản chép từ ảnh đề nếu cần dựng lại theo JSON trên Windows; chức năng JSON layout chưa port sang Linux. Khi xuất lời giải, dùng chính file Markdown đã chốt nội dung. Bản trung gian được tạo trong thư mục tạm.
 5. **Kiểm tra chính file `.docx` đã lưu.** Mở lại bằng Word và kiểm tra định dạng, số trang, nội dung từng trang, các số liệu, đầu trang, chân trang và chỗ ngắt. Xuất PDF tạm và xem từng trang để phát hiện chữ bị cắt, dòng xuống sai, trang thừa hoặc thành phần biến mất sau khi lưu. So với ảnh và chỉnh bố cục trước khi giao. Ghi điểm ước lượng như cỡ chữ, lề hoặc chất lượng logo nếu ảnh khiến việc xác định thông số gốc khó chính xác.
 
 ### Script dùng lại
 
-Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng PowerShell 7. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
+Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows bằng PowerShell 7. Workflow mặc định hiện tại là Linux. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
 
 ```powershell
-.\list_exam_files.ps1 | Format-Table -AutoSize
+.\windows\list_exam_files.ps1 | Format-Table -AutoSize
 
-.\export_exam_photo_region.ps1 `
+.\windows\export_exam_photo_region.ps1 `
   -ImagePath .\ktc\de_10046_1\1.jpg `
   -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
   -Crop 0,0,963,150 -Scale 2
 
-.\build_exam_docx.ps1 `
+.\windows\build_exam_docx.ps1 `
   -SpecPath "$env:TEMP\ban-chep.json" `
   -OutputPath .\ktc\de_9212_2\de_9212_2.docx `
   -PreviewPdf "$env:TEMP\de_9212_2-preview.pdf"
 
-.\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
+.\windows\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
 
-.\build_exam_docx.ps1 `
+.\windows\build_exam_docx.ps1 `
   -MarkdownPath .\ktc\de_9212_1\giai.md `
   -OutputPath .\ktc\de_9212_1\giai.docx
 ```
@@ -152,7 +171,7 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 | Kết chuyển chi | 980.000 + 2.200 + 166.400 + 135.500 + 150.000 + 35.250 + 70.500 = **1.539.850** | Nợ 911/Có 611. Dùng số chi điện nước 2.200. Khoản vật liệu đã dùng trong 11 tháng đầu được hiểu là đã nằm trong số dư TK 611 đề cho. |
 | Kết chuyển thâm hụt | 1.539.850 − 1.349.850 = **190.000** | Nợ 421/Có 911. Chiều Nợ/Có trong lời giải khớp, số tiền cần tính lại. |
 
-**Trạng thái đề mẫu.** Đã đối chiếu, `giai.md` hiện là bản gốc. Khi sửa lời giải, áp dụng kết quả trên trực tiếp vào từng mục liên quan và dùng định dạng của bản gốc.
+**Trạng thái đề mẫu.** Đã áp dụng sửa đổi vào `giai.md` và nối lời giải vào `de_9212_1.docx`. Thâm hụt 190.000 nghìn đồng. LibreOffice render 6 trang; hai trang đề khớp pixel với bản đề-only, đã xem preview 6 trang. Chưa kiểm tra Word desktop; lần kiểm chứng kế thừa handoff và bản đề DOCX, chưa đọc lại hai ảnh JPG gốc.
 
 ## Bản Word — Kế toán công, đề 9212.2
 
