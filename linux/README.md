@@ -11,3 +11,11 @@ Ubuntu dependencies: `python3`, `python3-lxml`, `python3-pil`, `pandoc`, `libreo
 Append uses a separate section and explicit blank headers/footers; existing exam OOXML is preserved. Existing files are not overwritten without `--force`; the combined document must not be used as its own source. Use the exam-only version from Git for re-generation. Always render and compare the original exam pages, then visually inspect solution pages. Use editable Markdown tables for solution images before append; the append script supports rectangular pipe tables and rejects unsupported images rather than omitting them. Pandoc standalone supports Markdown images but does not reproduce the original Windows formatting exactly. Windows JSON layout specification mode has not yet been ported; all eight exam DOCX files already exist. Windows scripts remain available under `windows/`.
 
 Each exam directory contains only the current DOCX and editable working copy giai.md at its root. All source photographs and the immutable original giai.md are stored under original/. The seven unreviewed working copies are not yet validated. Use original/ relative image paths in working Markdown.
+
+## Minimal exam layout
+
+Run from repository root; use a temporary output before publishing:
+
+    python3 linux/simplify_exam_docx.py ktc/de_9212_2/de_9212_2.docx --output /tmp/exam-simple.docx --subject "Kế toán công" --code 9212.2 --tt107
+
+This command is for an original-layout DOCX, not an already simplified document. Keep the subject, exam code, exact question text and relevant accounting basis, remove administrative header/footer and let the content reflow. The existing solution section is preserved. Render and verify every page before replacing the working DOCX. When appending a solution, use the simplified exam-only baseline and compare its rendered pages against the combined document. The older printed-layout baseline is available in commit 41152f7.

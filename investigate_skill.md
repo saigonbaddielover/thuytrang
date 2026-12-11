@@ -5,9 +5,9 @@
 - Workspace chính: `/home/manhnd/workspace/thuytrang` (Ubuntu/Mares). Bản trên `masus:D:/workspace/thuytrang` là bản sao cũ, không chỉnh song song. Đã copy cả .git và thay đổi chưa commit. Dùng Git để khôi phục đề-only khi cần tạo lại bản ghép.
 - Script Windows cũ giữ trong `windows/`; script Linux mới trong `linux/`. Xem [linux/README.md](linux/README.md).
 - Dùng Python/Pillow để đọc ảnh gốc (EXIF-aware); lxml/OOXML để ghép lời giải; Pandoc để dựng DOCX độc lập; LibreOffice headless + Poppler để render QA. Không dùng Word COM qua SSH.
-- Quy trình: đọc ảnh và Markdown, tự giải/kiểm tra, sửa giai.md tại chỗ, dựng file ghép trong /tmp, render đề-only và file ghép trong cùng renderer, đối chiếu từng ảnh trang đề bằng cmp/sha256, xem từng trang lời giải, chỉ thay thế file chính khi đạt. Không chạy append lên file đã có lời giải; lấy đề-only từ Git (baseline trước ghép: commit `41152f7`).
+- Quy trình: đọc ảnh và Markdown, tự giải/kiểm tra, sửa giai.md tại chỗ, dựng file ghép trong /tmp, render bản đề tối giản (đề-only) và file ghép trong cùng renderer, đối chiếu từng ảnh trang đề bằng cmp/sha256, xem từng trang lời giải, chỉ thay thế file chính khi đạt. Không chạy append lên file đã có lời giải; lấy đề-only từ Git (baseline đầy đủ trước tối giản: commit `41152f7`; khi tái tạo cần tối giản trước khi ghép).
 - Markdown bảng phải là bảng pipe hình chữ nhật; ảnh bảng lời giải cần chép thành bảng/chữ chỉnh sửa được trước khi ghép. Không coi việc xuất DOCX thành công là kiểm chứng lời giải. Các giả định và điểm không đọc chắc vẫn phải ghi rõ.
-- Giữ nguyên mã đề, nội dung, header/footer của phần đề. Lời giải bắt đầu tại section mới, header/footer trống. Bản 9212.1 được render 6 trang, phần đề 2 trang giữ nguyên pixel trong LibreOffice; Microsoft Word chưa được kiểm tra.
+- Giữ nguyên tên môn, mã đề, nội dung câu hỏi và các điều kiện giải bài. Bỏ logo và header/footer hành chính. Lời giải bắt đầu tại section mới, header/footer trống. Bản 9212.1 được render 6 trang, phần đề 2 trang giữ nguyên pixel trong LibreOffice; Microsoft Word chưa được kiểm tra.
 
 ### Làm remote hiệu quả qua SSH
 
@@ -57,17 +57,18 @@ Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề t
 6. Tính lại tổng bằng máy tính hoặc mã ngắn. So Nợ/Có trong từng bút toán và tính lại các câu sau chịu ảnh hưởng từ số sửa ở câu trước. Với FIFO, kiểm lại cả số lượng và trị giá tồn cuối. Với kết chuyển, kiểm lại tổng thu, tổng chi và chênh lệch.
 7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Khi được yêu cầu dựng đề thành Word, thực hiện các bước dưới đây. Dùng lời giải đã chốt cùng định dạng sẵn có của lời giải cho tài liệu lời giải.
 
-## Dựng đề thi Word `.docx` từ ảnh
+## Dựng đề thi Word tối giản
 
-1. **Xác định trang đề.** Mở từng ảnh đề theo thứ tự, xác định khổ giấy, mã đề, đầu trang, chân trang, chỗ chuyển trang và câu cuối. Phóng to vùng mờ để đọc từng ký tự. Dùng ảnh lời giải và `giai.md` khi đối chiếu lời giải. Lấy nguyên văn đề và các số liệu từ ảnh đề.
-2. **Chép nội dung thành văn bản chỉnh sửa được.** Chép đủ tiêu đề, lựa chọn trắc nghiệm, dấu câu, cách viết đơn vị, số liệu và ghi chú của đề. Giữ cả cách viết hoặc cách diễn đạt có sẵn. Nếu một ký tự vẫn chưa đọc chắc, ghi vị trí trong kết quả đối chiếu để người dùng xác nhận.
-3. **Dựng bố cục dựa trên trang in.** Căn khổ giấy, lề, phông, cỡ chữ, khoảng cách dòng và vị trí ngắt trang theo từng đề. Dùng đầu trang và chân trang Word cho phần lặp. Dùng tab hoặc bảng không viền cho nội dung xếp cột. Nếu có logo, trích đúng vùng logo từ ảnh nguồn và nhúng vào đầu trang. Các câu hỏi, phương án, bảng và dữ kiện dùng thành phần chỉnh sửa được của Word.
-4. **Lưu ở định dạng Word `.docx`.** Đặt file trong thư mục của đề, chẳng hạn `de_9212_1.docx`. Dùng `windows/build_exam_docx.ps1` với bản chép từ ảnh đề nếu cần dựng lại theo JSON trên Windows; chức năng JSON layout chưa port sang Linux. Khi xuất lời giải, dùng chính file Markdown đã chốt nội dung. Bản trung gian được tạo trong thư mục tạm.
-5. **Kiểm tra chính file `.docx` đã lưu.** Mở lại bằng Word và kiểm tra định dạng, số trang, nội dung từng trang, các số liệu, đầu trang, chân trang và chỗ ngắt. Xuất PDF tạm và xem từng trang để phát hiện chữ bị cắt, dòng xuống sai, trang thừa hoặc thành phần biến mất sau khi lưu. So với ảnh và chỉnh bố cục trước khi giao. Ghi điểm ước lượng như cỡ chữ, lề hoặc chất lượng logo nếu ảnh khiến việc xác định thông số gốc khó chính xác.
+1. Đọc đầy đủ ảnh trong original/ theo thứ tự; xác định tên môn, mã đề, câu hỏi, số liệu, phương án, đơn vị và yêu cầu. Không chỉnh sửa đề hoặc dữ liệu gốc. Ghi nhận chi tiết chưa đọc chắc trong tài liệu kiểm chứng.
+2. File DOCX đầu ra chỉ cần tiêu đề MÔN THI, ĐỀ SỐ, nội dung đề và lời giải đã kiểm chứng. Bỏ logo, tên cơ quan/trường/viện, hệ đào tạo, khóa, địa điểm, ngày/ca thi, thời lượng và các hướng dẫn hành chính. Giữ điều kiện ảnh hưởng trực tiếp tới cách giải, như bảng hệ thống tài khoản Thông tư 107 đối với các đề Kế toán công. Ngày thi và thông tin pháp lý vẫn tra từ ảnh original/ khi kiểm chứng.
+3. Dùng bố cục A4, Times New Roman, rõ ràng, gọn; cho phép tự xuống dòng và phân trang. Không cần tái tạo header/footer, khoảng trống hoặc ngắt trang của đề in. Không thay đổi câu hỏi, phương án, số liệu, điểm số, công thức và bảng. Có thể đơn giản hóa bố cục nhưng không được diễn giải lại câu hỏi.
+4. Kiểm chứng lời giải độc lập trước khi sửa giai.md ở root; chỉ đọc bản original/giai.md. Các bảng ảnh lời giải phải chép thành bảng chỉnh sửa được. Khi lời giải đã chốt, dùng linux/append_solution.py ghép vào trang mới của DOCX đề-only đã tối giản. Không ghép lời giải chưa kiểm chứng hoặc ghép lặp.
+5. Render bằng linux/render_exam_preview.py, xem tất cả trang, kiểm tra văn bản/công thức/bảng và ngắt trang. Khi tối giản đề, đối chiếu nội dung câu hỏi trước/sau (không yêu cầu pixel giống bản in). Khi ghép lời giải, đối chiếu pixel với bản đề-only tối giản. Chỉ thay file chính sau QA, cập nhật trạng thái từng đề và Git.
+6. Dùng linux/simplify_exam_docx.py để bỏ phần hành chính từ bản Word đã số hóa. Script Windows JSON dựng theo mẫu in chỉ là phương án cũ, không phải quy chuẩn đầu ra hiện hành.
 
-### Script dùng lại
+### Script dùng lại (Windows, quy trình cũ)
 
-Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows bằng PowerShell 7. Workflow mặc định hiện tại là Linux. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
+Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows bằng PowerShell 7; đây là hướng dẫn lưu lại để tương thích ngược, không dùng làm tiêu chuẩn bố cục hiện hành. Workflow mặc định hiện tại là Linux. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
 
 ```powershell
 .\windows\list_exam_files.ps1 | Format-Table -AutoSize
@@ -200,3 +201,10 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - [Đề 03](ttck/de_3/de_3.docx), [đề 04](ttck/de_4/de_4.docx) và [đề 06](ttck/de_6/de_6.docx) đều có hai trang A4. Trang 1 kết thúc sau Câu 4. Trang 2 bắt đầu từ Câu 5 và có ghi chú cuối đề. Đã đối chiếu tám câu của từng mã với sáu ảnh nguồn, gồm cả số liệu và các chỉ số dưới của Câu 8. Cỡ chữ và lề được căn theo ảnh.
 - Mép trên [ảnh đề 04](ttck/de_4/original/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](ttck/de_3/original/1.jpg) và [đề 06](ttck/de_6/original/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
 - Giữ nguyên cách đánh phương án D–G ở Câu 4 và chữ “niêm kim” ở Câu 6 của đề 06.
+
+## Cập nhật bố cục tối giản — 11/12/2026
+
+- Đã tối giản cả 8 DOCX, bỏ thông tin hành chính và cho phép phân trang tự nhiên. Tiêu đề tên môn và mã đề lấy từ bản DOCX gốc; giữ dòng chế độ tài khoản TT107 trong 5 đề KTC.
+- Đã kiểm tra nội dung từng đoạn câu hỏi trước/sau (chuẩn hóa khoảng trắng), XML lời giải 9212.1 không đổi; render LibreOffice và xem đủ 17 trang.
+- Bản 9212.1 vẫn gồm 2 trang đề và 4 trang lời giải. Các đề còn lại chỉ có phần đề, chưa kiểm chứng lời giải. Bản gốc trong original/ và working giai.md không bị sửa ở bước này.
+- Những ghi nhận về logo, header/footer, pixel và bố cục đề in ở các mục lịch sử phía trên mô tả bản số hóa trước tối giản, không phải yêu cầu hoặc trạng thái bố cục hiện tại.
