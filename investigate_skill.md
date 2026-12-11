@@ -8,7 +8,7 @@
 
 ## Phạm vi hiện tại
 
-Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã đọc và đối chiếu nội dung đề mẫu `ktc/de_9212_1`. Bảy đề sau mới được kiểm kê tệp.
+Thư mục `D:\workspace\thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã kiểm tra đề và lời giải `ktc/de_9212_1`, đồng thời dựng và đối chiếu bản Word của hai đề `9212.1` và `9212.2`. Sáu đề còn lại mới được kiểm kê tệp.
 
 | Thư mục | Ảnh đề tìm thấy | Tệp lời giải tìm thấy |
 | --- | --- | --- |
@@ -47,9 +47,11 @@ Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng
 .\list_exam_files.ps1 | Format-Table -AutoSize
 
 .\build_exam_docx.ps1 `
-  -SpecPath .\ktc\de_9212_1\ban-chep.json `
-  -OutputPath .\ktc\de_9212_1\de_9212_1.docx `
-  -PreviewPdf "$env:TEMP\de_9212_1-preview.pdf"
+  -SpecPath "$env:TEMP\ban-chep.json" `
+  -OutputPath .\ktc\de_9212_2\de_9212_2.docx `
+  -PreviewPdf "$env:TEMP\de_9212_2-preview.pdf"
+
+.\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
 
 .\build_exam_docx.ps1 `
   -MarkdownPath .\ktc\de_9212_1\giai.md `
@@ -57,6 +59,8 @@ Chạy các lệnh dưới đây từ thư mục `D:\workspace\thuytrang` bằng
 ```
 
 `list_exam_files.ps1` liệt kê ảnh đề, tệp lời giải và file Word trong từng thư mục đề. Có thể dùng `-Root` để kiểm kê riêng một môn.
+
+`render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
 
 Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](sheet_giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
 
@@ -81,7 +85,7 @@ Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi ch�
 
 - Các thông số lề, khổ giấy và khoảng cách dùng đơn vị point. Có thể ghi đè trong `paper` bằng các trường `width`, `height`, `left`, `right`, `top`, `bottom`, `header` và `footer`. Giá trị mặc định theo mẫu A4 9212.1.
 - `header` và `footer` dùng danh sách khối tương tự `blocks`. Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Đặt hai cột trong `header` để dựng đầu trang như đề 9212.1.
-- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Dùng `align`, `line`, `before`, `after`, `size`, `bold` và `italic` để căn từng đoạn. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
+- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Với logo trích từ ảnh giấy sẫm, có thể thêm `levels: [đen, trắng]` theo thang 0–255 để chỉnh độ tương phản trong Word. Dùng `align`, `line`, `before`, `after`, `size`, `bold` và `italic` để căn từng đoạn. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
 - Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
 
 ## Kết quả mẫu — Kế toán công, đề 9212.1
@@ -140,3 +144,8 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 | Kết chuyển thâm hụt | 1.539.850 − 1.349.850 = **190.000** | Nợ 421/Có 911. Chiều Nợ/Có trong lời giải khớp, số tiền cần tính lại. |
 
 **Trạng thái đề mẫu.** Đã đối chiếu, `giai.md` hiện là bản gốc. Khi sửa lời giải, áp dụng kết quả trên trực tiếp vào từng mục liên quan và dùng định dạng của bản gốc.
+
+## Bản Word — Kế toán công, đề 9212.2
+
+- [de_9212_2.docx](ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](ktc/de_9212_2/1.jpg) và [ảnh trang 2](ktc/de_9212_2/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
+- Đã so câu hỏi, phương án, số liệu, chỗ xuống dòng, đầu trang và chân trang với ảnh in. Cỡ chữ và lề được căn theo ảnh. Logo lấy từ ảnh trang 2 và tăng độ tương phản trong bản Word.

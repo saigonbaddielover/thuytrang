@@ -55,6 +55,27 @@ function New-PictureRun($picture, [string]$part) {
             }
         }
         $bitmap = $original.Clone($box, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        if ($picture.levels) {
+            if ($picture.levels.Count -ne 2) { throw 'Image levels must be [black, white].' }
+            $black = [double]$picture.levels[0]
+            $white = [double]$picture.levels[1]
+            if ($black -lt 0 -or $white -gt 255 -or $black -ge $white) { throw 'Image levels must be increasing values between 0 and 255.' }
+            $scale = [single](255 / ($white - $black))
+            $offset = [single](-$black / ($white - $black))
+            $matrix = [Drawing.Imaging.ColorMatrix]::new()
+            $matrix.Matrix00 = $matrix.Matrix11 = $matrix.Matrix22 = $scale
+            $matrix.Matrix40 = $matrix.Matrix41 = $matrix.Matrix42 = $offset
+            $attributes = [Drawing.Imaging.ImageAttributes]::new()
+            $graphics = [Drawing.Graphics]::FromImage($bitmap)
+            try {
+                $attributes.SetColorMatrix($matrix)
+                $destination = [Drawing.Rectangle]::new(0, 0, $box.Width, $box.Height)
+                $graphics.DrawImage($original, $destination, $box.X, $box.Y, $box.Width, $box.Height, [Drawing.GraphicsUnit]::Pixel, $attributes)
+            } finally {
+                $graphics.Dispose()
+                $attributes.Dispose()
+            }
+        }
         $imageId = $pictures.document.Count + $pictures.header1.Count + $pictures.footer1.Count + 1
         $sizeX = [int](([double]($picture.width ?? 28)) * 12700)
         $sizeY = [int](([double]($picture.height ?? ($sizeX / 12700 * $box.Height / $box.Width))) * 12700)
