@@ -6,7 +6,7 @@
 - Script Windows cũ giữ trong `windows/`; script Linux mới trong `linux/`. Xem [linux/README.md](linux/README.md).
 - Dùng Python/Pillow để đọc ảnh gốc (EXIF-aware); lxml/OOXML để ghép lời giải; Pandoc để dựng DOCX độc lập; LibreOffice headless + Poppler để render QA. Không dùng Word COM qua SSH.
 - Quy trình: đọc ảnh và Markdown, tự giải/kiểm tra, sửa giai.md tại chỗ, dựng file ghép trong /tmp, render bản đề tối giản (đề-only) và file ghép trong cùng renderer, đối chiếu từng ảnh trang đề bằng cmp/sha256, xem từng trang lời giải, chỉ thay thế file chính khi đạt. Không chạy append lên file đã có lời giải; lấy đề-only từ Git (baseline đầy đủ trước tối giản: commit `41152f7`; khi tái tạo cần tối giản trước khi ghép).
-- Markdown bảng phải là bảng pipe hình chữ nhật; ảnh bảng lời giải cần chép thành bảng/chữ chỉnh sửa được trước khi ghép. Không coi việc xuất DOCX thành công là kiểm chứng lời giải. Các giả định và điểm không đọc chắc vẫn phải ghi rõ.
+- Markdown bảng phải là bảng pipe hình chữ nhật; ảnh bảng lời giải cần chép thành bảng/chữ chỉnh sửa được trước khi ghép. Không coi việc xuất DOCX thành công là kiểm chứng lời giải. Các giả định và điểm không đọc chắc ghi rõ trong tài liệu kiểm chứng; bài làm chỉ ghi giả định ngắn thực sự cần cho kết quả.
 - Giữ nguyên tên môn, mã đề, nội dung câu hỏi và các điều kiện giải bài. Bỏ logo và header/footer hành chính. Lời giải bắt đầu tại section mới, header/footer trống. Bản 9212.1 được render 6 trang, phần đề 2 trang giữ nguyên pixel trong LibreOffice; Microsoft Word chưa được kiểm tra.
 
 ### Làm remote hiệu quả qua SSH
@@ -21,10 +21,22 @@
 
 ## Quy tắc áp dụng cho mọi đề
 
-- **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, xử lý trong lời giải bằng giả định có căn cứ hoặc hướng dẫn chấm phù hợp.
+- **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, chọn một cách hiểu có căn cứ cho bài làm; lưu phân tích các cách hiểu và hướng dẫn chấm trong tài liệu kiểm chứng, không đưa vào bài làm.
 - **Dùng lời giải đã soạn làm bản gốc.** Khi cần sửa, chỉnh trực tiếp phần sai hoặc bổ sung phần thiếu theo đúng định dạng sẵn có của lời giải đó. Giữ thứ tự câu và nghiệp vụ, cách đánh số, bố cục, cách xuống dòng và cách trình bày công thức, bảng biểu, định khoản Nợ/Có. Giữ nguyên những đoạn đã đúng. Với mẫu `ktc/de_9212_1`, giữ mục `Câu`, nhãn `NV`, các ý `a)`, `b)` và các dòng Nợ/Có theo mẫu tác giả đã dùng.
 - **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
 - **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script trong `linux/` hoặc `windows/` và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
+
+## Chuẩn đầu ra lời giải: bài làm hoàn chỉnh để nộp
+
+**Mục tiêu:** giai.md ở root và phần lời giải trong DOCX là bài thi đã làm xong (exam-ready, copy-ready, score-oriented), không phải hướng dẫn cách giải, báo cáo kiểm chứng hay đáp án dành cho giảng viên. Người đọc có thể chép trực tiếp, không cần biên tập lại. Không cam kết điểm số khi đề hoặc thang chấm chưa rõ.
+
+- Giữ đúng cách biểu diễn của tác giả ở original/giai.md: thứ tự câu, nhãn NV, ý a), b), dòng Nợ/Có, công thức và bảng. Chỉ sửa sai, bổ sung ý cần lấy điểm hoặc rút gọn phần thừa.
+- Trắc nghiệm: chốt một đáp án có căn cứ, giải thích trực tiếp và ngắn gọn theo yêu cầu đề. Không ghi "chấp nhận đáp án khác", "khi chấm", phân tích đáp án thay thế hoặc tranh luận về đề.
+- Bài tính: ghi công thức cần thiết, thay số, kết quả, đơn vị. Định khoản: ghi đủ TK Nợ, TK Có, số tiền và bút toán ngoài bảng nếu thuộc nghiệp vụ; không liệt kê nghiệp vụ giả định ngoài phạm vi đề.
+- Giả định thực sự cần thiết: viết một câu ngắn trước phép tính hoặc bút toán tương ứng, chọn một kịch bản nhất quán. Không giấu giả định ảnh hưởng kết quả, nhưng không trình bày dài dòng các kịch bản thay thế.
+- Căn cứ pháp lý: chỉ nhắc ngắn khi cần chứng minh câu trả lời; chi tiết văn bản, mục, điều khoản, liên kết nguồn, lỗi của bản cũ, bất định, phương án khác, lý do sửa và đề xuất hướng dẫn chấm lưu riêng tại investigate_skill.md. Không đưa chúng vào giai.md hay DOCX dưới dạng lời bình của người kiểm chứng.
+- Trước khi xuất Word, đọc lại giai.md dưới góc nhìn thí sinh: mỗi dòng phải là đáp án, lập luận, phép tính, định khoản hoặc dữ kiện cần cho bài làm. Bỏ lời khuyên, lời nhắc biên tập và nhận xét ngoài vai trò thí sinh; không cắt ý giải thích mà đề yêu cầu.
+- Chỉ ghép bản giai.md đã kiểm chứng và đạt chuẩn trên vào DOCX. Giữ nguyên phần đề thi tối giản, bắt đầu lời giải ở trang mới, render và kiểm tra toàn bộ tài liệu.
 
 ## Cấu trúc mỗi thư mục đề
 
@@ -53,9 +65,9 @@ Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề t
 2. Mở trực tiếp từng JPG và đọc Markdown bằng `Get-Content -Raw -Encoding UTF8 -LiteralPath <đường-dẫn>`. Phóng to vùng bảng, số liệu nhỏ hoặc chữ nghiêng khi cần. Nếu dùng OCR, đối chiếu kết quả với ảnh, ưu tiên dấu âm, dấu thập phân, phần trăm, đơn vị và số hiệu tài khoản. Ghi vị trí cụ thể của chi tiết chưa đọc chắc.
 3. Lập danh sách câu và ý theo thứ tự đề, kèm trang, dữ kiện, đơn vị và yêu cầu. Ghép từng mục với dòng trong `giai.md` và vùng tương ứng trong ảnh lời giải. Với ảnh bảng tính, đọc cả nhãn hàng/cột, đầu vào, kết quả trung gian và kết quả cuối. Ghi nhận câu thiếu hoặc hai nguồn lời giải mâu thuẫn.
 4. Tự giải từ dữ kiện của đề rồi so với lời giải. Với trắc nghiệm, xét mọi lựa chọn và kiểm tra câu có đúng một đáp án hay không. Với Kế toán công, kiểm tra thời điểm, nguồn kinh phí, thuế, tài khoản Nợ/Có, bút toán ngoài bảng, lô FIFO, hao mòn và kết chuyển. Với `ttck`, kiểm tra mốc thời gian, kỳ tính lãi, quy đổi lãi suất, đơn vị giá, quy tắc làm tròn và số liệu giữa các bảng.
-5. Dùng chế độ kế toán hoặc quy ước ghi trên đề. Khi phải tra cứu, ghi văn bản, phụ lục hoặc điều khoản làm căn cứ. Nếu một nghiệp vụ có nhiều cách hiểu do đề thiếu dữ kiện, ghi cách hiểu dùng để tính, phương án tương ứng và điều kiện chọn phương án đó.
+5. Dùng chế độ kế toán hoặc quy ước ghi trên đề. Khi phải tra cứu, ghi văn bản, phụ lục hoặc điều khoản làm căn cứ. Nếu một nghiệp vụ có nhiều cách hiểu do đề thiếu dữ kiện, ghi cách hiểu dùng để tính, phương án tương ứng và điều kiện chọn phương án đó trong investigate_skill.md; giai.md chỉ chọn một cách giải, ghi giả định ngắn nếu cần.
 6. Tính lại tổng bằng máy tính hoặc mã ngắn. So Nợ/Có trong từng bút toán và tính lại các câu sau chịu ảnh hưởng từ số sửa ở câu trước. Với FIFO, kiểm lại cả số lượng và trị giá tồn cuối. Với kết chuyển, kiểm lại tổng thu, tổng chi và chênh lệch.
-7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Khi được yêu cầu dựng đề thành Word, thực hiện các bước dưới đây. Dùng lời giải đã chốt cùng định dạng sẵn có của lời giải cho tài liệu lời giải.
+7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Khi được yêu cầu dựng đề thành Word, thực hiện các bước dưới đây. Dùng lời giải đã chốt theo chuẩn bài làm hoàn chỉnh để nộp cho tài liệu lời giải.
 
 ## Dựng đề thi Word tối giản
 
@@ -208,3 +220,9 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - Đã kiểm tra nội dung từng đoạn câu hỏi trước/sau (chuẩn hóa khoảng trắng), XML lời giải 9212.1 không đổi; render LibreOffice và xem đủ 17 trang.
 - Bản 9212.1 vẫn gồm 2 trang đề và 4 trang lời giải. Các đề còn lại chỉ có phần đề, chưa kiểm chứng lời giải. Bản gốc trong original/ và working giai.md không bị sửa ở bước này.
 - Những ghi nhận về logo, header/footer, pixel và bố cục đề in ở các mục lịch sử phía trên mô tả bản số hóa trước tối giản, không phải yêu cầu hoặc trạng thái bố cục hiện tại.
+
+## Chuẩn hóa lời giải 9212.1 thành bài làm để nộp — 11/12/2026
+
+- Đã sửa cách biểu diễn trong giai.md và DOCX: Câu 1.1 và 1.5 chốt B theo cách hiểu về đơn vị sự nghiệp công lập và nguồn kinh phí; các cách hiểu khác, căn cứ và lưu ý chấm giữ ở mục kiểm chứng phía trên. Câu 1.4 chốt C, ghi bút toán trực tiếp. NV1, NV5, NV7 dùng giả định ngắn ngay cạnh bút toán; bỏ diễn giải về thủ tục Kho bạc ngoài phạm vi NV7. Câu 3 giữ giả định cần thiết, công thức và kết quả đã tính lại.
+- Không thay đổi các kết quả tính toán hay định khoản đã chốt; không sửa ảnh hoặc lời giải nguyên bản. Đây là lượt chuẩn hóa cách trình bày, không phải lượt kiểm chứng lại pháp lý hay đọc lại ảnh gốc.
+- DOCX sau cập nhật có 6 trang (2 đề + 4 lời giải). Hai trang đề khớp pixel với bản tối giản trước cập nhật; 122 dòng lời giải khớp Markdown sau khi bỏ ký hiệu định dạng. Đã render và xem cả 6 trang bằng LibreOffice, chưa kiểm tra Word desktop.

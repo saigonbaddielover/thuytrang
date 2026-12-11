@@ -2,8 +2,8 @@
 
 ---
 # Câu 1
-*Câu 1.1*. B (chấp nhận C hoặc D nếu giải thích đúng)
-- Nếu hiểu đơn vị sự nghiệp theo phạm vi đơn vị sự nghiệp công lập, Trường Đại học dân lập Thành Đô là cơ sở giáo dục tư thục nên chọn B. Tuy nhiên, Hội đồng nhân dân các cấp là cơ quan quyền lực nhà nước (C), Tổng cục Thống kê là cơ quan quản lý nhà nước (D), đều không phải đơn vị sự nghiệp công lập. Chấp nhận B, C hoặc D nếu giải thích phù hợp.
+*Câu 1.1*. B
+- Trường Đại học dân lập Thành Đô là cơ sở giáo dục tư thục, không phải đơn vị sự nghiệp công lập.
 
 *Câu 1.2*. B
 - Vì tài khoản 112 phản ánh số hiện có, tình hình biến động tất cả các loại tiền gửi không kỳ hạn của đơn vị gửi tại Ngân hàng, Kho bạc (bao gồm tiền Việt Nam và ngoại tệ).
@@ -12,10 +12,12 @@
 - Khi nhập kho nguyên vật liệu dùng cho hoạt động hành chính sự nghiệp, kế toán phải tính đủ giá mua chưa có thuế, thuế giá trị gia tăng không được khấu trừ, và các chi phí liên quan trực tiếp như vận chuyển. Trong tình huống này: giá mua chưa thuế là 2.000.000, thuế GTGT 200.000 (không được khấu trừ vì dùng cho HCSN), cộng thêm chi phí vận chuyển 10.000. Như vậy, tổng giá trị ghi tăng TK 152 là 2.210.000. 
 
 *Câu 1.4*. C
-- Theo mục 3.2 hướng dẫn TK 155 tại Phụ lục 02 Thông tư 107/2017/TT-BTC, sản phẩm thu được từ hoạt động chuyên môn, nghiên cứu, chế thử, thử nghiệm ghi Nợ TK 155 – Sản phẩm/ Có TK 611 – Chi hoạt động. Có TK 154 áp dụng cho sản phẩm do bộ phận sản xuất tạo ra.
+- Sản phẩm nhập kho từ hoạt động chuyên môn, nghiên cứu, chế thử được ghi giảm chi phí hoạt động:
+Nợ TK 155 – Sản phẩm
+Có TK 611 – Chi hoạt động
 
 *Câu 1.5*. B
-- Nếu hiểu nguồn hình thành là nguồn kinh phí tài trợ thì A, C và D là các nguồn kinh phí, còn B mô tả cách tiếp nhận tài sản. Chọn B theo cách hiểu này. Tuy nhiên, tài sản được tặng cho vẫn là một nhóm khi phân loại theo nguồn gốc hình thành theo khoản 2 Điều 4 Thông tư 23/2023/TT-BTC; cần phân biệt hai cách phân loại khi chấm.
+- NSNN cấp, phí được khấu trừ để lại và Quỹ phúc lợi là các nguồn kinh phí hình thành TSCĐ. Tặng cho là hình thức tiếp nhận TSCĐ, không phải nguồn kinh phí hình thành TSCĐ.
 
 ---
 # Câu 2
@@ -28,10 +30,9 @@ Có TK 36612: 3.000 x 61 x 1,1 = 201.300
 Có TK 111: 1.500
 b) 
 Có TK 008: 201.300
-c) 
+c) Chi phí vận chuyển từ tiền tạm ứng dự toán đã rút về quỹ:
 Nợ TK 3371: 1.500
 Có TK 36612: 1.500
-(Giả định chi phí vận chuyển được chi từ tiền đã tạm ứng dự toán về quỹ.)
 
 - `NV2`: 
 a) 
@@ -57,12 +58,10 @@ Có TK 36611: 550.000
 b)
 Nợ TK 2411: 5.000
 Có TK 111: 5.000
-c)
+c) Chi phí lắp đặt từ tiền tạm ứng dự toán đã rút về quỹ:
 Nợ TK 3371: 5.000
 Có TK 36611: 5.000
-(Giả định chi phí lắp đặt được chi từ tiền đã tạm ứng dự toán về quỹ.)
-d)
-Khi lắp đặt hoàn thành, bàn giao đưa vào sử dụng và quyết toán được duyệt:
+d) TSCĐ hoàn thành, bàn giao đưa vào sử dụng:
 Nợ TK 211: 555.000
 Có TK 2411: 555.000
 
@@ -73,15 +72,13 @@ Nợ TK 611: 166.400
 Có TK 152: 166.400 
 
 - `NV7`:
-Giả định tiền tạm ứng từ dự toán đã được rút về quỹ tiền mặt.
-a)
+a) Mua NVL bằng tiền tạm ứng dự toán đã rút về quỹ:
 Nợ TK 152: 126.000 x 1,1 = 138.600
 Có TK 111: 138.600
 b)
 Nợ TK 3371: 138.600
 Có TK 36612: 138.600
 Đơn giá nhập kho: 138.600/2.000 = 69,3
-Khi thanh toán tạm ứng với Kho bạc, ghi Có TK 008211 âm và Có TK 008212 dương cùng số đã thanh toán; đề chỉ nêu thanh toán cho người bán.
 
 - `NV8`:  
 đơn giá nhập kho ở nv3: 102.300/1.500 = 68,2
@@ -121,7 +118,7 @@ Có TK 112: 134.250
 ---
 # Câu 3
 Đơn vị tính: 1000đ
-Giả định TSCĐ mới đã đưa vào sử dụng trong năm N, vật liệu dùng cho hoạt động thường xuyên được tài trợ từ NSNN và chi phí vật liệu 11 tháng đầu năm đã nằm trong số dư TK 611.
+Giả định TSCĐ mới đưa vào sử dụng trong năm N, vật liệu dùng từ nguồn NSNN và số dư TK 611 đã gồm chi phí vật liệu 11 tháng đầu năm.
 Nguyên giá của TSCĐ: 550.000 + 5.000 = 555.000
 Hao mòn tăng trong năm = 555.000 / 10  = 55.500 
 Hao mòn giảm trong năm = 550.000 / 10  = 55.000
