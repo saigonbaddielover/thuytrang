@@ -313,3 +313,8 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 ## Trạng thái hoàn thành
 
 Đã hoàn thiện 8/8 đề: 5 KTC, 3 TTCK; mỗi thư mục có một DOCX đề và lời giải, một giai.md làm việc, một original/ giữ nguồn bất biến. Các điểm mơ hồ về dữ kiện, cách hiểu hoặc thang chấm đã ghi trong từng mục kiểm chứng. Không cam kết điểm tuyệt đối do chưa có đáp án/thang điểm chính thức. Kiểm tra Word desktop vẫn chưa thực hiện.
+
+## Xuất bản PDF cuối cùng — 11/12/2026
+
+- Xuất đủ 8 DOCX hoàn chỉnh bằng LibreOffice Writer sang PDF tại root repository, tên ktc_9212_1.pdf, ktc_9212_2.pdf, ktc_10046_1.pdf, ktc_10046_3.pdf, ktc_10046_4.pdf, ttck_3.pdf, ttck_4.pdf, ttck_6.pdf. Giữ cách đặt mã theo thư mục đề.
+- Tổng 40 trang; toàn bộ trang khớp pixel ở 150 dpi và văn bản pdftotext -layout với các PDF QA đã duyệt trước đó. Không thay đổi DOCX, giai.md hoặc original/. PDF là bản xuất để đọc/in; khi chỉnh DOCX cần xuất lại PDF tương ứng.
