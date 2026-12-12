@@ -2,13 +2,16 @@
 
 Ngày nghiên cứu và kiểm tra lại: 12/12/2026.
 
+Cập nhật 12/12/2026: Người dùng trực tiếp xác nhận cả ba đề là đề thi của Đại học Kinh tế Quốc dân (NEU). Đây là nguồn xác nhận xuất xứ bổ sung, phân biệt với bằng chứng metadata và kết quả tra cứu online trước đó.
+
 ## 1. Kết luận làm việc
 
 - Môn: **Kiểm toán căn bản (KTCB)**; tên tiếng Anh trong catalog NEU là **Basic Auditing**, cũng có thể diễn đạt là Principles of Auditing.
-- Học phần tương ứng có căn cứ mạnh nhất: **KTKI1101**, 3 tín chỉ, bậc đại học, Viện Kế toán – Kiểm toán, Đại học Kinh tế Quốc dân (NEU). Catalog cũng có phiên bản gọi học phần là Nguyên lý kiểm toán.
+- Trường: **Đại học Kinh tế Quốc dân (NEU)** — đã được người dùng xác nhận.
+- Học phần tương ứng tại NEU: **KTKI1101**, 3 tín chỉ, bậc đại học, Viện Kế toán – Kiểm toán, Đại học Kinh tế Quốc dân (NEU). Catalog cũng có phiên bản gọi học phần là Nguyên lý kiểm toán.
 - Ba đề là bài kiểm tra giữa kỳ, tự luận và nhận định đúng/sai có giải thích; mỗi đề 4 câu, 10 điểm, 1 trang.
-- Nguồn gốc NEU là giả thuyết có căn cứ mạnh từ metadata và đề cương, **chưa xác nhận là đề chính thức của NEU**.
-- Tài liệu nền ưu tiên khi xử lý đề: Giáo trình Kiểm toán căn bản (2021), Phan Trung Kiên, Nguyễn Thị Thanh Diệp và Đoàn Thanh Nga. Không dùng giả thuyết về nguồn gốc thay cho kiểm chứng độc lập từng đáp án.
+- Nguồn gốc NEU đã được người dùng xác nhận; metadata và đề cương là bằng chứng hỗ trợ độc lập. Chưa có tài liệu công khai hoặc hồ sơ ban hành để xác minh độc lập bộ đề cụ thể. Mã học phần KTKI1101 là kết quả đối chiếu catalog, chưa được xác nhận trực tiếp trên mặt đề.
+- Tài liệu nền ưu tiên khi xử lý đề: Giáo trình Kiểm toán căn bản (2021), Phan Trung Kiên, Nguyễn Thị Thanh Diệp và Đoàn Thanh Nga. Sử dụng chương trình và học liệu NEU làm nền tảng; vẫn kiểm chứng độc lập từng đáp án.
 
 ## 2. Nguồn sơ cấp và metadata DOCX
 
@@ -35,7 +38,7 @@ Tiêu đề mỗi file: BÀI KIỂM TRA GIỮA KỲ - KIỂM TOÁN CĂN BẢN - 
 | Pages (app.xml) | 1 | 1 | 1 |
 | Company | Trống | Trống | Trống |
 
-Các ID và ngày tạo trùng nhau là bằng chứng mạnh rằng ba file cùng dòng tài liệu/được phát triển từ một mẫu Word chung. Không chứng minh tác giả thực tế, đơn vị ban hành hoặc ngày thi; metadata có thể được kế thừa từ bản mẫu hoặc thay đổi. Ngày chỉnh sửa tương ứng 08/07/2025, không phải ngày thi được xác nhận.
+Các ID và ngày tạo trùng nhau là bằng chứng mạnh rằng ba file cùng dòng tài liệu/được phát triển từ một mẫu Word chung. Riêng metadata không chứng minh tác giả thực tế, đơn vị ban hành hoặc ngày thi; metadata có thể được kế thừa từ bản mẫu hoặc thay đổi. Ngày chỉnh sửa tương ứng 08/07/2025, không phải ngày thi được xác nhận.
 
 ## 3. Đối chiếu tác giả và cơ sở đào tạo
 
@@ -104,9 +107,10 @@ Tìm kiếm nguyên văn/cụm từ đặc trưng, gồm các cặp tên Lan Anh
 | Tên môn Kiểm toán căn bản, kiểm tra giữa kỳ | Xác nhận trực tiếp trên 3 đề |
 | Bộ ba đề có chung dòng tài liệu | Rất cao, từ metadata và cấu trúc |
 | NEU có học phần KTKI1101 tương ứng, 3 tín chỉ | Có căn cứ từ catalog/chương trình đào tạo |
-| Nguồn gốc NEU | Giả thuyết có căn cứ mạnh, chưa xác nhận |
+| Nguồn gốc NEU | Đã được người dùng trực tiếp xác nhận ngày 12/12/2026; có bằng chứng hỗ trợ từ metadata và catalog |
 | Liên hệ Creator với TS. Nguyễn Thị Thanh Diệp | Có căn cứ nhưng chưa xác minh danh tính |
 | TS. Nguyễn Thị Thanh Diệp trực tiếp soạn đề | Chưa xác minh |
-| Đề chính thức NEU, ngày thi, lớp, học kỳ, khóa | Chưa xác minh |
+| Hồ sơ ban hành chính thức của bộ đề, ngày thi, lớp, học kỳ, khóa | Chưa xác minh độc lập |
+| Mã học phần của chính bộ đề | KTKI1101 là mã tương ứng trong catalog NEU; chưa có mã in trên đề |
 
-Khi xử lý môn KTCB, ưu tiên đề cương NEU và giáo trình năm 2021 làm nền học thuật; kiểm chứng độc lập từng ý bằng chuẩn mực kiểm toán Việt Nam, quy định đạo đức nghề nghiệp và pháp luật có hiệu lực tại thời điểm phù hợp với đề. Không coi ghi chú này là đáp án, không coi ngày sửa file là ngày thi, không suy diễn trường hay người ra đề đã được xác nhận. Nếu tìm được đề cương đầy đủ, đề gốc có thông tin trường hoặc đáp án chính thức, cập nhật kết luận dựa trên chứng cứ mới.
+Khi xử lý môn KTCB, ưu tiên đề cương NEU và giáo trình năm 2021 làm nền học thuật; kiểm chứng độc lập từng ý bằng chuẩn mực kiểm toán Việt Nam, quy định đạo đức nghề nghiệp và pháp luật có hiệu lực tại thời điểm phù hợp với đề. Không coi ghi chú này là đáp án, không coi ngày sửa file là ngày thi. Xuất xứ NEU được chốt theo xác nhận của người dùng; không suy diễn rằng người ra đề, mã học phần cụ thể hoặc thông tin tổ chức thi cũng đã được xác nhận. Nếu tìm được đề cương đầy đủ, đề gốc có thông tin trường hoặc đáp án chính thức, cập nhật kết luận dựa trên chứng cứ mới.
