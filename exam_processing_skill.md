@@ -295,4 +295,4 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 ## Di chuyển workspace và GitHub — 12/12/2026
 
-- Workspace chính chuyển vào /home/manhnd/workspace/SGBL/thuytrang; đường dẫn chuẩn Windows là D:/workspace/SGBL/thuytrang. GitHub dự kiến: https://github.com/saigonbaddielover/thuytrang (public theo yêu cầu người dùng).
+- Workspace chính chuyển vào /home/manhnd/workspace/SGBL/thuytrang; đường dẫn chuẩn Windows là D:/workspace/SGBL/thuytrang. GitHub: https://github.com/saigonbaddielover/thuytrang (public theo yêu cầu người dùng).
