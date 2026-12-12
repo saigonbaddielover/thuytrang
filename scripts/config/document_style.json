@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "font_family": "Times New Roman",
   "font_color": "000000",
   "paper": {
@@ -18,20 +18,55 @@
     "table": 12,
     "equation": 13,
     "note": 11,
-    "page_number": 11
+    "page_number": 11,
+    "subheading": 12
   },
   "paragraph": {
     "line_spacing": 1.15,
     "after_pt": 3,
     "heading_before_pt": 6,
-    "math_section_new_page": true
+    "math_section_new_page": true,
+    "body_alignment": "both",
+    "first_line_cm": 0.75,
+    "before_pt": 0,
+    "heading_alignment": "left",
+    "note_alignment": "both",
+    "widow_control": true,
+    "keep_heading_with_next": true
   },
   "table": {
     "border_color": "808080",
-    "header_fill": "E7E7E7"
+    "header_fill": "E7E7E7",
+    "text_alignment": "left",
+    "numeric_alignment": "right"
   },
   "page_number": {
     "alignment": "center",
     "restart_per_exam": true
+  },
+  "list": {
+    "native": true,
+    "bullet_character": "•",
+    "alignment": "both",
+    "marker_cm": 0.5,
+    "text_cm": 1.0,
+    "level_step_cm": 0.5,
+    "after_pt": 3,
+    "keep_short_item_together": true
+  },
+  "semantic_styles": {
+    "subject": "Title",
+    "exam_code": "ExamCode",
+    "solution_title": "Title",
+    "section": "Heading1",
+    "question": "Heading2",
+    "subheading": "Heading3",
+    "body": "BodyText",
+    "list": "ListParagraph",
+    "note": "ExamNote",
+    "data": "ExamData",
+    "equation": "ExamEquation",
+    "table": "ExamTableText",
+    "page_number": "Footer"
   }
 }

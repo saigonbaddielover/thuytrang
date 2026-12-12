@@ -1,6 +1,6 @@
-# Document Design System
+# Document Design System — v2
 
-Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện, độc lập với môn học. **Source of Truth cho thông số máy đọc: [scripts/config/document_style.json](scripts/config/document_style.json)**. Tài liệu này giải thích cách áp dụng. Khi đổi thông số, cập nhật JSON, tài liệu, render và kiểm chứng lại các sản phẩm bị ảnh hưởng.
+Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện, độc lập với môn học. **Source of Truth cho thông số máy đọc: [scripts/config/document_style.json](scripts/config/document_style.json)**. Tài liệu này giải thích cách áp dụng. Khi đổi thông số, cập nhật JSON, tài liệu và cơ chế chuẩn hóa. Áp dụng cho tài liệu tạo mới hoặc tài liệu được yêu cầu xuất lại; không tự động ghi đè các sản phẩm cũ.
 
 ## Typography và khổ giấy
 
@@ -12,7 +12,8 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 | Tên môn / tiêu đề lời giải | 16 pt, đậm, căn giữa |
 | Mã đề | 15 pt, đậm, căn giữa |
 | Tiêu đề phần | 14 pt, đậm |
-| Tiêu đề câu, nhãn nghiệp vụ | 13 pt, đậm |
+| Tiêu đề câu, nhãn nghiệp vụ | 13 pt, đậm, căn trái |
+| Tiêu đề ý a/b hoặc cấp dưới | 12 pt, đậm, căn trái |
 | **Nội dung đề và lời giải** | **11 pt** |
 | Nội dung bảng | 12 pt |
 | Phương trình | Word Equation (OMML), cỡ cơ sở 13 pt; font/ký hiệu toán chuyên dụng do trình render xử lý |
@@ -23,6 +24,25 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 | Giãn dòng | 1,15 |
 | Sau đoạn | 3 pt |
 | Trước tiêu đề câu/phần | 6 pt |
+
+## Paragraph Formatting và danh sách
+
+| Thành phần | Quy chuẩn |
+|---|---|
+| Đoạn văn thông thường | Justify (căn đều hai lề), thụt dòng đầu 0,75 cm; các dòng tiếp theo bắt đầu ở lề trái |
+| Khoảng cách đoạn | Trước 0 pt, sau 3 pt; giãn dòng 1,15 |
+| Tiêu đề | Căn trái, không thụt đầu dòng; tên môn, mã đề, tiêu đề lời giải căn giữa |
+| Danh sách cấp 1 | Native Word List/Numbering; ký hiệu cách lề trái 0,5 cm, nội dung cách lề trái 1 cm |
+| Danh sách cấp 2 trở đi | Mỗi cấp thụt thêm 0,5 cm cho cả ký hiệu và nội dung |
+| Nội dung danh sách | Justify; hanging indent 0,5 cm, các dòng tiếp theo thẳng hàng với chữ đầu nội dung; sau mỗi mục 3 pt |
+| Ghi chú/căn cứ | 11 pt, Justify, không thụt đầu dòng |
+| Bảng | Văn bản căn trái, số liệu thuần căn phải; không thụt đầu dòng |
+| Phương trình hiển thị | Căn giữa, không thụt đầu dòng |
+
+- Không tạo bullet bằng dấu gạch nối hoặc khoảng trắng thủ công. Dùng bullet/numbering của Word, bảo toàn thứ tự và nhãn khi danh sách mang ý nghĩa chuyên môn. Nhãn câu, mã đáp án cố định, nhãn nghiệp vụ, dòng Nợ/Có, cụm số liệu, dòng có tab bố trí nhiều cột và nội dung có nhãn nhúng trong cùng dòng không tự động đánh số lại. Khi không thể chuyển an toàn, giữ nhãn nguyên văn và dùng hanging indent phù hợp.
+- Không áp dụng justify/thụt dòng đầu máy móc cho tiêu đề, dòng dữ liệu ngắn, bút toán, công thức, bảng và danh sách. Không chèn tab hoặc dấu cách để giả thụt đầu dòng.
+- Dùng Word paragraph styles thực sự: Title, Heading 1 (phần), Heading 2 (câu), Heading 3 (ý a/b), Body Text, List Paragraph, cùng style riêng cho mã đề, ghi chú, dữ liệu, bảng, phương trình và số trang. Giữ nguyên đậm/nghiêng có ý nghĩa; không đồng loạt in đậm phần giải thích đúng/sai.
+- Bật Widow/Orphan Control cho đoạn văn; Keep with Next cho tiêu đề; Keep Lines Together cho mục danh sách ngắn và nhóm bút toán/đáp án khi phù hợp. Không ép cả câu dài hoặc cả danh sách dài vào một trang. Không để nhãn ý, tiêu đề hay dòng dẫn nhập đứng lẻ ở cuối trang.
 
 ## Bố cục
 
@@ -36,7 +56,8 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 
 - Linux: các script dựng, tối giản và ghép DOCX dùng chung bộ chuẩn hóa `scripts/common/normalize_docx.py`. Khi cập nhật file cũ, chạy `python3 scripts/common/normalize_docx.py INPUT.docx --output /tmp/styled.docx`. Không ghi đè trực tiếp đầu vào.
 - Windows: script tương thích cũ dùng để dựng bản thô. Chuẩn hóa đầu ra qua `scripts/windows/normalize_docx.ps1 -Source INPUT.docx -Output OUTPUT.docx` (Python 3 + lxml), hoặc chạy chung normalizer trên Linux. Linux/LibreOffice là môi trường xuất PDF chuẩn để tránh khác biệt pagination giữa renderer.
-- Trước khi ghép, chuẩn hóa và duyệt đề-only. Sau khi ghép, so nội dung và trang đề với đề-only đã chuẩn hóa. Khi thay đổi chính quy chuẩn, chấp nhận reflow; phải đối chiếu toàn bộ text/OMML/bảng và xem lại tất cả trang.
+- Trước khi ghép, chuẩn hóa và duyệt đề-only. Sau khi ghép, so nội dung và trang đề với đề-only đã chuẩn hóa. Khi được yêu cầu áp dụng quy chuẩn mới lên tài liệu cũ, chấp nhận reflow; đối chiếu toàn bộ text/OMML/bảng, kể cả nhãn danh sách được sinh từ numbering.xml, và xem lại tất cả trang.
+- QA v2: kiểm tra paragraph styles, alignment, first-line/hanging indent, native numbering, nhãn danh sách hiển thị, phân cấp tiêu đề, căn số liệu, ngắt trang và toàn bộ nội dung. Không đánh giá chỉ bằng font/cỡ chữ.
 - Kiểm tra font thật bằng fontconfig trên Linux và pdffonts trên PDF. Không dùng font thay thế âm thầm cho nội dung thường. Phương trình có thể dùng font toán chuyên dụng. PDF nhúng subset font theo quyền embedding; không nhúng bộ font đầy đủ vào repo.
 
 ## Cài đặt font

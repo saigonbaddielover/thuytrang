@@ -21,11 +21,13 @@ SIZES = STYLE['sizes_pt']
 FONT = STYLE['font_family']
 PAPER = STYLE['paper']
 PARA = STYLE['paragraph']
+LIST = STYLE['list']
+SEMANTIC = STYLE['semantic_styles']
 Q = lambda n: '{'+W+'}'+n
 twip = lambda pt: round(pt*20)
 cm = lambda v: round(v/2.54*1440)
 mm = lambda v: round(v/25.4*1440)
-SIZE = lambda role: str(round(SIZES[role]*2))
+SIZE = lambda role: str(round(SIZES.get(role,SIZES['body'])*2))
 LINE = str(round(PARA['line_spacing']*240))
 AFTER = str(twip(PARA['after_pt']))
 BEFORE = str(twip(PARA['heading_before_pt']))
@@ -84,14 +86,160 @@ def run_props(r):
 def text(p):
     return ''.join(p.xpath('.//w:t/text()',namespaces=NS))
 
+def is_solution_title(t):
+    return bool(re.match(r'^LỜI GIẢI(?:\s*[-–—]\s*|\s+)ĐỀ\b',t.strip(),re.I))
+
+def all_bold(p):
+    runs=p.xpath('.//w:r[w:t]',namespaces=NS)
+    return bool(runs) and all(r.xpath('./w:rPr/w:b[not(@w:val="0" or @w:val="false" or @w:val="off")]',namespaces=NS) for r in runs if text(r).strip())
+
+def list_level(p):
+    num=p.find(Q('pPr'))
+    if num is None:return None
+    num=num.find(Q('numPr'))
+    if num is None:return None
+    nid=num.find(Q('numId'))
+    if nid is None or nid.get(Q('val'))=='0':return None
+    lev=num.find(Q('ilvl'))
+    return int(lev.get(Q('val'),'0')) if lev is not None else 0
+
+def literal_marker(p):
+    # Avoid automatic renumbering of multi-column prompts or embedded line breaks.
+    if p.xpath('.//w:tab[not(ancestor::w:pPr)]|.//w:br|.//w:drawing|.//m:oMath',namespaces=NS):return None
+    t=text(p)
+    m=re.match(r'^([ \t]*)([-•+])\s+(?=\S)',t)
+    if m:return ('bullet',1,LIST['bullet_character'],m.end())
+    m=re.match(r'^\s*(\d{1,3}|[A-Za-z])([.)])(?:\s+|(?<=[.)])(?=[A-ZÀ-Ỹ]))(?=\S)',t)
+    if not m:return None
+    label,sep=m.group(1),m.group(2)
+    fmt='decimal' if label.isdigit() else ('upperLetter' if label.isupper() else 'lowerLetter')
+    start=int(label) if label.isdigit() else ord(label.lower())-96
+    # Do not change a leading-zero label (e.g. 01.) or a zero identifier.
+    if start<1 or (label.isdigit() and str(start)!=label):return None
+    return (fmt,start,'%1'+sep,m.end())
+
+def strip_marker(p,n):
+    before=text(p); remaining=n
+    for node in p.xpath('.//w:t',namespaces=NS):
+        t=node.text or '';k=min(remaining,len(t))
+        if k:
+            node.text=t[k:]
+            node.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+        remaining-=k
+        if remaining==0:break
+    assert remaining==0 and text(p)==before[n:],'List conversion changed content'
+
+def list_indent(level):
+    return cm(LIST['text_cm']+level*LIST['level_step_cm']),cm(LIST['text_cm']-LIST['marker_cm'])
+
+def set_list_layout(pp,level):
+    left,hanging=list_indent(level)
+    ind=get(pp,'ind',PP_ORDER);ind.attrib.clear()
+    ind.set(Q('left'),str(left));ind.set(Q('hanging'),str(hanging))
+    tabs=get(pp,'tabs',PP_ORDER)
+    for c in list(tabs):tabs.remove(c)
+    E.SubElement(tabs,Q('tab'),{Q('val'):'num',Q('pos'):str(left)})
+
+class NativeLists:
+    def __init__(self,parts):
+        self.parts=parts
+        self.root=E.fromstring(parts['word/numbering.xml']) if 'word/numbering.xml' in parts else E.Element(Q('numbering'),nsmap={'w':W})
+        self.aid=max([int(n.get(Q('abstractNumId'))) for n in self.root.findall(Q('abstractNum'))]+[-1])+1
+        self.nid=max([int(n.get(Q('numId'))) for n in self.root.findall(Q('num'))]+[0])+1
+        self.defs={}
+        self.previous=None
+        # Preserve existing format/start/sequence; standardize only glyph and indentation.
+        for lvl in self.root.xpath('.//w:lvl',namespaces=NS):
+            fmt=lvl.find(Q('numFmt'))
+            if fmt is not None and fmt.get(Q('val'))=='bullet':
+                setv(lvl,'lvlText',val=LIST['bullet_character'])
+            if fmt is not None:
+                rp=get(lvl,'rPr');setv(rp,'rFonts',ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
+            level=int(lvl.get(Q('ilvl'),'0'))
+            set_list_layout(get(lvl,'pPr'),level)
+
+    def reset(self):self.previous=None
+
+    def add(self,p,marker):
+        fmt,start,pattern,length=marker
+        key=(fmt,pattern)
+        if key not in self.defs:
+            aid=self.aid;self.aid+=1;self.defs[key]=aid
+            a=E.Element(Q('abstractNum'),{Q('abstractNumId'):str(aid)})
+            setv(a,'multiLevelType',val='singleLevel')
+            lvl=E.SubElement(a,Q('lvl'),{Q('ilvl'):'0'})
+            setv(lvl,'start',val=1);setv(lvl,'numFmt',val=fmt)
+            setv(lvl,'suff',val='tab');setv(lvl,'lvlText',val=pattern);setv(lvl,'lvlJc',val='left')
+            set_list_layout(get(lvl,'pPr'),0)
+            rp=get(lvl,'rPr');setv(rp,'rFonts',ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
+            first=self.root.find(Q('num'))
+            if first is None:self.root.append(a)
+            else:first.addprevious(a)
+        if self.previous and self.previous[0]==key and (fmt=='bullet' or self.previous[1]+1==start):
+            nid=self.previous[2]
+        else:
+            nid=self.nid;self.nid+=1
+            n=E.SubElement(self.root,Q('num'),{Q('numId'):str(nid)})
+            setv(n,'abstractNumId',val=self.defs[key])
+            if fmt!='bullet':
+                o=E.SubElement(n,Q('lvlOverride'),{Q('ilvl'):'0'})
+                setv(o,'startOverride',val=start)
+        np=get(paragraph_props(p),'numPr',PP_ORDER)
+        setv(np,'ilvl',val=0);setv(np,'numId',val=nid)
+        strip_marker(p,length)
+        self.previous=(key,start,nid)
+
+    def save(self):
+        if not self.root.findall(Q('num')) and 'word/numbering.xml' not in self.parts:return
+        self.parts['word/numbering.xml']=xml(self.root)
+        rels=E.fromstring(self.parts['word/_rels/document.xml.rels'])
+        if not any(n.get('Type')==R+'/numbering' for n in rels):
+            rid='rIdStyleNumbering'
+            assert not any(n.get('Id')==rid for n in rels)
+            E.SubElement(rels,'{'+P+'}Relationship',Id=rid,Type=R+'/numbering',Target='numbering.xml')
+        self.parts['word/_rels/document.xml.rels']=xml(rels)
+        ct=E.fromstring(self.parts['[Content_Types].xml'])
+        if not any(n.get('PartName')=='/word/numbering.xml' for n in ct):
+            E.SubElement(ct,'{'+C+'}Override',PartName='/word/numbering.xml',ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml')
+        self.parts['[Content_Types].xml']=xml(ct)
+
+def apply_style_definitions(parts):
+    if 'word/styles.xml' not in parts:return
+    styles=E.fromstring(parts['word/styles.xml'])
+    defaults=get(styles,'docDefaults');rdef=get(get(defaults,'rPrDefault'),'rPr');rprops(rdef,'body')
+    pdef=get(get(defaults,'pPrDefault'),'pPr')
+    setv(pdef,'spacing',before=0,after=AFTER,line=LINE,lineRule='auto')
+    for role,sid in SEMANTIC.items():
+        if role=='solution_title':continue
+        st=next((n for n in styles.findall(Q('style')) if n.get(Q('styleId'))==sid),None)
+        if st is None:
+            st=E.SubElement(styles,Q('style'),{Q('type'):'paragraph',Q('styleId'):sid})
+            setv(st,'name',val={'Heading1':'heading 1','Heading2':'heading 2','Heading3':'heading 3','BodyText':'Body Text','ListParagraph':'List Paragraph'}.get(sid,sid))
+            setv(st,'basedOn',val='Normal')
+        heading=role in ('subject','exam_code','section','question','subheading')
+        if heading:setv(st,'next',val='BodyText');get(st,'qFormat')
+        pp=get(st,'pPr')
+        for k in ('numPr','tabs','ind','jc','spacing','keepNext','keepLines','widowControl','outlineLvl'):remove(pp,k)
+        setv(pp,'spacing',before=BEFORE if role in ('section','question','subheading') else 0,after=AFTER,line=LINE,lineRule='auto')
+        if role in ('section','question','subheading'):
+            get(pp,'outlineLvl',PP_ORDER).set(Q('val'),str({'section':0,'question':1,'subheading':2}[role]))
+        if heading:get(pp,'keepNext',PP_ORDER).set(Q('val'),'1')
+        get(pp,'widowControl',PP_ORDER).set(Q('val'),'1')
+        if role=='body':
+            get(pp,'ind',PP_ORDER).set(Q('firstLine'),str(cm(PARA['first_line_cm'])))
+        align='center' if role in ('subject','exam_code','equation','page_number') else (PARA['body_alignment'] if role in ('body','list','note') else 'left')
+        get(pp,'jc',PP_ORDER).set(Q('val'),align)
+        rprops(get(st,'rPr'),role,heading)
+    parts['word/styles.xml']=xml(styles)
+
 def classify(p, solution, kind):
     t=text(p).strip()
     if p.xpath('./m:oMathPara|./m:oMath',namespaces=NS): return 'equation',None
     if p.xpath('ancestor::w:tc',namespaces=NS): return 'table',None
     if re.match(r'^MÔN THI\s*:',t,re.I): return 'subject',None
     if re.match(r'^ĐỀ SỐ\b',t,re.I): return 'exam_code',None
-    if t.startswith('LỜI GIẢI –'): return 'solution_title',None
-    if re.match(r'^Chế độ tài khoản\s*:',t,re.I): return 'note',None
+    if is_solution_title(t): return 'solution_title',None
+    if re.match(r'^(?:Chế độ tài khoản|Căn cứ|Ghi chú)\s*:',t,re.I): return 'note',None
     if re.match(r'^Phần\s+[IVX]+\b',t,re.I): return 'section',None
     # Exam question label may share its paragraph with the question body.
     if not solution and re.match(r'^Câu\s+\d+\b',t,re.I):
@@ -101,8 +249,19 @@ def classify(p, solution, kind):
         return 'question',None
     if solution and (re.match(r'^Câu\s+\d+\b',t,re.I) or re.match(r'^-?\s*NV\s*\d+\s*:',t,re.I)):
         return 'question',None
-    if solution and re.match(r'^[ab]\)\s*Trái phiếu',t,re.I): return 'question',None
-    if solution and re.fullmatch(r'(Lợi thế|Bất lợi|Vai trò):',t,re.I): return 'question',None
+    if re.match(r'^[a-z]\)\s*Trái phiếu',t,re.I): return 'subheading',None
+    if solution and re.fullmatch(r'(Lợi thế|Bất lợi|Vai trò):',t,re.I): return 'subheading',None
+    if re.match(r'^[a-z]\)\s+\S',t) and not re.match(r'^[a-z]\)\s*(Đúng|Sai)\b',t,re.I) and (all_bold(p) or p.xpath('./w:pPr/w:pStyle[@w:val="Heading3"]',namespaces=NS)):
+        return 'subheading',None
+    if t in ('Yêu cầu','Yêu cầu:'):return 'subheading',None
+    if list_level(p) is not None:return 'list',None
+    if p.xpath('.//w:tab[not(ancestor::w:pPr)]|.//w:br[not(@w:type="page")]',namespaces=NS) or re.match(r'^(?:[- ]*TK\s+\d|Nợ\s+TK|Có\s+TK|Đồng thời\s*:|Đồng thời\s+(?:Nợ|Có)|ĐVT\b|Đơn vị tính\b)',t,re.I):
+        return 'data',None
+    if re.fullmatch(r'[a-z]\)',t):return 'subheading',None
+    if literal_marker(p) is not None:return 'list',None
+    if len(t)<=90 and (t.endswith(':') or re.match(r'^[=≈]|^[\d,.]+(?:\s*[+*/−–-]\s*[\d,.]+)+',t)):
+        return 'data',None
+    if not t:return 'data',None
     return 'body',None
 
 def content_signature(x):
@@ -111,7 +270,7 @@ def content_signature(x):
     result=[]
     for p in body.xpath('.//w:p',namespaces=NS):
         tokens=[]
-        for n in p.xpath('.//w:t|.//w:tab|.//w:br|.//m:t',namespaces=NS):
+        for n in p.xpath('.//w:t|.//w:tab[not(ancestor::w:pPr)]|.//w:br|.//m:t',namespaces=NS):
             tag=E.QName(n).localname
             if tag=='t':
                 key='math' if E.QName(n).namespace==M else 'text'
@@ -127,24 +286,36 @@ def math_signature(x):
         return (n.tag,tuple(sorted(n.attrib.items())),n.text or '',tuple(v for c in n if (v:=structure(c)) is not None))
     return [structure(n) for n in x.xpath('//m:oMathPara|//m:oMath[not(ancestor::m:oMathPara)]',namespaces=NS)]
 
-def apply_paragraph(p,solution,kind):
-    role,split=classify(p,solution,kind)
+def apply_paragraph(p,solution,kind,role_split=None):
+    role,split=role_split or classify(p,solution,kind)
     pp=paragraph_props(p)
     sp=get(pp,'spacing',PP_ORDER);sp.attrib.clear()
-    heading=role in ('subject','exam_code','solution_title','section','question') or split is not None
-    for k,v in {'before':BEFORE if heading and role not in ('subject','exam_code','solution_title') else '0',
-                'after':AFTER,'line':LINE,'lineRule':'auto'}.items():
+    heading=role in ('subject','exam_code','solution_title','section','question','subheading') or split is not None
+    get(pp,'pStyle',PP_ORDER).set(Q('val'),SEMANTIC['question' if split is not None else role])
+    for k,v in {'before':BEFORE if heading and role not in ('subject','exam_code','solution_title') else str(twip(PARA['before_pt'])),
+                'after':str(twip(LIST['after_pt'])) if role=='list' else AFTER,'line':LINE,'lineRule':'auto'}.items():
         sp.set(Q(k),v)
-    get(pp,'widowControl',PP_ORDER).set(Q('val'),'1')
+    get(pp,'widowControl',PP_ORDER).set(Q('val'),'1' if PARA['widow_control'] else '0')
     if solution and role=='section' and PARA.get('math_section_new_page') and re.match(r'^Phần\s+[IVX]+\.\s*Bài tập',text(p).strip(),re.I) and p.xpath('following-sibling::w:p[.//m:oMath]',namespaces=NS):
         get(pp,'pageBreakBefore',PP_ORDER).set(Q('val'),'1')
-    if heading or text(p).strip().startswith('Nợ TK'):
+    if (heading and PARA['keep_heading_with_next']) or text(p).strip().startswith('Nợ TK'):
         get(pp,'keepNext',PP_ORDER).set(Q('val'),'1')
-    # Titles centered; ordinary text and headings align left. Keep table cell alignment if present.
-    if role in ('subject','exam_code','solution_title','equation'):
-        get(pp,'jc',PP_ORDER).set(Q('val'),'center')
-    elif role!='table':
-        get(pp,'jc',PP_ORDER).set(Q('val'),'left')
+    # Explicit alignment and indents prevent legacy paragraph styles from leaking.
+    alignment='center' if role in ('subject','exam_code','solution_title','equation') else PARA['heading_alignment']
+    if role=='body' and split is None:alignment=PARA['body_alignment']
+    if role=='note':alignment=PARA['note_alignment']
+    if role=='list':alignment=LIST['alignment']
+    if role=='table':
+        alignment=STYLE['table']['numeric_alignment'] if re.fullmatch(r'[+−-]?[0-9][0-9., %]*',text(p).strip()) else STYLE['table']['text_alignment']
+    get(pp,'jc',PP_ORDER).set(Q('val'),alignment)
+    if role=='list':
+        level=list_level(p) or 0
+        set_list_layout(pp,level)
+        if LIST['keep_short_item_together'] and len(text(p))<=500:get(pp,'keepLines',PP_ORDER).set(Q('val'),'1')
+    elif role!='data' or not p.xpath('.//w:tab[not(ancestor::w:pPr)]',namespaces=NS):
+        ind=get(pp,'ind',PP_ORDER);ind.attrib.clear()
+        ind.set(Q('left'),'0');ind.set(Q('right'),'0')
+        ind.set(Q('firstLine'),str(cm(PARA['first_line_cm'])) if role=='body' and split is None else '0')
     # Explicit paragraph-mark size prevents old inherited font sizes affecting line height.
     rprops(get(pp,'rPr',PP_ORDER),role,True if heading and split is None else None,math=role=='equation')
     pos=0
@@ -180,7 +351,7 @@ def keep_exam_choices(body):
     ps=[]
     for block in body:
         if block.tag!=Q('p'):continue
-        if text(block).strip().startswith('LỜI GIẢI –'):break
+        if is_solution_title(text(block)):break
         ps.append(block)
     option=lambda p: bool(re.match(r'^\s*[A-H]\s*[.)]',text(p)))
     i=0
@@ -252,6 +423,7 @@ def apply_sections(parts,x):
         E.SubElement(ct,'{'+C+'}Override',PartName='/word/'+name,ContentType='application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml')
     footer=E.Element(Q('ftr'),nsmap={'w':W})
     p=E.SubElement(footer,Q('p'));pp=E.SubElement(p,Q('pPr'))
+    setv(pp,'pStyle',val=SEMANTIC['page_number'])
     setv(pp,'spacing',before=0,after=0,line=240,lineRule='auto')
     setv(pp,'jc',val=STYLE['page_number']['alignment'])
     rprops(get(pp,'rPr'), 'page_number')
@@ -288,26 +460,32 @@ def normalize(source,output,kind='auto',force=False):
     solution=kind=='solution'
     if kind=='auto':
         first=next((text(p).strip() for p in body.findall(Q('p')) if text(p).strip()),'')
-        solution=bool(re.match(r'^Đề\s+\d',first,re.I))
-    for block in body:
-        if block.tag==Q('p') and text(block).strip().startswith('LỜI GIẢI –'):solution=True
-        ps=[block] if block.tag==Q('p') else block.xpath('.//w:p',namespaces=NS)
-        for p in ps:apply_paragraph(p,solution,kind)
+        solution=is_solution_title(first) or bool(re.match(r'^Đề\s+\d',first,re.I))
     if kind!='solution':keep_exam_choices(body)
+    native=NativeLists(parts)
+    roles=[]
+    for block in body:
+        if block.tag==Q('p') and is_solution_title(text(block)):solution=True
+        ps=[block] if block.tag==Q('p') else block.xpath('.//w:p',namespaces=NS)
+        for p in ps:
+            role_split=classify(p,solution,kind)
+            if role_split[0]=='list' and list_level(p) is None:
+                marker=literal_marker(p)
+                if marker is not None and LIST['native']:native.add(p,marker)
+                else:native.reset()
+            else:native.reset()
+            roles.append((p,solution,role_split))
+    native.save()
+    # Marker conversion checks each removed prefix; all remaining body tokens
+    # and equation structures must be unchanged by styling.
+    content_after_markers=content_signature(x)
+    assert len(baseline)==len(content_after_markers), 'Paragraph count changed'
+    for p,solution,rs in roles:apply_paragraph(p,solution,kind,rs)
     apply_tables(body);apply_sections(parts,x)
-    assert baseline==content_signature(x),'Body content changed'
+    assert content_after_markers==content_signature(x),'Body content changed'
     assert math==math_signature(x),'Equation structure changed'
     parts['word/document.xml']=xml(x)
-    # Set document defaults and paragraph styles so any subsequently typed text uses the same font.
-    if 'word/styles.xml' in parts:
-        styles=E.fromstring(parts['word/styles.xml'])
-        defaults=get(styles,'docDefaults');rdef=get(get(defaults,'rPrDefault'),'rPr');rprops(rdef,'body')
-        pdef=get(get(defaults,'pPrDefault'),'pPr')
-        setv(pdef,'spacing',after=AFTER,line=LINE,lineRule='auto')
-        for st in styles.xpath('./w:style[@w:type="paragraph"]',namespaces=NS):
-            if st.get(Q('styleId')) in ('Normal','BodyText','FirstParagraph','Compact'):
-                rprops(get(st,'rPr'),'body')
-        parts['word/styles.xml']=xml(styles)
+    apply_style_definitions(parts)
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.resolve().parent) as tmp:
         dst=Path(tmp)/'styled.docx'
