@@ -15,7 +15,7 @@ Cập nhật 12/12/2026: Người dùng trực tiếp xác nhận cả ba đề 
 
 ## 2. Nguồn sơ cấp và metadata DOCX
 
-Ba file Word được người dùng cung cấp trong cuộc trò chuyện ngày 12/12/2026 (chưa nhập các bản gốc vào repo trong lần ghi chú này):
+Ba file Word được người dùng cung cấp trong cuộc trò chuyện ngày 12/12/2026 (các bản DOCX đã xuất hiện trong thư mục ktcb/ trong lúc nghiên cứu bổ sung; hiện chưa được Git theo dõi, không thay đổi chúng trong lượt nghiên cứu này):
 - Bài kiểm tra KTCB_01_cb8986375d3dffc921465bb4a5b776bc.docx
 - Bài kiểm tra KTCB_02_9d7a3795cca0562c3eed4df9fa58be14.docx
 - Bài kiểm tra KTCB_03_d2d23415b855cfa061b55cb8182f7690.docx
@@ -244,4 +244,4 @@ Các định hướng sau là ghi chú nghiên cứu, không phải lời giải
 - Đủ nguồn công khai để bắt đầu tự giải và kiểm chứng chuyên môn 30 ý/nhận định của ba đề; không cần trì hoãn vì thiếu danh tính người soạn hoặc mã môn chính xác.
 - Có đề cương NEU (nội dung lập chỉ mục), rubric chung, bản xem trước giáo trình 2017, thư mục giáo trình 2021, tài liệu sinh viên, và nguồn pháp lý/chuẩn mực theo từng chủ đề. Không có toàn văn giáo trình đúng ấn bản, trọn bộ slide LMS hoặc đáp án chính thức của đúng ba đề; không cam kết khớp từng chữ hay tối đa điểm. Ưu tiên bổ sung nếu người dùng có quyền truy cập.
 - Tài liệu này là bản đồ nguồn, không phải lời giải đã QA. Khi soạn lời giải phải đọc chính xác đoạn chuẩn mực tương ứng và xử lý dữ kiện thiếu theo điều kiện. Học liệu NEU dùng cho khái niệm, thuật ngữ và cách tiếp cận; pháp luật/chuẩn mực thời kỳ liên quan quyết định tính đúng chuyên môn; không dùng bài giải sinh viên để lấn át nguồn chính thức.
-- Mọi ghi chú chuyên biệt KTCB giữ trong exams/ktcb/. Không cập nhật exam_processing_skill.md hay log chung cho riêng lượt nghiên cứu này. Không thay đổi các môn khác; chưa nhập đề gốc và chưa tạo lời giải. Chỉ lưu đường dẫn và diễn giải, không đưa tài liệu có bản quyền nguyên bản vào repo.
+- Mọi ghi chú chuyên biệt KTCB giữ trong exams/ktcb/. Không cập nhật exam_processing_skill.md hay log chung cho riêng lượt nghiên cứu này. Không thay đổi các môn khác; ba DOCX gốc đã xuất hiện trong ktcb/ trong lúc nghiên cứu, chưa được Git theo dõi; không chỉnh sửa, di chuyển hoặc commit chúng trong lượt này và chưa tạo lời giải. Chỉ lưu đường dẫn và diễn giải, không đưa tài liệu có bản quyền nguyên bản vào repo.
