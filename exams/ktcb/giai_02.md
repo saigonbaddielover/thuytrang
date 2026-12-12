@@ -8,7 +8,7 @@ Việc Công ty kiểm toán Nam Phong đồng thời cung cấp dịch vụ tư
 
 Nguy cơ chủ yếu là nguy cơ tự kiểm tra: nếu kết quả tư vấn thuế ảnh hưởng đến số liệu thuế, chi phí thuế hoặc cách trình bày BCTC, kiểm toán viên có thể phải đánh giá lại kết quả công việc do chính công ty kiểm toán mình thực hiện trước đó. Điều này có thể làm giảm tính khách quan khi phát hiện và đánh giá sai sót.
 
-Ngoài ra, lợi ích từ phí tư vấn và mong muốn duy trì quan hệ với khách hàng có thể làm phát sinh nguy cơ tư lợi.
+Ngoài ra, lợi ích từ phí tư vấn và mong muốn duy trì quan hệ với khách hàng có thể làm phát sinh nguy cơ tư lợi. Nếu công ty kiểm toán đứng ra bảo vệ quan điểm thuế của khách hàng, chẳng hạn trong tranh chấp thuế, có thể phát sinh nguy cơ về sự bào chữa.
 
 Tuy nhiên, việc cung cấp dịch vụ tư vấn thuế không mặc nhiên vi phạm yêu cầu độc lập. Cần xem xét bản chất dịch vụ, mức độ ảnh hưởng đến BCTC và khả năng xử lý các nguy cơ phát sinh.
 
@@ -20,7 +20,7 @@ Tuy nhiên, việc cung cấp dịch vụ tư vấn thuế không mặc nhiên v
 - Nếu không thuộc trường hợp bị cấm, áp dụng biện pháp bảo vệ thích hợp như tách nhóm tư vấn thuế và nhóm kiểm toán, bố trí chuyên gia thuế không tham gia tư vấn trước đó soát xét độc lập cách xử lý thuế hoặc tham khảo chuyên gia bên ngoài.
 - Chỉ chấp nhận hợp đồng khi đáp ứng các điều kiện chấp nhận kiểm toán, bảo đảm tính độc lập và các nguy cơ đã được loại trừ hoặc giảm xuống mức có thể chấp nhận được. Nếu thuộc trường hợp bị cấm hoặc không thể xử lý nguy cơ một cách thích hợp, phải từ chối hợp đồng kiểm toán. Lưu hồ sơ về kết quả đánh giá và quyết định chấp nhận khách hàng.
 
-Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 120, các đoạn 290.6–290.10, 290.31–290.32 và 290.184–290.187; điểm a, b khoản 1 Điều 30 Luật Kiểm toán độc lập; VSA 300 (đoạn 06).
+Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 120, các đoạn 290.6–290.10, 290.31–290.32, 290.179, 290.184–290.187; điểm a, b khoản 1 Điều 30 Luật Kiểm toán độc lập; VSA 300 (đoạn 06).
 
 ## Câu 2 (2 điểm)
 
@@ -65,7 +65,7 @@ Căn cứ: VAS 03 (đoạn 37–38), VAS 23 (đoạn 03, 06–08, 19–20), VSA 
 - Tìm hiểu đặc điểm sản xuất, tính mùa vụ, chính sách bán hàng, điều khoản giao hàng và nghiệm thu trong các hợp đồng cung cấp thiết bị giáo dục; phỏng vấn Ban giám đốc về nguyên nhân sản xuất và giá trị hợp đồng tăng vào cuối năm.
 - Tìm hiểu và đánh giá thiết kế, việc thực hiện các kiểm soát nội bộ liên quan đến sản xuất, hàng tồn kho, giao hàng, nghiệm thu, lập hóa đơn và ghi nhận doanh thu.
 - Thực hiện thủ tục phân tích sơ bộ: so sánh doanh thu, sản lượng, giá vốn, tỷ suất lợi nhuận và công nợ các tháng cuối năm với các tháng trước, cùng kỳ năm trước và kế hoạch; đối chiếu giá trị hợp đồng với tiến độ giao hàng, nghiệm thu và doanh thu thực tế.
-- Xác định mức trọng yếu và mức trọng yếu thực hiện; nhận diện, đánh giá rủi ro ghi nhận doanh thu khống, ghi nhận trước khi đủ điều kiện hoặc sai kỳ, công nợ không có khả năng thu hồi và sai sót hàng tồn kho, giá vốn. Xem xét rủi ro gian lận trong ghi nhận doanh thu theo VSA 240.
+- Xác định mức trọng yếu và mức trọng yếu thực hiện; nhận diện, đánh giá rủi ro ghi nhận doanh thu khống, ghi nhận trước khi đủ điều kiện hoặc sai kỳ, công nợ không có khả năng thu hồi và sai sót hàng tồn kho, giá vốn. Theo VSA 240, đoạn 26, kiểm toán viên phải xuất phát từ giả định có rủi ro sai sót trọng yếu do gian lận trong ghi nhận doanh thu, xác định loại doanh thu, giao dịch hoặc cơ sở dẫn liệu có rủi ro. Nếu có căn cứ kết luận giả định không phù hợp, phải lưu căn cứ trong hồ sơ kiểm toán (đoạn 47); giả định này không đồng nghĩa doanh nghiệp đã gian lận.
 
 Giá trị hợp đồng và sản xuất tăng đột biến là dấu hiệu cần xem xét, chưa phải bằng chứng doanh thu bị ghi sai; nguyên nhân có thể xuất phát từ tính mùa vụ của hoạt động kinh doanh.
 
@@ -77,4 +77,4 @@ Giá trị hợp đồng và sản xuất tăng đột biến là dấu hiệu c
 
 Các điều chỉnh trên nhằm thu thập bằng chứng đầy đủ, thích hợp và giảm rủi ro phát hiện xuống mức chấp nhận được.
 
-Căn cứ: VSA 300 (đoạn 07–10), VSA 315 (đoạn 05–06, 11–31), VSA 240 (đoạn 26–27), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18–21), VAS 14 (đoạn 10).
+Căn cứ: VSA 300 (đoạn 07–10), VSA 315 (đoạn 05–06, 11–31), VSA 240 (đoạn 26–27, 47), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18–21), VAS 14 (đoạn 10).

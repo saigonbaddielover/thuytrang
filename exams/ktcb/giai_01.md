@@ -47,12 +47,13 @@ Không nên chấp nhận biên bản kiểm kê hiện tại làm căn cứ duy
 
 - Kiểm tra phiếu nhập, phiếu xuất, chứng từ điều chuyển và các giao dịch mua bán hàng trong 15 ngày giữa ngày khóa sổ và ngày kiểm kê; kiểm tra việc ghi nhận đúng kỳ.
 - Xác định lại số lượng tồn tại ngày khóa sổ bằng cách lấy số lượng kiểm kê đã được xác minh, trừ số lượng nhập và cộng số lượng xuất trong 15 ngày sau khóa sổ (đồng thời xử lý các biến động khác nếu có), rồi đối chiếu với sổ kho, sổ chi tiết và sổ cái.
-- Nếu chưa tham gia kiểm kê, thực hiện quan sát kiểm kê bổ sung, kiểm kê chọn mẫu hoặc thủ tục thay thế thích hợp tùy hoàn cảnh; đối chiếu các biến động hàng tồn kho giữa các thời điểm liên quan.
+- Nếu hàng tồn kho trọng yếu, kiểm toán viên phải tham gia kiểm kê hiện vật, trừ khi không thể thực hiện: đánh giá hướng dẫn kiểm kê, quan sát, kiểm tra hiện vật và kiểm kê chọn mẫu; đối chiếu kết quả với sổ kế toán cuối kỳ (VSA 501, đoạn 04–05).
+- Nếu vắng mặt do tình huống không lường trước, phải kiểm kê hoặc quan sát kiểm kê vào ngày khác và kiểm tra giao dịch giữa ngày kiểm kê lại và ngày đơn vị kiểm kê. Nếu việc tham gia kiểm kê không thể thực hiện được, phải áp dụng thủ tục thay thế để thu thập bằng chứng về sự hiện hữu và tình trạng hàng tồn kho (đoạn 06–07).
 - Làm rõ nguyên nhân chênh lệch, đánh giá ảnh hưởng và đề nghị đơn vị điều chỉnh nếu phát hiện sai sót thực tế.
 
-Chỉ kết luận về khoản mục khi đã có đầy đủ bằng chứng thích hợp. Nếu vẫn không thu thập được bằng chứng cần thiết, phải xem xét ảnh hưởng đến ý kiến kiểm toán.
+Chỉ kết luận về khoản mục khi đã có đầy đủ bằng chứng thích hợp. Nếu vẫn không thể thu thập đầy đủ bằng chứng kiểm toán thích hợp, phải đưa ra ý kiến ngoại trừ khi ảnh hưởng có thể có của sai sót chưa được phát hiện là trọng yếu nhưng không lan tỏa; từ chối đưa ra ý kiến khi ảnh hưởng có thể có là trọng yếu và lan tỏa (VSA 705, đoạn 07(b), 09).
 
-Căn cứ: VSA 200 (đoạn 15–17), VSA 500 (đoạn 05–11), VSA 501 (đoạn 04–07).
+Căn cứ: VSA 200 (đoạn 15–17), VSA 500 (đoạn 05–11), VSA 501 (đoạn 04–07), VSA 705 (đoạn 07(b), 09).
 
 ## Câu 4 (2 điểm)
 

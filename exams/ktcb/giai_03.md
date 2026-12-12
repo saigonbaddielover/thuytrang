@@ -48,12 +48,12 @@ Việc chưa đối chiếu công nợ cuối năm không tự nó chứng minh 
 - Yêu cầu cung cấp chứng từ gốc hoặc dữ liệu hóa đơn điện tử có thể xác minh; đối chiếu số hóa đơn, ngày, số tiền và thông tin khách hàng với sổ chi tiết doanh thu, công nợ và sổ cái.
 - Kiểm tra hợp đồng, đơn đặt hàng, phiếu xuất kho, chứng từ vận chuyển và biên bản giao nhận hoặc nghiệm thu để xác minh giao dịch thực sự phát sinh và đáp ứng điều kiện ghi nhận doanh thu.
 - Gửi thư xác nhận trực tiếp cho khách hàng được lựa chọn về số dư phải thu hoặc thông tin giao dịch cuối năm. Kiểm toán viên phải kiểm soát việc gửi, nhận và đánh giá phản hồi xác nhận.
-- Nếu không nhận được phản hồi, thực hiện thủ tục thay thế thích hợp như kiểm tra khoản tiền thu sau ngày khóa sổ, sao kê ngân hàng và chứng từ giao hàng; điều tra các chênh lệch phát hiện được. Không coi việc khách hàng không phản hồi là xác nhận số liệu.
+- Nếu không nhận được phản hồi, thực hiện thủ tục thay thế thích hợp như kiểm tra khoản tiền thu sau ngày khóa sổ, sao kê ngân hàng và chứng từ giao hàng; điều tra các chênh lệch phát hiện được. Không coi việc khách hàng không phản hồi là xác nhận số liệu. Nếu kiểm toán viên xác định phản hồi thư xác nhận dạng khẳng định là không thể thiếu, thủ tục thay thế không thể cung cấp bằng chứng cần thiết; nếu không có phản hồi, phải đánh giá ảnh hưởng đến cuộc kiểm toán và ý kiến kiểm toán theo VSA 505, đoạn 13, và VSA 705.
 - Kiểm tra các giao dịch trước và sau ngày khóa sổ, kể cả hàng bán bị trả lại hoặc giảm giá sau kỳ, để đánh giá việc ghi nhận doanh thu đúng kỳ; mở rộng kiểm tra nếu phát hiện dấu hiệu bất thường.
 
-Sau khi thực hiện các thủ tục trên, kiểm toán viên đánh giá tổng hợp bằng chứng thu thập được và chỉ đưa ra kết luận khi bằng chứng đã đầy đủ, thích hợp. Nếu vẫn không thu thập được bằng chứng cần thiết, phải xem xét ảnh hưởng đến ý kiến kiểm toán.
+Sau khi thực hiện các thủ tục trên, kiểm toán viên đánh giá tổng hợp bằng chứng thu thập được và chỉ đưa ra kết luận khi bằng chứng đã đầy đủ, thích hợp. Nếu vẫn không thể thu thập đầy đủ bằng chứng kiểm toán thích hợp, phải đưa ra ý kiến ngoại trừ khi ảnh hưởng có thể có của sai sót chưa được phát hiện là trọng yếu nhưng không lan tỏa; từ chối đưa ra ý kiến khi ảnh hưởng có thể có là trọng yếu và lan tỏa (VSA 705, đoạn 07(b), 09).
 
-Căn cứ: VSA 500 (đoạn 05–11, A31), VSA 505 (đoạn 07, 10–16), VSA 330 (đoạn 18–21), VAS 14 (đoạn 10).
+Căn cứ: VSA 500 (đoạn 05–11, A31), VSA 505 (đoạn 07, 10–16), VSA 705 (đoạn 07(b), 09), VSA 330 (đoạn 18–21), VAS 14 (đoạn 10).
 
 ## Câu 4 (2 điểm)
 
@@ -66,7 +66,7 @@ Kiểm toán viên cần thu thập thông tin về:
 - Hệ thống thông tin và kiểm soát nội bộ: quy trình từ giao dịch tại điểm bán (POS) đến phần mềm kế toán; việc phân quyền, phê duyệt giảm giá, sửa hoặc hủy giao dịch, truyền dữ liệu và đối chiếu doanh thu với tiền thu thực tế; quy trình nhập, xuất và kiểm kê hàng hóa.
 - Thông tin tài chính: doanh thu, tỷ suất lợi nhuận gộp, hàng tồn kho, tiền và biến động theo từng cửa hàng, từng khu vực, đặc biệt trong các đợt khuyến mãi cuối năm.
 
-Trên cơ sở đó, thực hiện phân tích sơ bộ, xác định mức trọng yếu và đánh giá rủi ro có sai sót trọng yếu, tập trung vào doanh thu, tiền, hàng tồn kho và giá vốn; xem xét rủi ro gian lận trong ghi nhận doanh thu.
+Trên cơ sở đó, thực hiện phân tích sơ bộ, xác định mức trọng yếu và đánh giá rủi ro có sai sót trọng yếu, tập trung vào doanh thu, tiền, hàng tồn kho và giá vốn. Theo VSA 240, đoạn 26, kiểm toán viên phải xuất phát từ giả định có rủi ro sai sót trọng yếu do gian lận trong ghi nhận doanh thu, xác định loại doanh thu, giao dịch hoặc cơ sở dẫn liệu có rủi ro. Nếu có căn cứ kết luận giả định không phù hợp, phải lưu căn cứ trong hồ sơ kiểm toán (đoạn 47); giả định này không đồng nghĩa doanh nghiệp đã gian lận.
 
 **b) Ảnh hưởng của số lượng điểm bán và chương trình khuyến mãi đến kế hoạch kiểm toán**
 
@@ -76,4 +76,4 @@ Trên cơ sở đó, thực hiện phân tích sơ bộ, xác định mức tr�
 
 Từ kết quả đánh giá rủi ro, kiểm toán viên xác định nội dung, lịch trình và phạm vi thử nghiệm kiểm soát, thử nghiệm cơ bản; tăng cường kiểm tra tại các khu vực và giao dịch có rủi ro cao nhằm giảm rủi ro kiểm toán xuống mức thấp có thể chấp nhận được.
 
-Căn cứ: VSA 300 (đoạn 07–09), VSA 315 (đoạn 05–06, 11–31), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18), VSA 240 (đoạn 26–27).
+Căn cứ: VSA 300 (đoạn 07–09), VSA 315 (đoạn 05–06, 11–31), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18), VSA 240 (đoạn 26–27, 47).
