@@ -1,4 +1,4 @@
-# Document Design System - v2.2
+# Document Design System - v2.3
 
 Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện, độc lập với môn học. **Source of Truth cho thông số máy đọc: [scripts/config/document_style.json](scripts/config/document_style.json)**. Tài liệu này giải thích cách áp dụng. Khi đổi thông số, cập nhật JSON, tài liệu và cơ chế chuẩn hóa. Áp dụng cho tài liệu tạo mới hoặc tài liệu được yêu cầu xuất lại; không tự động ghi đè các sản phẩm cũ.
 
@@ -25,6 +25,7 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 | Giãn dòng | 1,15 |
 | Sau đoạn | 3 pt |
 | Trước tiêu đề câu/phần | 6 pt |
+| Trước tiêu đề ý a/b | 3 pt |
 
 ## Paragraph Formatting và danh sách
 
@@ -61,9 +62,11 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 
 - Header nội dung tối giản: tên môn, mã đề, điều kiện chuyên môn nếu đề có. Không thêm logo hay thông tin hành chính. Đề và lời giải dùng cùng hệ thống định dạng; lời giải bắt đầu trang mới.
 - Câu hỏi có nội dung trên cùng dòng: chỉ nhãn câu ở cỡ tiêu đề, phần nội dung 11 pt. Giữ nguyên các ký hiệu, đơn vị, chỉ số trên/dưới và nhấn mạnh có ý nghĩa; không sửa đáp án, số liệu hay công thức khi chuẩn hóa.
-- Giữ tiêu đề cùng nội dung theo sau, nhóm câu trắc nghiệm ngắn cùng lựa chọn; nhóm Nợ/Có, nhãn nghiệp vụ và phép tính không bị cắt bất hợp lý. Bài tập định giá dài có phương trình bắt đầu ở trang mới; cân nhắc ngắt trang để giữ bảng so sánh trên một trang.
+- Giữ tiêu đề cùng nội dung theo sau, nhóm câu trắc nghiệm ngắn cùng lựa chọn; nhóm Nợ/Có, nhãn nghiệp vụ và phép tính không bị cắt bất hợp lý. Các câu và phần trong lời giải nối tiếp tự nhiên, kể cả bài tập có phương trình; không mặc định mỗi câu/phần bắt đầu ở trang mới. Chỉ giữ tiêu đề với nội dung ngay sau, không khóa nguyên câu dài vào một trang. Chỉ ngắt trang thủ công khi có yêu cầu cụ thể hoặc thật sự cần để tránh lỗi bố cục, không để khoảng trắng lớn vô lý.
 - Bảng dùng Word Table thật, đường kẻ mảnh màu xám, tiêu đề xám nhạt đậm, cột vừa vùng in. Hàng không bị chia trang; lặp tiêu đề khi cần. Công thức căn giữa, có thể chỉnh sửa. Không raster hóa lời giải.
 - Giữ khoảng trắng có chủ đích, không ép font nhỏ hơn quy chuẩn chỉ để giảm số trang.
+- Tiêu đề câu trong lời giải chỉ ghi số câu và tên nội dung (nếu có), bỏ phần ghi điểm như `Câu 1 (3 điểm)` thành `Câu 1`. Không bỏ điểm số hoặc thay đổi nội dung ở đề gốc.
+- QA v2.3: kiểm tra lời giải không còn điểm số trong tiêu đề câu và không có ngắt trang cưỡng bức gây khoảng trắng bất hợp lý; giữ ranh giới đề/lời giải nếu ghép chung.
 
 ## Thực thi và QA
 

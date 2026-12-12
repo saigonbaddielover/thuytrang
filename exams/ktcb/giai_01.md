@@ -1,6 +1,6 @@
 # LỜI GIẢI - ĐỀ 01
 
-## Câu 1 (3 điểm)
+## Câu 1
 
 **a) Nguyên tắc đạo đức nghề nghiệp cần tuân thủ**
 
@@ -20,7 +20,7 @@ Nếu quan hệ thân nhân thuộc trường hợp quy định tại khoản 7 
 
 Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 110, 120 và các đoạn 290.6, 290.126-290.129; Luật Kiểm toán độc lập, khoản 7 Điều 19.
 
-## Câu 2 (2 điểm)
+## Câu 2
 
 **a) Sai.** Kiểm toán tài chính không chỉ do kiểm toán viên nội bộ thực hiện mà còn có thể do kiểm toán viên độc lập và kiểm toán viên nhà nước thực hiện, tùy đối tượng, mục đích và phạm vi kiểm toán.
 
@@ -30,7 +30,7 @@ Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán 
 
 **d) Đúng.** Rủi ro kiểm soát là khả năng sai sót trọng yếu phát sinh mà hệ thống kiểm soát nội bộ của đơn vị không ngăn ngừa hoặc không phát hiện và sửa chữa kịp thời (VSA 200, đoạn 13).
 
-## Câu 3 (3 điểm)
+## Câu 3
 
 **a) Áp dụng xét đoán nghề nghiệp để đánh giá bằng chứng kiểm toán**
 
@@ -55,7 +55,7 @@ Chỉ kết luận về khoản mục khi đã có đầy đủ bằng chứng t
 
 Căn cứ: VSA 200 (đoạn 15-17), VSA 500 (đoạn 05-11), VSA 501 (đoạn 04-07), VSA 705 (đoạn 07(b), 09).
 
-## Câu 4 (2 điểm)
+## Câu 4
 
 **a) Các công việc quan trọng trong giai đoạn lập kế hoạch kiểm toán**
 

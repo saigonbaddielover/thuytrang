@@ -1,6 +1,6 @@
 # LỜI GIẢI - ĐỀ 02
 
-## Câu 1 (3 điểm)
+## Câu 1
 
 **a) Nguyên tắc đạo đức nghề nghiệp có thể bị vi phạm**
 
@@ -22,7 +22,7 @@ Tuy nhiên, việc cung cấp dịch vụ tư vấn thuế không mặc nhiên v
 
 Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 120, các đoạn 290.6-290.10, 290.31-290.32, 290.179, 290.184-290.187; điểm a, b khoản 1 Điều 30 Luật Kiểm toán độc lập; VSA 300 (đoạn 06).
 
-## Câu 2 (2 điểm)
+## Câu 2
 
 **a) Đúng.** Theo mô hình rủi ro kiểm toán, AR = IR * CR * DR. Trong đó, AR là rủi ro kiểm toán, IR là rủi ro tiềm tàng, CR là rủi ro kiểm soát và DR là rủi ro phát hiện. Rủi ro có sai sót trọng yếu gồm rủi ro tiềm tàng và rủi ro kiểm soát; kiểm toán viên căn cứ vào mức rủi ro này để xác định mức rủi ro phát hiện có thể chấp nhận được (VSA 200, đoạn 13).
 
@@ -32,7 +32,7 @@ Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán 
 
 **d) Sai.** Bằng chứng kiểm toán phải bảo đảm cả tính đầy đủ (số lượng) và tính thích hợp (chất lượng, gồm tính phù hợp và độ tin cậy). Thu thập nhiều bằng chứng có chất lượng thấp không nhất thiết bù đắp được sự thiếu hụt về chất lượng bằng chứng (VSA 500, đoạn 05, A8-A9).
 
-## Câu 3 (3 điểm)
+## Câu 3
 
 **a) Áp dụng xét đoán nghề nghiệp để đánh giá mức độ ảnh hưởng của sai sót**
 
@@ -58,7 +58,7 @@ Nếu xe thực sự được bán trong năm 2025 và số dư cuối năm 2024
 
 Căn cứ: VAS 03 (đoạn 37-38), VAS 23 (đoạn 03, 06-08, 19-20), VSA 200 (đoạn 15-16), VSA 560 (đoạn 06-09), VSA 320 (đoạn 02-06), VSA 450 (đoạn 05, 08-12).
 
-## Câu 4 (2 điểm)
+## Câu 4
 
 **a) Công việc lập kế hoạch để nhận diện và đánh giá rủi ro có sai sót trọng yếu**
 

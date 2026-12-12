@@ -224,7 +224,7 @@ def apply_style_definitions(parts):
         if heading:setv(st,'next',val='BodyText');get(st,'qFormat')
         pp=get(st,'pPr')
         for k in ('numPr','tabs','ind','jc','spacing','keepNext','keepLines','widowControl','outlineLvl'):remove(pp,k)
-        setv(pp,'spacing',before=BEFORE if role in ('section','question','subheading') else 0,after=AFTER,line=round(TABLE['line_spacing']*240) if role=='table' else LINE,lineRule='auto')
+        setv(pp,'spacing',before=twip(PARA['subheading_before_pt']) if role=='subheading' else (BEFORE if role in ('section','question') else 0),after=AFTER,line=round(TABLE['line_spacing']*240) if role=='table' else LINE,lineRule='auto')
         if role in ('section','question','subheading'):
             get(pp,'outlineLvl',PP_ORDER).set(Q('val'),str({'section':0,'question':1,'subheading':2}[role]))
         if heading:get(pp,'keepNext',PP_ORDER).set(Q('val'),'1')
@@ -290,6 +290,21 @@ def math_signature(x):
         return (n.tag,tuple(sorted(n.attrib.items())),n.text or '',tuple(v for c in n if (v:=structure(c)) is not None))
     return [structure(n) for n in x.xpath('//m:oMathPara|//m:oMath[not(ancestor::m:oMathPara)]',namespaces=NS)]
 
+def omit_solution_question_points(p):
+    """Remove a question's point allocation only from solution headings."""
+    before=text(p)
+    match=re.match(r'^\s*Câu\s+\d+(?:\.\d+)?[.:]?([ \t]*\(\s*\d+(?:[.,]\d+)?\s*điểm\s*\))',before,re.I)
+    if not match:return
+    a,b=match.span(1)
+    if not before[b:].strip():b=len(before)
+    pos=0
+    for n in p.xpath('.//w:t',namespaces=NS):
+        t=n.text or '';end=pos+len(t)
+        lo=max(0,a-pos);hi=min(len(t),b-pos)
+        if lo<hi:n.text=t[:lo]+t[hi:]
+        pos=end
+    assert text(p)==before[:a]+before[b:],'Unexpected question heading change'
+
 def normalize_solution_punctuation(p):
     """Replace only the configured punctuation in solution text, not OMML or source exams."""
     replacements=str.maketrans(CHARACTER['solution_punctuation_replacements'])
@@ -332,10 +347,12 @@ def apply_paragraph(p,solution,kind,role_split=None):
     sp=get(pp,'spacing',PP_ORDER);sp.attrib.clear()
     heading=role in ('subject','exam_code','solution_title','section','question','subheading') or split is not None
     get(pp,'pStyle',PP_ORDER).set(Q('val'),SEMANTIC['question' if split is not None else role])
-    for k,v in {'before':BEFORE if heading and role not in ('subject','exam_code','solution_title') else str(twip(PARA['before_pt'])),
+    for k,v in {'before':str(twip(PARA['subheading_before_pt'])) if role=='subheading' else (BEFORE if heading and role not in ('subject','exam_code','solution_title') else str(twip(PARA['before_pt']))),
                 'after':str(twip(LIST['after_pt'])) if role=='list' else AFTER,'line':str(round(TABLE['line_spacing']*240)) if role=='table' else LINE,'lineRule':'auto'}.items():
         sp.set(Q(k),v)
     get(pp,'widowControl',PP_ORDER).set(Q('val'),'1' if PARA['widow_control'] else '0')
+    if solution and role!='solution_title' and PARA.get('solution_continuous_flow'):
+        remove(pp,'pageBreakBefore')
     if solution and role=='section' and PARA.get('math_section_new_page') and re.match(r'^Phần\s+[IVX]+\.\s*Bài tập',text(p).strip(),re.I) and p.xpath('following-sibling::w:p[.//m:oMath]',namespaces=NS):
         get(pp,'pageBreakBefore',PP_ORDER).set(Q('val'),'1')
     if (heading and PARA['keep_heading_with_next']) or text(p).strip().startswith('Nợ TK'):
@@ -526,7 +543,9 @@ def normalize(source,output,kind='auto',force=False):
     # Marker conversion checks each removed prefix; all remaining body tokens
     # and equation structures must be unchanged by styling.
     for p,solution,rs in roles:
-        if solution:normalize_solution_punctuation(p)
+        if solution:
+            normalize_solution_punctuation(p)
+            if rs[0]=='question' and PARA.get('omit_solution_question_points'):omit_solution_question_points(p)
     if CHARACTER['trim_redundant_prose_spaces']:
         for p,solution,rs in roles:
             if solution and rs==('body',None):clean_prose_spaces(p)

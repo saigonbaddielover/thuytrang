@@ -1,6 +1,6 @@
 # LỜI GIẢI - ĐỀ 03
 
-## Câu 1 (3 điểm)
+## Câu 1
 
 **a) Những nguy cơ đạo đức đối với kiểm toán viên**
 
@@ -22,7 +22,7 @@ Các nguy cơ trên có thể dẫn đến việc làm sai lệch chi phí, lợ
 
 Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, đoạn 100.12, Chương 110, 120 và các đoạn 290.6-290.10; điểm c, i khoản 1 Điều 13 và khoản 13 Điều 29 Luật Kiểm toán độc lập; VSA 240 (đoạn 32, 38, 40-43).
 
-## Câu 2 (2 điểm)
+## Câu 2
 
 **a) Đúng.** Thử nghiệm kiểm toán bao gồm thử nghiệm kiểm soát và thử nghiệm cơ bản. Trong đó, thử nghiệm cơ bản gồm kiểm tra chi tiết các giao dịch, số dư tài khoản, thông tin thuyết minh và thủ tục phân tích cơ bản nhằm phát hiện sai sót trọng yếu ở cấp độ cơ sở dẫn liệu. Như vậy, thủ tục phân tích cơ bản và kiểm tra chi tiết đều thuộc các thử nghiệm kiểm toán, nhưng không phải là toàn bộ các loại thử nghiệm (VSA 330, đoạn 04).
 
@@ -32,7 +32,7 @@ Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán 
 
 **d) Đúng.** Rủi ro tiềm tàng là khả năng tồn tại sai sót trọng yếu ở cấp độ cơ sở dẫn liệu trước khi xem xét các kiểm soát có liên quan. Rủi ro này xuất phát từ đặc điểm hoạt động, giao dịch và môi trường của đơn vị được kiểm toán. Kiểm toán viên có thể đánh giá nhưng không trực tiếp kiểm soát rủi ro tiềm tàng bằng các thủ tục kiểm toán; thay vào đó, kiểm toán viên điều chỉnh nội dung, lịch trình và phạm vi thủ tục để kiểm soát rủi ro phát hiện (VSA 200, đoạn 13).
 
-## Câu 3 (3 điểm)
+## Câu 3
 
 **a) Đánh giá tính thích hợp của bằng chứng kiểm toán**
 
@@ -55,7 +55,7 @@ Sau khi thực hiện các thủ tục trên, kiểm toán viên đánh giá t�
 
 Căn cứ: VSA 500 (đoạn 05-11, A31), VSA 505 (đoạn 07, 10-16), VSA 705 (đoạn 07(b), 09), VSA 330 (đoạn 18-21), VAS 14 (đoạn 10).
 
-## Câu 4 (2 điểm)
+## Câu 4
 
 **a) Các thông tin cần tìm hiểu trong giai đoạn lập kế hoạch**
 
