@@ -1,144 +1,103 @@
-# Quy trình kiểm tra ảnh đề thi và lời giải
+# Exam Processing Skill — Số hóa, kiểm chứng và xuất bản đề thi
 
-## Workspace chính và quy trình Linux
+Tài liệu này có hai phần: **I. Workflow tái sử dụng** (quy trình áp dụng cho mọi đề/môn mới) và **II. Nhật ký kiểm chứng** (kết quả, quyết định và bằng chứng QA của các đề đã xử lý). Khi có đầu vào mới, đọc Phần I trước, chỉ tra Phần II khi cần tham khảo tiền lệ; không dùng đáp án của đề cũ để thay cho kiểm chứng độc lập.
 
-- Workspace chính: `/home/manhnd/workspace/thuytrang` (Ubuntu/Mares). Bản trên `masus:D:/workspace/thuytrang` là bản sao cũ, không chỉnh song song. Đã copy cả .git và thay đổi chưa commit. Dùng Git để khôi phục đề-only khi cần tạo lại bản ghép.
-- Script Windows cũ giữ trong `windows/`; script Linux mới trong `linux/`. Xem [linux/README.md](linux/README.md).
-- Dùng Python/Pillow để đọc ảnh gốc (EXIF-aware); lxml/OOXML để ghép lời giải; Pandoc để dựng DOCX độc lập; LibreOffice headless + Poppler để render QA. Không dùng Word COM qua SSH.
-- Quy trình: đọc ảnh và Markdown, tự giải/kiểm tra, sửa giai.md tại chỗ, dựng file ghép trong /tmp, render bản đề tối giản (đề-only) và file ghép trong cùng renderer, đối chiếu từng ảnh trang đề bằng cmp/sha256, xem từng trang lời giải, chỉ thay thế file chính khi đạt. Không chạy append lên file đã có lời giải; lấy đề-only từ Git (baseline đầy đủ trước tối giản: commit `41152f7`; khi tái tạo cần tối giản trước khi ghép).
-- Markdown bảng phải là bảng pipe hình chữ nhật; ảnh bảng lời giải cần chép thành bảng/chữ chỉnh sửa được trước khi ghép. Không coi việc xuất DOCX thành công là kiểm chứng lời giải. Các giả định và điểm không đọc chắc ghi rõ trong tài liệu kiểm chứng; bài làm chỉ ghi giả định ngắn thực sự cần cho kết quả.
-- Giữ nguyên tên môn, mã đề, nội dung câu hỏi và các điều kiện giải bài. Bỏ logo và header/footer hành chính. Lời giải bắt đầu tại section mới, header/footer trống. Bản 9212.1 được render 6 trang, phần đề 2 trang giữ nguyên pixel trong LibreOffice; Microsoft Word chưa được kiểm tra.
+# Phần I. Workflow tái sử dụng
 
-### Làm remote hiệu quả qua SSH
+## 1. Input, output và cấu trúc repository
 
-- Lệnh ngắn: ssh -o BatchMode=yes -o ConnectTimeout=8 masus hostname. Kiểm tra exit code và timeout; Windows dùng PowerShell, không dùng lệnh Linux trực tiếp.
-- Lệnh PowerShell dài: lưu script UTF-8 và truyền bằng SCP hoặc gửi base64 qua stdin cho một PowerShell command ngắn; tránh EncodedCommand quá dài (giới hạn Windows cmd.exe). Không dùng iex cho chuỗi phức tạp; tạo ScriptBlock và gọi bằng &. Dùng $ErrorActionPreference='Stop', log rõ từng bước.
-- Copy repo nhiều file nhỏ: dùng một luồng TAR qua SSH thay vì SCP -r. Ví dụ chạy từ Linux: ssh -o BatchMode=yes masus 'tar.exe -C D:/workspace -cf - thuytrang' > /tmp/thuytrang.tar; kiểm tra tar -tf, giải nén vào thư mục mới, kiểm tra git fsck và git status. Không ghi đè một workspace đang có thay đổi. SCP phù hợp file đơn.
-- Mares exec_session_start/write_stdin có thể dùng với lệnh dài có tiến độ; vẫn có idle TTL/hard TTL. Khi timeout kiểm tra file và process trước khi chạy lại, không tự động lặp lệnh ghi file. Không cần runner riêng cho repo này.
-- Word COM qua SSH non-interactive có thể treo (đã gặp ở bước ghép sau khi tạo được solution.docx); tăng timeout không chữa deadlock. Dùng OOXML + LibreOffice trên Linux; chỉ kiểm tra Word desktop nếu cần. Không kill tiến trình Word không thuộc tác vụ.
-- Khi đồng bộ trở lại Windows, chỉ chuyển file đã QA hoặc dùng Git; kiểm tra thay đổi phía Windows trước khi ghi đè.
+Workspace chính: `/home/manhnd/workspace/thuytrang` trên Ubuntu/Mares. Bản Windows: `D:\workspace\thuytrang` trên masus. Chạy công cụ từ root repo. Linux là workflow mặc định; Windows là phương án tương thích, không chỉnh song song hai bản.
 
-
-## Quy tắc áp dụng cho mọi đề
-
-- **Đề thi đã in là bất biến.** Đọc và đối chiếu theo nguyên văn. Không sửa đề, không góp ý sửa đề. Nếu dữ kiện hoặc cách diễn đạt có nhiều cách hiểu, chọn một cách hiểu có căn cứ cho bài làm; lưu phân tích các cách hiểu và hướng dẫn chấm trong tài liệu kiểm chứng, không đưa vào bài làm.
-- **Dùng lời giải đã soạn làm bản gốc.** Khi cần sửa, chỉnh trực tiếp phần sai hoặc bổ sung phần thiếu theo đúng định dạng sẵn có của lời giải đó. Giữ thứ tự câu và nghiệp vụ, cách đánh số, bố cục, cách xuống dòng và cách trình bày công thức, bảng biểu, định khoản Nợ/Có. Giữ nguyên những đoạn đã đúng. Với mẫu `ktc/de_9212_1`, giữ mục `Câu`, nhãn `NV`, các ý `a)`, `b)` và các dòng Nợ/Có theo mẫu tác giả đã dùng.
-- **Dùng `.docx` cho các file Word tạo mới**, gồm đề thi và lời giải.
-- **Cải tiến script trong lúc làm.** Khi gặp lỗi, thao tác lặp lại hoặc cách chạy gọn hơn, cập nhật script trong `linux/` hoặc `windows/` và kiểm tra lại bằng đề đang làm. Cập nhật hướng dẫn nếu cách chạy thay đổi.
-
-## Chuẩn đầu ra lời giải: bài làm hoàn chỉnh để nộp
-
-**Mục tiêu:** giai.md ở root và phần lời giải trong DOCX là bài thi đã làm xong (exam-ready, copy-ready, score-oriented), không phải hướng dẫn cách giải, báo cáo kiểm chứng hay đáp án dành cho giảng viên. Người đọc có thể chép trực tiếp, không cần biên tập lại. Không cam kết điểm số khi đề hoặc thang chấm chưa rõ.
-
-- Giữ đúng cách biểu diễn của tác giả ở original/giai.md: thứ tự câu, nhãn NV, ý a), b), dòng Nợ/Có, công thức và bảng. Chỉ sửa sai, bổ sung ý cần lấy điểm hoặc rút gọn phần thừa.
-- **Ưu tiên cách B: văn bản tuyến tính, dễ chép.** Ảnh Excel có các bút toán Nợ/Có được chuyển thành từng nghiệp vụ, mỗi tài khoản một dòng, công thức và kết quả ghi trực tiếp; không giữ lưới ô Excel hay nhúng ảnh lời giải vào sản phẩm. Chỉ dùng bảng Markdown/Word khi dữ liệu thực sự cần biểu diễn theo hàng/cột (ví dụ bảng dòng tiền, bảng so sánh). Định dạng nguồn không quyết định định dạng đầu ra. Đọc ảnh và Markdown gốc, tự tính lại rồi hợp nhất vào working giai.md; không sửa original/. Không cần đổi bố cục ba đề đã hoàn thành.
-- **Công thức toán học TTCK:** giữ cách B, không tạo bảng nếu chỉ cần công thức và kết quả. Dùng display math LaTeX trên một dòng, dạng $$...$$, trong working giai.md. Script linux/append_solution.py tự chuyển sang Word Equation (OMML) bằng Pandoc; phân số, lũy thừa, chỉ số dưới là đối tượng chỉnh sửa được, không nhúng ảnh. QA phải kiểm tra trực quan mọi phương trình, không chỉ kiểm tra số lượng XML. Máy Ubuntu cần libreoffice-math để render; nếu thiếu có thể tạo khoảng trắng dù file XML có phương trình. Cài libreoffice-math cùng phiên bản Writer, không nâng cấp/gỡ gói khác. Công thức không cần buộc tất cả đề KTC cũ đổi định dạng.
-- **Bám sát cách trình bày người học đã quen:** nếu công thức gốc đúng, giữ ký hiệu (PV, PV_A, PV_B, I, a, i, k, m, n), dạng phân số, thứ tự biểu diễn, số mũ và cách thay số bằng phần trăm như ảnh/bài giải gốc. Không tự đổi sang ký hiệu khác, lũy thừa âm hoặc số thập phân chỉ vì tương đương đại số. Có thể dùng dạng tương đương để kiểm chứng nội bộ, nhưng bài làm giữ dạng gốc; chỉ sửa công thức sai và nâng chất lượng hiển thị Word Equation.
-- **Kiểm chứng TTCK:** phân biệt thuật ngữ giáo trình và quy định pháp luật tại ngày thi. Chọn đáp án phù hợp nhất nếu phương án chưa diễn đạt chính xác quy định; phân tích ngoại lệ trong tài liệu kiểm chứng, không đưa hướng dẫn chấm vào bài làm. Bài định giá: xác định thời điểm phát hành, dòng tiền, kỳ thanh toán, số kỳ còn lại, lãi suất danh nghĩa và tỷ suất chiết khấu. Tính bằng công thức đóng và tổng dòng tiền chiết khấu độc lập; với niên kim trả cả gốc/lãi, kiểm thêm dư nợ về 0 và không cộng mệnh giá lần nữa. Giữ độ chính xác nội bộ và làm tròn ở kết quả cuối.
-
-- Trắc nghiệm: chốt một đáp án có căn cứ, giải thích trực tiếp và ngắn gọn theo yêu cầu đề. Không ghi "chấp nhận đáp án khác", "khi chấm", phân tích đáp án thay thế hoặc tranh luận về đề.
-- Bài tính: ghi công thức cần thiết, thay số, kết quả, đơn vị. Định khoản: ghi đủ TK Nợ, TK Có, số tiền và bút toán ngoài bảng nếu thuộc nghiệp vụ; không liệt kê nghiệp vụ giả định ngoài phạm vi đề.
-- Giả định thực sự cần thiết: viết một câu ngắn trước phép tính hoặc bút toán tương ứng, chọn một kịch bản nhất quán. Không giấu giả định ảnh hưởng kết quả, nhưng không trình bày dài dòng các kịch bản thay thế.
-- Căn cứ pháp lý: chỉ nhắc ngắn khi cần chứng minh câu trả lời; chi tiết văn bản, mục, điều khoản, liên kết nguồn, lỗi của bản cũ, bất định, phương án khác, lý do sửa và đề xuất hướng dẫn chấm lưu riêng tại investigate_skill.md. Không đưa chúng vào giai.md hay DOCX dưới dạng lời bình của người kiểm chứng.
-- Trước khi xuất Word, đọc lại giai.md dưới góc nhìn thí sinh: mỗi dòng phải là đáp án, lập luận, phép tính, định khoản hoặc dữ kiện cần cho bài làm. Bỏ lời khuyên, lời nhắc biên tập và nhận xét ngoài vai trò thí sinh; không cắt ý giải thích mà đề yêu cầu.
-- Chỉ ghép bản giai.md đã kiểm chứng và đạt chuẩn trên vào DOCX. Giữ nguyên phần đề thi tối giản, bắt đầu lời giải ở trang mới, render và kiểm tra toàn bộ tài liệu.
-
-## Cấu trúc mỗi thư mục đề
-
-- `de_*/original/` chứa toàn bộ ảnh đề, ảnh lời giải và `giai.md` nguyên bản; giữ bất biến. Bản Markdown gốc được khôi phục đúng byte từ commit `99518f3`.
-- Root của mỗi `de_*/` chỉ có hai file: `de_*.docx` và `giai.md` (working copy). Cả 8 đề đã được kiểm chứng; working copy chứa lời giải đã hiệu chỉnh. Chỉ sửa working copy, không sửa original.
-- Khi tham chiếu ảnh trong Markdown working copy, sử dụng đường dẫn tương đối `original/<tên ảnh>`. Đọc ảnh gốc trong original, chép bảng tính thành bảng chỉnh sửa được trước khi ghép.
-
-## Phạm vi hiện tại
-
-Workspace chính `/home/manhnd/workspace/thuytrang` có 8 đề, gồm 5 đề trong `ktc` và 3 đề trong `ttck`. Đã dựng và đối chiếu bản Word của cả 8 đề. Đã kiểm tra và sửa lời giải đề `ktc/de_9212_1`; đã nối lời giải vào DOCX (6 trang: 2 đề + 4 lời giải). Đã kiểm chứng và ghép lời giải đề 9212.2. Đã kiểm chứng và ghép lời giải đề 10046.1. Đã kiểm chứng và ghép lời giải đề 10046.3. Đã kiểm chứng và ghép lời giải đề 10046.4. Hoàn thành 5/5 đề KTC, đã kiểm chứng và ghép lời giải TTCK đề 03; đã kiểm chứng và ghép lời giải TTCK đề 04; đã kiểm chứng và ghép lời giải TTCK đề 06. Hoàn thành 8/8 đề.
-
-| Thư mục | Ảnh đề trong original/ | Tệp lời giải trong original/ |
-| --- | --- | --- |
-| `ktc/de_9212_1` | `1.jpg`, `2.jpg` | `giai.md` |
-| `ktc/de_9212_2` | `1.jpg`, `2.jpg` | `giai.md` |
-| `ktc/de_10046_1` | `1.jpg` | `giai.md` |
-| `ktc/de_10046_3` | `1.jpg` | `giai.md`, `giai_3_4.jpg` |
-| `ktc/de_10046_4` | `1.jpg` | `giai.md`, `giai_3_4.jpg` |
-| `ttck/de_3` | `1.jpg`, `2.jpg` | `giai.md`, `giai_8.jpg` |
-| `ttck/de_4` | `1.jpg`, `2.jpg` | `giai.md`, `giai_7.jpg`, `giai_8.jpg` |
-| `ttck/de_6` | `1.jpg`, `2.jpg` | `giai.md`, `giai_8.jpg` |
-
-## Các bước cho từng đề
-
-1. Liệt kê tệp trong thư mục đề bằng `rg --files` hoặc `Get-ChildItem -LiteralPath`. Xem `original/1.jpg`, `original/2.jpg` theo thứ tự trang. Xác nhận qua tiêu đề, số câu và chỗ nối trang. Nếu chỉ có `1.jpg`, kiểm tra ảnh đã đến hết phần yêu cầu cuối cùng chưa rồi mới kết luận đủ hay thiếu trang.
-2. Mở trực tiếp từng JPG và đọc Markdown bằng `Get-Content -Raw -Encoding UTF8 -LiteralPath <đường-dẫn>`. Phóng to vùng bảng, số liệu nhỏ hoặc chữ nghiêng khi cần. Nếu dùng OCR, đối chiếu kết quả với ảnh, ưu tiên dấu âm, dấu thập phân, phần trăm, đơn vị và số hiệu tài khoản. Ghi vị trí cụ thể của chi tiết chưa đọc chắc.
-3. Lập danh sách câu và ý theo thứ tự đề, kèm trang, dữ kiện, đơn vị và yêu cầu. Ghép từng mục với dòng trong `giai.md` và vùng tương ứng trong ảnh lời giải. Với ảnh bảng tính, đọc cả nhãn hàng/cột, đầu vào, kết quả trung gian và kết quả cuối. Ghi nhận câu thiếu hoặc hai nguồn lời giải mâu thuẫn.
-4. Tự giải từ dữ kiện của đề rồi so với lời giải. Với trắc nghiệm, xét mọi lựa chọn và kiểm tra câu có đúng một đáp án hay không. Với Kế toán công, kiểm tra thời điểm, nguồn kinh phí, thuế, tài khoản Nợ/Có, bút toán ngoài bảng, lô FIFO, hao mòn và kết chuyển. Với `ttck`, kiểm tra mốc thời gian, kỳ tính lãi, quy đổi lãi suất, đơn vị giá, quy tắc làm tròn và số liệu giữa các bảng.
-5. Dùng chế độ kế toán hoặc quy ước ghi trên đề. Khi phải tra cứu, ghi văn bản, phụ lục hoặc điều khoản làm căn cứ. Nếu một nghiệp vụ có nhiều cách hiểu do đề thiếu dữ kiện, ghi cách hiểu dùng để tính, phương án tương ứng và điều kiện chọn phương án đó trong investigate_skill.md; giai.md chỉ chọn một cách giải, ghi giả định ngắn nếu cần.
-6. Tính lại tổng bằng máy tính hoặc mã ngắn. So Nợ/Có trong từng bút toán và tính lại các câu sau chịu ảnh hưởng từ số sửa ở câu trước. Với FIFO, kiểm lại cả số lượng và trị giá tồn cuối. Với kết chuyển, kiểm lại tổng thu, tổng chi và chênh lệch.
-7. Ghi kết quả vào đây theo từng đề, gồm khả năng đọc ảnh, độ phủ lời giải, dữ kiện cần giải thích trong lời giải, lỗi của lời giải và cách sửa. Sau khi sửa lời giải, xem `git diff` để kiểm tra từng thay đổi bám theo định dạng gốc. Khi được yêu cầu dựng đề thành Word, thực hiện các bước dưới đây. Dùng lời giải đã chốt theo chuẩn bài làm hoàn chỉnh để nộp cho tài liệu lời giải.
-
-## Dựng đề thi Word tối giản
-
-1. Đọc đầy đủ ảnh trong original/ theo thứ tự; xác định tên môn, mã đề, câu hỏi, số liệu, phương án, đơn vị và yêu cầu. Không chỉnh sửa đề hoặc dữ liệu gốc. Ghi nhận chi tiết chưa đọc chắc trong tài liệu kiểm chứng.
-2. File DOCX đầu ra chỉ cần tiêu đề MÔN THI, ĐỀ SỐ, nội dung đề và lời giải đã kiểm chứng. Bỏ logo, tên cơ quan/trường/viện, hệ đào tạo, khóa, địa điểm, ngày/ca thi, thời lượng và các hướng dẫn hành chính. Giữ điều kiện ảnh hưởng trực tiếp tới cách giải, như bảng hệ thống tài khoản Thông tư 107 đối với các đề Kế toán công. Ngày thi và thông tin pháp lý vẫn tra từ ảnh original/ khi kiểm chứng.
-3. Dùng bố cục A4, Times New Roman, rõ ràng, gọn; cho phép tự xuống dòng và phân trang. Không cần tái tạo header/footer, khoảng trống hoặc ngắt trang của đề in. Không thay đổi câu hỏi, phương án, số liệu, điểm số, công thức và bảng. Có thể đơn giản hóa bố cục nhưng không được diễn giải lại câu hỏi.
-4. Kiểm chứng lời giải độc lập trước khi sửa giai.md ở root; chỉ đọc bản original/giai.md. Các bảng ảnh lời giải phải chép thành bảng chỉnh sửa được. Khi lời giải đã chốt, dùng linux/append_solution.py ghép vào trang mới của DOCX đề-only đã tối giản. Không ghép lời giải chưa kiểm chứng hoặc ghép lặp.
-5. Render bằng linux/render_exam_preview.py, xem tất cả trang, kiểm tra văn bản/công thức/bảng và ngắt trang. Khi tối giản đề, đối chiếu nội dung câu hỏi trước/sau (không yêu cầu pixel giống bản in). Khi ghép lời giải, đối chiếu pixel với bản đề-only tối giản. Chỉ thay file chính sau QA, cập nhật trạng thái từng đề và Git.
-6. Dùng linux/simplify_exam_docx.py để bỏ phần hành chính từ bản Word đã số hóa. Script Windows JSON dựng theo mẫu in chỉ là phương án cũ, không phải quy chuẩn đầu ra hiện hành.
-
-### Script dùng lại (Windows, quy trình cũ)
-
-Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows bằng PowerShell 7; đây là hướng dẫn lưu lại để tương thích ngược, không dùng làm tiêu chuẩn bố cục hiện hành. Workflow mặc định hiện tại là Linux. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
-
-```powershell
-.\windows\list_exam_files.ps1 | Format-Table -AutoSize
-
-.\windows\export_exam_photo_region.ps1 `
-  -ImagePath .\ktc\de_10046_1\original\1.jpg `
-  -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
-  -Crop 0,0,963,150 -Scale 2
-
-.\windows\build_exam_docx.ps1 `
-  -SpecPath "$env:TEMP\ban-chep.json" `
-  -OutputPath .\ktc\de_9212_2\de_9212_2.docx `
-  -PreviewPdf "$env:TEMP\de_9212_2-preview.pdf"
-
-.\windows\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
-
-.\windows\build_exam_docx.ps1 `
-  -MarkdownPath .\ktc\de_9212_1\giai.md `
-  -OutputPath .\ktc\de_9212_1\giai.docx
+```text
+thuytrang/
+├── exam_processing_skill.md          # workflow + nhật ký
+├── scripts/                          # toàn bộ code
+│   ├── linux/
+│   └── windows/
+├── <mon>/
+│   ├── de_<ma_de>/
+│   │   ├── original/                 # input bất biến
+│   │   │   ├── 1.jpg                 # trang đề 1
+│   │   │   ├── 2.jpg                 # nếu có
+│   │   │   ├── giai.md               # lời giải gốc
+│   │   │   └── giai_*.jpg            # ảnh giải/bảng tính, nếu có
+│   │   ├── giai.md                   # output lời giải đã kiểm chứng
+│   │   └── de_<ma_de>.docx           # output đề + lời giải
+│   └── de_<ma_de_khac>/...
+└── <mon>.pdf                         # PDF tổng hợp các đề của môn
 ```
 
-`list_exam_files.ps1` liệt kê ảnh đề, tệp lời giải và file Word trong từng thư mục đề. Có thể dùng `-Root` để kiểm kê riêng một môn.
+- Để thêm đề/môn mới, người dùng chỉ tạo `<mon>/de_<ma_de>/original/` và đưa ảnh đề theo thứ tự 1, 2, ... cùng Markdown lời giải và ảnh giải (nếu có) vào đó. Hỗ trợ JPG/JPEG/PNG. Dùng mã môn ngắn, mã đề nhất quán với tên thư mục, giữ nguyên mã đề in trên tài liệu.
+- Chỉ đọc `original/`, không đổi tên, chỉnh sửa, xóa, ghi đè hay thay thế bất kỳ byte nào của nguồn. Nếu thiếu dữ liệu, ghi rõ; không bịa nội dung.
+- Mỗi thư mục đề sau khi hoàn thành chỉ giữ `original/`, `giai.md`, `de_<ma_de>.docx`. File PDF cuối cùng duy nhất của mỗi môn nằm ở root. PDF từng đề, Markdown chép đề, DOCX đề-only, ảnh render, log và file tạm chỉ nằm trong thư mục QA riêng dưới /tmp, không đưa vào repo. Không giữ thêm PDF từng đề tại root trừ khi người dùng yêu cầu.
+- Code, hướng dẫn kỹ thuật và tiện ích nằm trong `scripts/`; không đặt script bên cạnh đề. Không hard-code danh sách môn/đề cũ vào quy trình.
+- Chỉ xử lý đề mới hoặc đề được yêu cầu sửa. Khi một đề của môn thay đổi, xuất lại PDF tổng hợp môn đó từ toàn bộ DOCX đã duyệt; không tự sửa đề khác. Giữ nguyên các PDF môn không liên quan.
 
-`export_exam_photo_region.ps1` trích và phóng to vùng nhỏ để đọc chữ. Script tự xoay ảnh theo thông tin EXIF trước khi cắt, nên tọa độ `-Crop` lấy theo ảnh hiển thị đúng chiều. Để xem cả ảnh, bỏ `-Crop`. Có thể dùng `-Grayscale` với logo từ ảnh ám màu. Script dựng DOCX dùng cùng thao tác này khi nhúng logo.
+## 2. Kiểm kê và đọc nguồn
 
-`render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
+1. Kiểm tra Git status, xác định phạm vi yêu cầu và danh sách đề cần xử lý. Dùng `python3 scripts/linux/list_exam_files.py` (Windows: `scripts/windows/list_exam_files.ps1`). Với đề mới, root có thể chưa có giai.md và DOCX: đó là trạng thái đầu vào hợp lệ.
+2. Đọc trực tiếp toàn bộ ảnh đề theo thứ tự số trang; xử lý EXIF, phóng to chữ/ô bảng khi cần bằng `scripts/linux/export_exam_photo_region.py`. Đọc original/giai.md và từng ảnh lời giải. Ưu tiên nhìn ảnh; OCR chỉ là hỗ trợ, phải đối chiếu lại. Xác nhận tên môn, mã đề, ngày thi, số câu, điểm, dữ kiện, đơn vị, dòng chuyển trang và điều kiện áp dụng.
+3. Lập đối chiếu từng câu/ý giữa đề và lời giải, phát hiện thiếu câu, nhầm mã đề, sai số, mâu thuẫn hoặc chữ không đọc chắc. Không mặc định lời giải gốc đúng.
 
-Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](original/giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
+## 3. Kiểm chứng chuyên môn và chuẩn lời giải
 
-Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi chạy script. Mỗi phần tử `pages` là một trang, gồm `blocks` theo thứ tự in. Ví dụ dưới đây minh họa cấu trúc dữ liệu, khi làm thật điền đủ nội dung từ ảnh.
+- Tự giải độc lập từng câu, kiểm tra tất cả lựa chọn trắc nghiệm, phép tính, công thức, lập luận và số liệu liên quan. Tra nguồn tin cậy/văn bản có hiệu lực tại ngày thi hoặc chế độ được đề chỉ định. Ghi nguồn, điều khoản và bất định vào Phần II; không dùng link chưa kiểm tra làm bằng chứng. Nếu đề mơ hồ, chọn một kịch bản có căn cứ, ghi giả định ngắn trong bài làm và các phương án khác trong nhật ký.
+- Kế toán: kiểm tra chế độ tài khoản, nguồn kinh phí, thuế, số dư, Nợ/Có, bút toán ngoài bảng, FIFO, hao mòn/khấu hao, kết chuyển. Tính lại các câu phụ thuộc, đối chiếu tổng thu/chi và cân đối. Không ép chế độ của đề cũ lên môn/đề mới.
+- Định giá tài chính: xác định dòng tiền, thời điểm, kỳ hạn, số kỳ còn lại, lãi suất và đơn vị. Tính bằng công thức và tổng dòng tiền chiết khấu độc lập; với niên kim kiểm dư nợ cuối kỳ bằng 0 và không cộng mệnh giá hai lần. Giữ đủ độ chính xác nội bộ, làm tròn ở kết quả cuối. Với môn mới khác, xây dựng kiểm tra chuyên môn phù hợp.
+- **Đầu ra là bài làm hoàn chỉnh để nộp (exam-ready, copy-ready), không phải tutorial, lời bình kiểm chứng hay hướng dẫn chấm.** Bám sát original/giai.md: giữ đúng phần đã đúng, thứ tự câu, NV, ý a)/b), dòng Nợ/Có và cách biểu diễn. Chỉ sửa sai, bổ sung ý thiếu để trả lời đủ đề và rút gọn phần thừa.
+- **Giữ cách người học đã quen:** giữ ký hiệu, thứ tự biểu diễn, phân số, lũy thừa, cách viết phần trăm nếu đúng. Không thay PV bằng P, 8,5% bằng 0,085 hoặc đổi dạng lũy thừa chỉ vì tương đương. Có thể dùng dạng khác để kiểm chứng nội bộ.
+- **Ưu tiên cách B:** văn bản tuyến tính dễ chép; bút toán từng tài khoản một dòng, bài tính có công thức → thay số → kết quả + đơn vị. Không tái tạo lưới Excel nếu không cần. Bảng dữ liệu thực sự cần hàng/cột (ví dụ so sánh) dùng bảng Markdown và Word Table thật. Không nhúng ảnh lời giải vào sản phẩm.
+- Công thức cần phân số, chỉ số, số mũ dùng display math LaTeX một dòng `$$...$$`; append chuyển thành Word Equation OMML qua Pandoc. Script hiện chưa hỗ trợ inline math tùy ý; không dùng ảnh hay LaTeX thô làm thay thế. Kiểm tra hình thức hiển thị sau render.
+- Trắc nghiệm chốt đáp án và giải thích trực tiếp; không đưa tranh luận chấm điểm vào bài. Lý thuyết đủ ý, không kéo dài không cần thiết. Bài làm chỉ nêu giả định ngắn thực sự cần và căn cứ pháp lý ngắn nếu giúp chứng minh đáp án. Không cam kết điểm tối đa khi chưa có đáp án/thang chấm chính thức.
+- Soạn working giai.md tạm trong QA; đọc lại từ góc nhìn thí sinh. Chỉ đưa vào thư mục đề sau khi kiểm tra đầy đủ.
 
-```json
-{
-  "font": "Times New Roman",
-  "fontSize": 13,
-  "lineSpacing": 17.85,
-  "pages": [
-    {"blocks": [
-      {"text": "ĐỀ SỐ 9212.1", "align": "center", "size": 16, "bold": true},
-      {"runs": [{"text": "CÂU 1 ", "bold": true}, "Nội dung theo ảnh đề"],
-       "after": 2},
-      {"text": "A. Phương án A\tB. Phương án B", "tabs": [230]}
-    ]},
-    {"blocks": ["Dòng bắt đầu trang 2 theo ảnh đề"]}
-  ]
-}
+## 4. Số hóa đề thi và dựng DOCX
+
+- Đề in bất biến về nội dung. Giữ nguyên câu hỏi, phương án, thứ tự, điểm số, số liệu, công thức, bảng và điều kiện giải bài; không sửa cả lỗi đánh máy nếu nó là một phần đề. Header tối giản chỉ gồm MÔN THI, ĐỀ SỐ; giữ điều kiện chuyên môn cần thiết (ví dụ TT107 nếu đề quy định). Bỏ logo, tên trường, khóa, địa điểm, giờ thi, header/footer hành chính. Ngày thi vẫn ghi trong nhật ký để kiểm chứng pháp lý.
+- Bố cục A4, Times New Roman hoặc font tương thích đã kiểm tra khi render, rõ ràng, gọn, tự xuống dòng. Giữ tiêu đề cùng nội dung tiếp theo. Bảng/công thức trong đề phải giữ dữ liệu, biểu diễn chỉnh sửa được khi có thể. Chỉ giữ hình minh họa nếu cần để hiểu câu hỏi.
+- **Đề mới chưa có DOCX:** chép nguyên văn ảnh vào Markdown/structured data tạm, kiểm tra lại bằng mắt, dựng DOCX đề-only. Có thể dùng Pandoc qua `scripts/linux/build_exam_docx.py --markdown ... --output ...`, chỉnh style/section để đúng chuẩn tối giản; không dùng `original/giai.md` làm bản chép đề. Nếu cần dựng bố cục in chi tiết, dùng Windows JSON spec trong `scripts/windows/README.md` hoặc bổ sung công cụ Linux. Công cụ hiện không tự đọc ảnh hay tự giải đề. Kiểm tra mọi nội dung từ ảnh sau khi dựng; chú ý Pandoc có thể tự đánh số danh sách, cần giữ đúng nhãn phương án. Nếu bảng cuối thân đề, bảo đảm có đoạn kết hợp lệ cho append.
+- **Đề đã có DOCX:** dùng bản đề-only đã duyệt, hoặc khôi phục bản đề-only trong Git nếu dựng lại. Không append vào DOCX đã chứa lời giải. Nếu chưa tối giản, dùng `scripts/linux/simplify_exam_docx.py` với tên môn và mã đề; `--tt107` chỉ khi đề yêu cầu. Không áp dụng script này lên file đã tối giản.
+- Giữ một bản đề-only trong thư mục QA đến khi kiểm chứng xong; không lưu thêm bản đề-only trong output. Nếu đề mới cần tái dựng sau này, có thể lấy lại phần đề từ Git nếu có baseline, hoặc tái dựng từ ảnh gốc và kiểm tra lại. Không coi commit của batch cũ là baseline chung.
+- Ghép working giai.md đã kiểm chứng vào section mới bằng `scripts/linux/append_solution.py`, header/footer trống. Lời giải bắt đầu ở trang mới, câu dài/bảng/công thức không bị cắt bất hợp lý. Nếu cần chỉnh ngắt trang/độ rộng cột, chỉ thay phần lời giải và kiểm tra lại phần đề.
+
+Ví dụ lệnh (chạy từ root, thay đường dẫn và mã thực tế):
+
+```bash
+qa=$(mktemp -d /tmp/exam-qa.XXXXXX)
+# Sau khi chép đề từ ảnh vào "$qa/de.md", chưa kèm lời giải:
+python3 scripts/linux/build_exam_docx.py --markdown "$qa/de.md" --output "$qa/de-only.docx"
+# Chỉnh/kiểm tra bố cục đề-only tối giản trước khi tiếp tục.
+# Soạn lời giải đã kiểm chứng tại "$qa/giai.md".
+python3 scripts/linux/append_solution.py "$qa/de-only.docx" "$qa/giai.md" \
+  --output "$qa/combined.docx" --title "LỜI GIẢI – ĐỀ SỐ <ma_de>"
+python3 scripts/linux/render_exam_preview.py "$qa/de-only.docx" "$qa/before" --dpi 150
+python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --dpi 150
 ```
 
-- Các thông số lề, khổ giấy và khoảng cách dùng đơn vị point. Có thể ghi đè trong `paper` bằng các trường `width`, `height`, `left`, `right`, `top`, `bottom`, `header` và `footer`. Giá trị mặc định theo mẫu A4 9212.1.
-- `header` và `footer` dùng danh sách khối tương tự `blocks`. Khi đề có đầu hoặc chân trang riêng ở trang 1, khai báo `firstPage.header` và `firstPage.footer`. Phần bỏ trống trong `firstPage` sẽ để trắng ở trang 1. Ví dụ các đề `ttck` có đầu trang riêng ở trang 1 và chân trang mặc định hiện ở trang 2.
-- Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Có thể dùng `indent` để dịch khung mã đề hoặc thụt dòng phương án. Đoạn văn còn hỗ trợ `firstLineIndent` để căn dòng đầu.
-- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Có thể thêm `grayscale: true` để chuyển logo sang thang xám và `levels: [đen, trắng]` theo thang 0–255 để chỉnh độ tương phản. Dùng `align`, `line`, `before`, `after`, `size`, `bold`, `italic` và `underline` để căn từng đoạn. Đặt `verticalAlign: "subscript"` hoặc `"superscript"` trên một phần tử của `runs` để tạo chỉ số thật trong Word. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
-- Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. Với `-SpecPath`, script còn so văn bản thân đề, đầu trang và chân trang với bản chép JSON. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
+## 5. QA bắt buộc trước khi publish
+
+- Đối chiếu toàn bộ văn bản đề-only với ảnh gốc, bao gồm nhãn, đơn vị và số liệu; đối chiếu lời giải với Markdown đã chốt. Kiểm tra nội dung bảng từng ô và phương trình OMML (không chỉ đếm số lượng).
+- Render đề-only và DOCX ghép bằng cùng LibreOffice/Poppler, cùng DPI (150 mặc định QA). So từng trang đề bằng pixel/sha256 để xác nhận không đổi. Xem trực quan mọi trang lời giải: font tiếng Việt, công thức đủ phân số/chỉ số, bảng không tràn, không mất dòng, không trang trắng ngoài ý muốn. Kiểm tra công thức hiển thị bằng libreoffice-math tương thích với Writer; thiếu math renderer có thể gây khoảng trắng dù XML đủ phương trình.
+- Kiểm tra DOCX hợp lệ (ZIP/OOXML), PDF đọc được và có văn bản có thể tìm kiếm; đối chiếu văn bản và trang render sau export. Không tuyên bố đã kiểm tra Word desktop nếu chỉ dùng LibreOffice. Khi lỗi, sửa bản tạm, render lại, không publish bản chưa đạt.
+- Chỉ sau QA mới thay `<mon>/de_<ma_de>/giai.md` và `de_<ma_de>.docx`. So hash nguồn original trước/sau, đảm bảo không đụng các đề ngoài phạm vi.
+
+## 6. Xuất PDF tổng hợp theo môn
+
+1. Lấy danh sách DOCX hoàn chỉnh của môn, mỗi đề đúng một file đã QA. Xác định thứ tự mã đề rõ ràng (thứ tự người dùng chỉ định, nếu không thì thứ tự số tự nhiên). Không tự bỏ qua đề chưa kiểm chứng; ghi rõ phạm vi PDF nếu môn chưa hoàn tất.
+2. Xuất từng DOCX sang PDF tạm bằng LibreOffice headless, profile riêng, không chỉnh source; ví dụ `libreoffice -env:UserInstallation=file:///tmp/lo-profile-unique --headless --convert-to pdf --outdir "$qa" <docx>`. Mỗi profile dùng riêng; không dùng chung cho các tiến trình đồng thời. So số trang, text và render với bản QA.
+3. Gộp theo thứ tự đã chốt bằng `pdfunite <pdf-tam-1> <pdf-tam-2> ... "$qa/<mon>.pdf"` (nếu chỉ có một đề, copy PDF tạm). Kiểm tra tổng số trang, văn bản và toàn bộ trang gộp khớp PDF từng đề. Chỉ publish `<mon>.pdf` ở root sau khi đạt. Không giữ PDF riêng ở root.
+4. Nếu cần gửi sang máy khác, chuyển file đã QA và đối chiếu SHA-256. Không ghi đè dữ liệu không thuộc phạm vi yêu cầu.
+
+## 7. Nhật ký, code và Git
+
+- Sau mỗi đề, thêm một mục Phần II: ngày kiểm chứng, nguồn đã đọc, đáp án/kết quả gốc và mới, lỗi đã sửa, căn cứ/giả định và bất định, tính lại độc lập, kiểm tra DOCX/PDF, giới hạn kiểm tra. Chỉ ghi điều đã thực hiện, không dựng nguồn hoặc kết quả giả.
+- Cập nhật script khi gặp lỗi hoặc thao tác lặp có thể tái sử dụng; kiểm thử với dữ liệu đang làm hoặc fixture tạm, ghi hướng dẫn kỹ thuật ở `scripts/linux/README.md` hoặc `scripts/windows/README.md`. Không buộc đề đã hoàn thành thay định dạng chỉ vì cải tiến code.
+- Dùng Git để xem thay đổi, bảo toàn original, kiểm tra diff/check, commit đầy đủ các thay đổi thuộc yêu cầu, kiểm tra status và integrity. Không tự khôi phục file người dùng đã chủ động xóa. Push repo private và đồng bộ máy khác chỉ khi được yêu cầu; kiểm tra local/remote và không làm mất thay đổi cục bộ.
+- Công cụ Linux: Python 3 + lxml/Pillow, Pandoc, LibreOffice Writer/Math, Poppler. Chi tiết cài đặt và lệnh xem trong [scripts/linux/README.md](scripts/linux/README.md). Windows PowerShell/Word: [scripts/windows/README.md](scripts/windows/README.md); Word COM qua SSH có thể treo, ưu tiên Linux.
+
+# Phần II. Nhật ký kiểm chứng và lịch sử xuất bản
+
+Các mục dưới đây là hồ sơ lịch sử của từng đề, không phải quy tắc mặc định cho đầu vào mới. Các quyết định chuyên môn chỉ áp dụng trong phạm vi đề tương ứng. Các lần xuất PDF riêng trước đây được giữ trong lịch sử để truy vết, không phải cấu trúc output hiện hành.
 
 ## Kết quả mẫu — Kế toán công, đề 9212.1
 
@@ -285,7 +244,7 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - Câu 7 bổ sung hai vai trò còn thiếu: hỗ trợ huy động vốn sơ cấp gián tiếp thông qua khả năng chuyển nhượng thứ cấp; hình thành giá và phân bổ vốn. Giữ thanh khoản, mở rộng thị trường, linh hoạt; nêu giới hạn minh bạch và rủi ro đối tác/thanh khoản, không đồng nhất OTC với thị trường chỉ giao dịch chứng khoán chưa niêm yết hoặc với UPCoM. Trình bày ngắn đủ ý cho 2 điểm.
 - Câu 8 giả định trả tiền một lần mỗi cuối năm, định giá đầu 2014 sau khoản cuối 2013, phù hợp ảnh lời giải. Kỳ hạn m=11 (2010–2020), n=7 (2014–2020), không nhầm hiệu hai năm là số kỳ. A nhận coupon 85 USD/năm; kỳ cuối nhận 1.085 USD; tổng lãi 935, tổng dòng tiền 1.935; giá A = 974.8352358246287 USD. B trả cả gốc và lãi mỗi năm a=143.4929316335558 USD, tổng dòng tiền 1.578,42 USD và tổng lãi 578,42 USD; không trả thêm mệnh giá lúc đáo hạn. Giá B = 747.0773029671244 USD; giữ a chưa làm tròn khi tính. Các kết quả ảnh Excel (85; 143,4929; 974,8352; 747,08) đúng theo giả định. Kiểm tra Decimal 45 chữ số bằng công thức đóng và cộng riêng từng dòng tiền chiết khấu; kiểm niên kim qua dư nợ sau 4 kỳ =734.470510636814 USD, sau 11 kỳ về 0 trong sai số tính toán. Không so sánh giá B với mệnh giá ban đầu để suy luận chiết khấu/lãi suất vì gốc B đã hoàn trả dần. Giá chấp nhận tối đa theo tỷ suất yêu cầu làm tròn 974,84 và 747,08 USD.
 - Nguồn kiểm chứng: Điều 4, 112 và 118 Luật Chứng khoán (bản hợp nhất 2025) https://thuvienphapluat.vn/van-ban/Chung-khoan/Van-ban-hop-nhat-24-VBHN-VPQH-2025-Luat-Chung-Khoan-651215.aspx ; Quyết định 34/QĐ-HĐTV https://thuvienphapluat.vn/van-ban/Chung-khoan/Quyet-dinh-34-QD-HDTV-2025-Quy-che-hoat-dong-luu-ky-chung-khoan-654998.aspx ; Quyết định 22/QĐ-HĐTV https://dulieuphapluat.vn/van-ban/van-ban-moi/quyet-dinh-22qd-hdtv-nam-2025-ve-quy-che-niem-yet-va-giao-dich-chung-khoan-niem-yet-do-so-giao-dich-chung-khoan-viet-nam-ban-hanh-1222606.html ; IMF về cấu trúc OTC https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/financial-markets ; OpenStax Principles of Finance: https://openstax.org/books/principles-finance/pages/10-2-bond-valuation và https://openstax.org/books/principles-finance/pages/8-3-loan-amortization .
-- Cải tiến linux/append_solution.py: phát hiện display math một dòng, dùng Pandoc tạo OMML, kiểm đủ phương trình, giữ thứ bậc tiêu đề Markdown; không đổi các file đã hoàn thành. Lần render đầu có phương trình trắng do Ubuntu thiếu libreoffice-math; đã cài libreoffice-math và libreoffice-uiconfig-math phiên bản tương thích Writer, không nâng cấp/gỡ gói khác. Đã kiểm hồi quy văn bản KTC 10046.1 không đổi.
+- Cải tiến scripts/linux/append_solution.py: phát hiện display math một dòng, dùng Pandoc tạo OMML, kiểm đủ phương trình, giữ thứ bậc tiêu đề Markdown; không đổi các file đã hoàn thành. Lần render đầu có phương trình trắng do Ubuntu thiếu libreoffice-math; đã cài libreoffice-math và libreoffice-uiconfig-math phiên bản tương thích Writer, không nâng cấp/gỡ gói khác. Đã kiểm hồi quy văn bản KTC 10046.1 không đổi.
 - DOCX cuối 4 trang: 2 đề, trang 3 Câu 1–7, trang 4 Câu 8. Hai trang đề khớp pixel, 40 dòng văn bản và 7 phương trình khớp Markdown/Pandoc, đã kiểm tra trực quan đầy đủ, chưa kiểm tra Microsoft Word desktop. Không thay đổi original/ hoặc 5 đề KTC.
 
 - Cập nhật cách biểu diễn TTCK 03: khôi phục 7 phương trình theo ảnh gốc (PV_A, PV_B, phân số với lũy thừa dương, 8,5%, 9%, 8%). Tính lại bằng Decimal, kết quả giữ nguyên. DOCX 4 trang; ba trang đầu khớp pixel với bản làm việc trước khi sửa, trang 4 đã xem lại, không sửa original/. Giữ các thay đổi DOCX đã có trước lượt này trong working tree; commit chỉ chứa thay đổi công thức trên baseline HEAD.
@@ -320,3 +279,10 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - Tổng 40 trang; toàn bộ trang khớp pixel ở 150 dpi và văn bản pdftotext -layout với các PDF QA đã duyệt trước đó. Không thay đổi DOCX, giai.md hoặc original/. PDF là bản xuất để đọc/in; khi chỉnh DOCX cần xuất lại PDF tương ứng.
 
 - Gộp các PDF đã xuất theo môn: ktc.pdf (27 trang, thứ tự 9212.1, 9212.2, 10046.1, 10046.3, 10046.4), ttck.pdf (13 trang, thứ tự 03, 04, 06). Dùng pdfunite, kiểm tra văn bản và từng trang render 150 dpi khớp PDF riêng. Giữ đủ 8 PDF riêng; khi cập nhật đề, xuất lại PDF riêng và gộp lại môn tương ứng.
+
+## Chuẩn hóa cấu trúc — 12/12/2026
+
+- Đổi tên investigate_skill.md thành exam_processing_skill.md, tách workflow và nhật ký trong cùng tài liệu; chuyển các script vào scripts/linux/ và scripts/windows/. Giữ nguyên toàn bộ nội dung kiểm chứng lịch sử.
+- Người dùng chủ động xóa 8 PDF riêng tại root; giữ ktc.pdf và ttck.pdf làm đầu ra chính. Không khôi phục các PDF riêng. Từ nay PDF từng đề chỉ là file QA tạm, PDF tổng hợp theo môn là output.
+
+- QA cấu trúc: kiểm kê mặc định phát hiện đủ 8 đề; kiểm thử thư mục môn mới không có output, dựng DOCX từ Markdown chép đề, ghép Word Equation, render 2 trang và so trang đề trùng pixel. Đây là smoke test kỹ thuật, chưa phải kiểm chứng chuyên môn một đề mới thực tế. Script PowerShell đã sửa root mặc định, chưa chạy thử trên Windows.
