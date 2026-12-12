@@ -1,4 +1,4 @@
-# LỜI GIẢI – ĐỀ 02
+# LỜI GIẢI - ĐỀ 02
 
 ## Câu 1 (3 điểm)
 
@@ -20,17 +20,17 @@ Tuy nhiên, việc cung cấp dịch vụ tư vấn thuế không mặc nhiên v
 - Nếu không thuộc trường hợp bị cấm, áp dụng biện pháp bảo vệ thích hợp như tách nhóm tư vấn thuế và nhóm kiểm toán, bố trí chuyên gia thuế không tham gia tư vấn trước đó soát xét độc lập cách xử lý thuế hoặc tham khảo chuyên gia bên ngoài.
 - Chỉ chấp nhận hợp đồng khi đáp ứng các điều kiện chấp nhận kiểm toán, bảo đảm tính độc lập và các nguy cơ đã được loại trừ hoặc giảm xuống mức có thể chấp nhận được. Nếu thuộc trường hợp bị cấm hoặc không thể xử lý nguy cơ một cách thích hợp, phải từ chối hợp đồng kiểm toán. Lưu hồ sơ về kết quả đánh giá và quyết định chấp nhận khách hàng.
 
-Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 120, các đoạn 290.6–290.10, 290.31–290.32, 290.179, 290.184–290.187; điểm a, b khoản 1 Điều 30 Luật Kiểm toán độc lập; VSA 300 (đoạn 06).
+Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 120, các đoạn 290.6-290.10, 290.31-290.32, 290.179, 290.184-290.187; điểm a, b khoản 1 Điều 30 Luật Kiểm toán độc lập; VSA 300 (đoạn 06).
 
 ## Câu 2 (2 điểm)
 
-**a) Đúng.** Theo mô hình rủi ro kiểm toán, AR = IR × CR × DR. Trong đó, AR là rủi ro kiểm toán, IR là rủi ro tiềm tàng, CR là rủi ro kiểm soát và DR là rủi ro phát hiện. Rủi ro có sai sót trọng yếu gồm rủi ro tiềm tàng và rủi ro kiểm soát; kiểm toán viên căn cứ vào mức rủi ro này để xác định mức rủi ro phát hiện có thể chấp nhận được (VSA 200, đoạn 13).
+**a) Đúng.** Theo mô hình rủi ro kiểm toán, AR = IR * CR * DR. Trong đó, AR là rủi ro kiểm toán, IR là rủi ro tiềm tàng, CR là rủi ro kiểm soát và DR là rủi ro phát hiện. Rủi ro có sai sót trọng yếu gồm rủi ro tiềm tàng và rủi ro kiểm soát; kiểm toán viên căn cứ vào mức rủi ro này để xác định mức rủi ro phát hiện có thể chấp nhận được (VSA 200, đoạn 13).
 
 **b) Đúng.** Người sử dụng BCTC thường không trực tiếp tiếp cận được toàn bộ chứng từ, sổ sách và thông tin nội bộ của doanh nghiệp, đồng thời có thể thiếu chuyên môn hoặc điều kiện để xác minh thông tin. Kiểm toán độc lập giúp nâng cao độ tin cậy của BCTC, hỗ trợ người sử dụng đưa ra các quyết định kinh tế.
 
 **c) Sai.** Tính độc lập trong kiểm toán bao gồm cả độc lập về tư tưởng và độc lập về hình thức. Kiểm toán viên phải giữ xét đoán chuyên môn không bị chi phối, đồng thời tránh những tình huống khiến bên thứ ba có hiểu biết hợp lý nghi ngờ tính khách quan của mình (Chuẩn mực đạo đức, đoạn 290.6).
 
-**d) Sai.** Bằng chứng kiểm toán phải bảo đảm cả tính đầy đủ (số lượng) và tính thích hợp (chất lượng, gồm tính phù hợp và độ tin cậy). Thu thập nhiều bằng chứng có chất lượng thấp không nhất thiết bù đắp được sự thiếu hụt về chất lượng bằng chứng (VSA 500, đoạn 05, A8–A9).
+**d) Sai.** Bằng chứng kiểm toán phải bảo đảm cả tính đầy đủ (số lượng) và tính thích hợp (chất lượng, gồm tính phù hợp và độ tin cậy). Thu thập nhiều bằng chứng có chất lượng thấp không nhất thiết bù đắp được sự thiếu hụt về chất lượng bằng chứng (VSA 500, đoạn 05, A8-A9).
 
 ## Câu 3 (3 điểm)
 
@@ -56,7 +56,7 @@ Nếu xác định có sai sót thực tế, kiểm toán viên phải tổng h�
 
 Nếu xe thực sự được bán trong năm 2025 và số dư cuối năm 2024 đã được ghi nhận đúng thì không đặt vấn đề điều chỉnh sai sót này. Do đề bài không cho giá trị xe, mức trọng yếu và các sai sót khác, chưa thể kết luận sai sót (nếu có) là trọng yếu hay không.
 
-Căn cứ: VAS 03 (đoạn 37–38), VAS 23 (đoạn 03, 06–08, 19–20), VSA 200 (đoạn 15–16), VSA 560 (đoạn 06–09), VSA 320 (đoạn 02–06), VSA 450 (đoạn 05, 08–12).
+Căn cứ: VAS 03 (đoạn 37-38), VAS 23 (đoạn 03, 06-08, 19-20), VSA 200 (đoạn 15-16), VSA 560 (đoạn 06-09), VSA 320 (đoạn 02-06), VSA 450 (đoạn 05, 08-12).
 
 ## Câu 4 (2 điểm)
 
@@ -77,4 +77,4 @@ Giá trị hợp đồng và sản xuất tăng đột biến là dấu hiệu c
 
 Các điều chỉnh trên nhằm thu thập bằng chứng đầy đủ, thích hợp và giảm rủi ro phát hiện xuống mức chấp nhận được.
 
-Căn cứ: VSA 300 (đoạn 07–10), VSA 315 (đoạn 05–06, 11–31), VSA 240 (đoạn 26–27, 47), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18–21), VAS 14 (đoạn 10).
+Căn cứ: VSA 300 (đoạn 07-10), VSA 315 (đoạn 05-06, 11-31), VSA 240 (đoạn 26-27, 47), VSA 320 (đoạn 10-11), VSA 330 (đoạn 06-08, 18-21), VAS 14 (đoạn 10).

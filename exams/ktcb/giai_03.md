@@ -1,4 +1,4 @@
-# LỜI GIẢI – ĐỀ 03
+# LỜI GIẢI - ĐỀ 03
 
 ## Câu 1 (3 điểm)
 
@@ -20,7 +20,7 @@ Các nguy cơ trên có thể dẫn đến việc làm sai lệch chi phí, lợ
 - Duy trì thái độ hoài nghi nghề nghiệp, đánh giá lại rủi ro gian lận, tăng cường kiểm tra các bút toán chi phí và bút toán điều chỉnh bất thường; trao đổi với cấp quản lý hoặc Ban quản trị thích hợp của khách hàng khi có dấu hiệu gian lận.
 - Đánh giá lại khả năng tiếp tục hợp đồng. Nếu không thể loại trừ hoặc giảm nguy cơ xuống mức có thể chấp nhận được, không được tiếp tục kiểm toán trong điều kiện mất tính độc lập; xem xét rút khỏi hợp đồng theo quy định pháp luật. Nếu vẫn tiếp tục kiểm toán và phát hiện sai sót trọng yếu không được điều chỉnh, phải phản ánh phù hợp trong ý kiến kiểm toán.
 
-Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, đoạn 100.12, Chương 110, 120 và các đoạn 290.6–290.10; điểm c, i khoản 1 Điều 13 và khoản 13 Điều 29 Luật Kiểm toán độc lập; VSA 240 (đoạn 32, 38, 40–43).
+Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, đoạn 100.12, Chương 110, 120 và các đoạn 290.6-290.10; điểm c, i khoản 1 Điều 13 và khoản 13 Điều 29 Luật Kiểm toán độc lập; VSA 240 (đoạn 32, 38, 40-43).
 
 ## Câu 2 (2 điểm)
 
@@ -53,7 +53,7 @@ Việc chưa đối chiếu công nợ cuối năm không tự nó chứng minh 
 
 Sau khi thực hiện các thủ tục trên, kiểm toán viên đánh giá tổng hợp bằng chứng thu thập được và chỉ đưa ra kết luận khi bằng chứng đã đầy đủ, thích hợp. Nếu vẫn không thể thu thập đầy đủ bằng chứng kiểm toán thích hợp, phải đưa ra ý kiến ngoại trừ khi ảnh hưởng có thể có của sai sót chưa được phát hiện là trọng yếu nhưng không lan tỏa; từ chối đưa ra ý kiến khi ảnh hưởng có thể có là trọng yếu và lan tỏa (VSA 705, đoạn 07(b), 09).
 
-Căn cứ: VSA 500 (đoạn 05–11, A31), VSA 505 (đoạn 07, 10–16), VSA 705 (đoạn 07(b), 09), VSA 330 (đoạn 18–21), VAS 14 (đoạn 10).
+Căn cứ: VSA 500 (đoạn 05-11, A31), VSA 505 (đoạn 07, 10-16), VSA 705 (đoạn 07(b), 09), VSA 330 (đoạn 18-21), VAS 14 (đoạn 10).
 
 ## Câu 4 (2 điểm)
 
@@ -76,4 +76,4 @@ Trên cơ sở đó, thực hiện phân tích sơ bộ, xác định mức tr�
 
 Từ kết quả đánh giá rủi ro, kiểm toán viên xác định nội dung, lịch trình và phạm vi thử nghiệm kiểm soát, thử nghiệm cơ bản; tăng cường kiểm tra tại các khu vực và giao dịch có rủi ro cao nhằm giảm rủi ro kiểm toán xuống mức thấp có thể chấp nhận được.
 
-Căn cứ: VSA 300 (đoạn 07–09), VSA 315 (đoạn 05–06, 11–31), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18), VSA 240 (đoạn 26–27, 47).
+Căn cứ: VSA 300 (đoạn 07-09), VSA 315 (đoạn 05-06, 11-31), VSA 320 (đoạn 10-11), VSA 330 (đoạn 06-08, 18), VSA 240 (đoạn 26-27, 47).

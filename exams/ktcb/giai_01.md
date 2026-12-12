@@ -1,4 +1,4 @@
-# LỜI GIẢI – ĐỀ 01
+# LỜI GIẢI - ĐỀ 01
 
 ## Câu 1 (3 điểm)
 
@@ -18,7 +18,7 @@ Kiểm toán viên cần báo cáo ngay mối quan hệ này với người ph�
 
 Nếu quan hệ thân nhân thuộc trường hợp quy định tại khoản 7 Điều 19 Luật Kiểm toán độc lập, kiểm toán viên hành nghề không được thực hiện kiểm toán cho khách hàng này. Việc chỉ chuyển sang phần hành khác không đủ để khắc phục trường hợp bị cấm.
 
-Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 110, 120 và các đoạn 290.6, 290.126–290.129; Luật Kiểm toán độc lập, khoản 7 Điều 19.
+Căn cứ: Chuẩn mực đạo đức nghề nghiệp kế toán, kiểm toán ban hành theo Thông tư 70/2015/TT-BTC, Chương 110, 120 và các đoạn 290.6, 290.126-290.129; Luật Kiểm toán độc lập, khoản 7 Điều 19.
 
 ## Câu 2 (2 điểm)
 
@@ -47,13 +47,13 @@ Không nên chấp nhận biên bản kiểm kê hiện tại làm căn cứ duy
 
 - Kiểm tra phiếu nhập, phiếu xuất, chứng từ điều chuyển và các giao dịch mua bán hàng trong 15 ngày giữa ngày khóa sổ và ngày kiểm kê; kiểm tra việc ghi nhận đúng kỳ.
 - Xác định lại số lượng tồn tại ngày khóa sổ bằng cách lấy số lượng kiểm kê đã được xác minh, trừ số lượng nhập và cộng số lượng xuất trong 15 ngày sau khóa sổ (đồng thời xử lý các biến động khác nếu có), rồi đối chiếu với sổ kho, sổ chi tiết và sổ cái.
-- Nếu hàng tồn kho trọng yếu, kiểm toán viên phải tham gia kiểm kê hiện vật, trừ khi không thể thực hiện: đánh giá hướng dẫn kiểm kê, quan sát, kiểm tra hiện vật và kiểm kê chọn mẫu; đối chiếu kết quả với sổ kế toán cuối kỳ (VSA 501, đoạn 04–05).
-- Nếu vắng mặt do tình huống không lường trước, phải kiểm kê hoặc quan sát kiểm kê vào ngày khác và kiểm tra giao dịch giữa ngày kiểm kê lại và ngày đơn vị kiểm kê. Nếu việc tham gia kiểm kê không thể thực hiện được, phải áp dụng thủ tục thay thế để thu thập bằng chứng về sự hiện hữu và tình trạng hàng tồn kho (đoạn 06–07).
+- Nếu hàng tồn kho trọng yếu, kiểm toán viên phải tham gia kiểm kê hiện vật, trừ khi không thể thực hiện: đánh giá hướng dẫn kiểm kê, quan sát, kiểm tra hiện vật và kiểm kê chọn mẫu; đối chiếu kết quả với sổ kế toán cuối kỳ (VSA 501, đoạn 04-05).
+- Nếu vắng mặt do tình huống không lường trước, phải kiểm kê hoặc quan sát kiểm kê vào ngày khác và kiểm tra giao dịch giữa ngày kiểm kê lại và ngày đơn vị kiểm kê. Nếu việc tham gia kiểm kê không thể thực hiện được, phải áp dụng thủ tục thay thế để thu thập bằng chứng về sự hiện hữu và tình trạng hàng tồn kho (đoạn 06-07).
 - Làm rõ nguyên nhân chênh lệch, đánh giá ảnh hưởng và đề nghị đơn vị điều chỉnh nếu phát hiện sai sót thực tế.
 
 Chỉ kết luận về khoản mục khi đã có đầy đủ bằng chứng thích hợp. Nếu vẫn không thể thu thập đầy đủ bằng chứng kiểm toán thích hợp, phải đưa ra ý kiến ngoại trừ khi ảnh hưởng có thể có của sai sót chưa được phát hiện là trọng yếu nhưng không lan tỏa; từ chối đưa ra ý kiến khi ảnh hưởng có thể có là trọng yếu và lan tỏa (VSA 705, đoạn 07(b), 09).
 
-Căn cứ: VSA 200 (đoạn 15–17), VSA 500 (đoạn 05–11), VSA 501 (đoạn 04–07), VSA 705 (đoạn 07(b), 09).
+Căn cứ: VSA 200 (đoạn 15-17), VSA 500 (đoạn 05-11), VSA 501 (đoạn 04-07), VSA 705 (đoạn 07(b), 09).
 
 ## Câu 4 (2 điểm)
 
@@ -71,4 +71,4 @@ Căn cứ: VSA 200 (đoạn 15–17), VSA 500 (đoạn 05–11), VSA 501 (đoạ
 - Hệ thống kế toán tập trung giúp xác định luồng chứng từ và dữ liệu từ chi nhánh về trụ sở, đánh giá các kiểm soát về phân quyền, truyền nhận, đối chiếu và tổng hợp số liệu; nhận diện nguy cơ ghi thiếu hoặc trùng giao dịch.
 - Từ đó, kiểm toán viên phân bổ nhân sự và thời gian hợp lý giữa trụ sở và các chi nhánh, dự kiến kiểm tra chứng từ, đối chiếu dữ liệu, xác nhận công nợ và tham gia kiểm kê tại các địa điểm trọng yếu. Kết quả đánh giá kiểm soát là cơ sở lựa chọn phạm vi thử nghiệm kiểm soát và thử nghiệm cơ bản.
 
-Căn cứ: VSA 300 (đoạn 05–12), VSA 315 (đoạn 05–06, 11–31), VSA 320 (đoạn 10–11), VSA 330 (đoạn 06–08, 18).
+Căn cứ: VSA 300 (đoạn 05-12), VSA 315 (đoạn 05-06, 11-31), VSA 320 (đoạn 10-11), VSA 330 (đoạn 06-08, 18).
