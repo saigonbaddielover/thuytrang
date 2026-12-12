@@ -2,6 +2,9 @@
 import zipfile, re, copy, argparse, tempfile, os, subprocess
 from lxml import etree as E
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
+from normalize_docx import normalize, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 P='http://schemas.openxmlformats.org/package/2006/relationships'
@@ -40,15 +43,15 @@ for kind,tag in [('header','hdr'),('footer','ftr')]:
     blank=E.Element(q(W,tag),nsmap={'w':W});add(blank,'p');parts['word/'+name]=xml(blank)
     for typ in ('even','default','first'):
         a=add(new,kind+'Reference',type=typ);a.set(q(R,'id'),rid)
-add(new,'type',val='nextPage');add(new,'pgSz',w=11906,h=16838)
-add(new,'pgMar',top=1100,right=900,bottom=1100,left=900,header=450,footer=450,gutter=0)
+add(new,'type',val='nextPage');add(new,'pgSz',w=mm(PAPER['width_mm']),h=mm(PAPER['height_mm']))
+add(new,'pgMar',**{k:cm(PAPER['margin_cm']) for k in ('top','right','bottom','left')},header=cm(PAPER['header_footer_cm']),footer=cm(PAPER['header_footer_cm']),gutter=0)
 add(new,'cols',space=720)
-def para(text,size=26,bold=False,italic=False,center=False,keep=False,before=0,after=0,parent=None):
+def para(text,size=2*SIZES["body"],bold=False,italic=False,center=False,keep=False,before=0,after=0,parent=None):
     p=el('p');pr=add(p,'pPr')
     if keep:add(pr,'keepNext')
-    add(pr,'spacing',before=before,after=after,line=280,lineRule='auto')
+    add(pr,'spacing',before=before,after=after,line=round(PARA['line_spacing']*240),lineRule='auto')
     if center:add(pr,'jc',val='center')
-    run=add(p,'r');rp=add(run,'rPr');add(rp,'rFonts',ascii='Times New Roman',hAnsi='Times New Roman',eastAsia='Times New Roman',cs='Times New Roman')
+    run=add(p,'r');rp=add(run,'rPr');add(rp,'rFonts',ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
     if bold:add(rp,'b')
     if italic:add(rp,'i')
     add(rp,'sz',val=size);add(rp,'szCs',val=size);add(rp,'lang',val='vi-VN')
@@ -82,7 +85,7 @@ def equation(node,keep=False):
     if keep:add(pr,'keepNext')
     add(pr,'spacing',before=40,after=80,line=280,lineRule='auto')
     add(pr,'jc',val='center')
-    rp=add(pr,'rPr');add(rp,'sz',val=26);add(rp,'szCs',val=26)
+    rp=add(pr,'rPr');add(rp,'sz',val=2*SIZES['equation']);add(rp,'szCs',val=2*SIZES['equation'])
     p.append(copy.deepcopy(node));body.append(p)
 
 def table_rows(start):
@@ -98,7 +101,7 @@ def table(rows):
     borders=add(pr,'tblBorders')
     for side in ('top','left','bottom','right','insideH','insideV'):add(borders,side,val='single',sz=4,color='808080')
     grid=add(tbl,'tblGrid')
-    width=10000//len(rows[0])
+    width=(mm(PAPER['width_mm'])-2*cm(PAPER['margin_cm']))//len(rows[0])
     for _ in rows[0]:add(grid,'gridCol',w=width)
     for k,row in enumerate(rows):
         tr=add(tbl,'tr');trpr=add(tr,'trPr');add(trpr,'cantSplit')
@@ -106,7 +109,7 @@ def table(rows):
         for cell in row:
             tc=add(tr,'tc');tcpr=add(tc,'tcPr');add(tcpr,'tcW',w=width,type='dxa')
             if k==0:add(tcpr,'shd',fill='E7E7E7')
-            para(cell,size=23,bold=k==0,parent=tc)
+            para(cell,size=2*SIZES["table"],bold=k==0,parent=tc)
     body.append(tbl)
 skip_until=0
 for i,raw in enumerate(lines):
@@ -114,7 +117,7 @@ for i,raw in enumerate(lines):
     line=raw.strip()
     if not line or line=='---':continue
     if i==0:
-        para(title,size=32,bold=True,center=True,keep=True,after=140)
+        para(title,size=2*SIZES["solution_title"],bold=True,center=True,keep=True,after=140)
         if re.fullmatch(r'Đề\s+\d+[.\d]*',line,re.I): continue
     if i in math_nodes:
         nxt=next((j for j in range(i+1,len(lines)) if lines[j].strip()),-1)
@@ -123,7 +126,7 @@ for i,raw in enumerate(lines):
         rows,skip_until=table_rows(i);table(rows);continue
     if line.startswith('#') and re.match(r'^#{1,6} ',line):
         level=len(line)-len(line.lstrip('#'))
-        para(line.lstrip('#').strip(),size=30 if level==1 else 28,bold=True,keep=True,before=160 if level==1 else 100,after=60);continue
+        para(line.lstrip('#').strip(),size=2*SIZES["section"] if level==1 else 2*SIZES["question"],bold=True,keep=True,before=160 if level==1 else 100,after=60);continue
     if re.match(r'^\*Câu \d+\.\d+\*',line):
         para(line.replace('*',''),bold=True,keep=True,before=100);continue
     if re.match(r'^- .NV\d+.',line):
@@ -144,5 +147,5 @@ with tempfile.TemporaryDirectory(dir=args.output.resolve().parent) as tmp:
     dest=Path(tmp)/'combined.docx'
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for n,b in parts.items():z.writestr(n,b)
-    dest.replace(args.output)
-print('Original exam body preserved; merged DOCX generated:',args.output)
+    normalize(dest,args.output,force=args.force)
+print('Original exam text verified; styled merged DOCX generated:',args.output)

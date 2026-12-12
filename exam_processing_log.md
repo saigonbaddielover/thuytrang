@@ -202,3 +202,10 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 ## Tách workflow khỏi nhật ký — 12/12/2026
 
 - Tách nguyên phần lịch sử kiểm chứng và xuất bản sang exam_processing_log.md. exam_processing_skill.md chỉ chứa quy trình tái sử dụng, tiêu chuẩn đầu ra và hướng dẫn vận hành. Các bản ghi mới được bổ sung vào nhật ký, không chèn kết quả từng đề vào skill.
+
+## Chuẩn hóa Document Design System — 12/12/2026
+
+- Chốt quy chuẩn tại document_style.md, cấu hình tại scripts/config/document_style.json. Nội dung 11 pt; tiêu đề 13–16 pt, bảng 12 pt, phương trình 13 pt, lề 1,75 cm, giãn dòng 1,15, số trang theo từng đề.
+- Cài Times New Roman thật qua ttf-mscorefonts-installer trên Mares. Không commit file font. PDF nhúng subset Times New Roman; công thức có font toán/renderer chuyên dụng.
+- Chuẩn hóa 8 DOCX bằng normalizer OOXML dùng chung, kiểm tra toàn bộ chữ và cấu trúc 21 phương trình không đổi; giữ nguyên bảng 30 ô, giai.md và original/. Rà soát 40 trang render bằng LibreOffice, giữ nhóm lựa chọn và tách phần định giá hợp lý. Xuất PDF theo môn (KTC 27, TTCK 13), đối chiếu văn bản và pixel với các bản xuất từng đề.
+- Smoke test pipeline Linux mới: dựng đề-only, ghép lời giải có OMML và render; trang đề khớp pixel. Windows có wrapper dùng chung normalizer, chưa chạy thử do cần Python 3 + lxml; chưa kiểm tra Microsoft Word desktop.

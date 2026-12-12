@@ -10,7 +10,10 @@ Workspace chính: `/home/manhnd/workspace/SGBL/thuytrang` trên Ubuntu/Mares. B�
 thuytrang/
 ├── exam_processing_skill.md          # workflow tái sử dụng
 ├── exam_processing_log.md            # nhật ký kiểm chứng, không phải workflow
+├── document_style.md                 # quy chuẩn thẩm mỹ
 ├── scripts/                          # toàn bộ code
+│   ├── config/document_style.json
+│   ├── common/
 │   ├── linux/
 │   └── windows/
 └── exams/                            # toàn bộ dữ liệu và sản phẩm theo môn
@@ -54,11 +57,11 @@ thuytrang/
 ## 4. Số hóa đề thi và dựng DOCX
 
 - Đề in bất biến về nội dung. Giữ nguyên câu hỏi, phương án, thứ tự, điểm số, số liệu, công thức, bảng và điều kiện giải bài; không sửa cả lỗi đánh máy nếu nó là một phần đề. Header tối giản chỉ gồm MÔN THI, ĐỀ SỐ; giữ điều kiện chuyên môn cần thiết (ví dụ TT107 nếu đề quy định). Bỏ logo, tên trường, khóa, địa điểm, giờ thi, header/footer hành chính. Ngày thi vẫn ghi trong exam_processing_log.md để kiểm chứng pháp lý.
-- Bố cục A4, Times New Roman hoặc font tương thích đã kiểm tra khi render, rõ ràng, gọn, tự xuống dòng. Giữ tiêu đề cùng nội dung tiếp theo. Bảng/công thức trong đề phải giữ dữ liệu, biểu diễn chỉnh sửa được khi có thể. Chỉ giữ hình minh họa nếu cần để hiểu câu hỏi.
+- Tuân thủ [document_style.md](document_style.md) và [scripts/config/document_style.json](scripts/config/document_style.json): A4, Times New Roman thật, nội dung 11 pt, lề 1,75 cm và giãn dòng 1,15. Các script dựng và ghép tự áp dụng cấu hình chung. Không dùng font thay thế âm thầm. Giữ tiêu đề cùng nội dung tiếp theo. Bảng/công thức trong đề phải giữ dữ liệu, biểu diễn chỉnh sửa được khi có thể. Chỉ giữ hình minh họa nếu cần để hiểu câu hỏi.
 - **Đề mới chưa có DOCX:** chép nguyên văn ảnh vào Markdown/structured data tạm, kiểm tra lại bằng mắt, dựng DOCX đề-only. Có thể dùng Pandoc qua `scripts/linux/build_exam_docx.py --markdown ... --output ...`, chỉnh style/section để đúng chuẩn tối giản; không dùng `original/giai.md` làm bản chép đề. Nếu cần dựng bố cục in chi tiết, dùng Windows JSON spec trong `scripts/windows/README.md` hoặc bổ sung công cụ Linux. Công cụ hiện không tự đọc ảnh hay tự giải đề. Kiểm tra mọi nội dung từ ảnh sau khi dựng; chú ý Pandoc có thể tự đánh số danh sách, cần giữ đúng nhãn phương án. Nếu bảng cuối thân đề, bảo đảm có đoạn kết hợp lệ cho append.
 - **Đề đã có DOCX:** dùng bản đề-only đã duyệt, hoặc khôi phục bản đề-only trong Git nếu dựng lại. Không append vào DOCX đã chứa lời giải. Nếu chưa tối giản, dùng `scripts/linux/simplify_exam_docx.py` với tên môn và mã đề; `--tt107` chỉ khi đề yêu cầu. Không áp dụng script này lên file đã tối giản.
 - Giữ một bản đề-only trong thư mục QA đến khi kiểm chứng xong; không lưu thêm bản đề-only trong output. Nếu đề mới cần tái dựng sau này, có thể lấy lại phần đề từ Git nếu có baseline, hoặc tái dựng từ ảnh gốc và kiểm tra lại. Không coi commit của batch cũ là baseline chung.
-- Ghép working giai.md đã kiểm chứng vào section mới bằng `scripts/linux/append_solution.py`, header/footer trống. Lời giải bắt đầu ở trang mới, câu dài/bảng/công thức không bị cắt bất hợp lý. Nếu cần chỉnh ngắt trang/độ rộng cột, chỉ thay phần lời giải và kiểm tra lại phần đề.
+- Ghép working giai.md đã kiểm chứng vào section mới bằng `scripts/linux/append_solution.py`, header hành chính trống, số trang liên tục trong từng đề. Lời giải bắt đầu ở trang mới, câu dài/bảng/công thức không bị cắt bất hợp lý. Nếu cần chỉnh ngắt trang/độ rộng cột, chỉ thay phần lời giải và kiểm tra lại phần đề.
 
 Ví dụ lệnh (chạy từ root, thay đường dẫn và mã thực tế):
 
@@ -77,8 +80,8 @@ python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --d
 ## 5. QA bắt buộc trước khi publish
 
 - Đối chiếu toàn bộ văn bản đề-only với ảnh gốc, bao gồm nhãn, đơn vị và số liệu; đối chiếu lời giải với Markdown đã chốt. Kiểm tra nội dung bảng từng ô và phương trình OMML (không chỉ đếm số lượng).
-- Render đề-only và DOCX ghép bằng cùng LibreOffice/Poppler, cùng DPI (150 mặc định QA). So từng trang đề bằng pixel/sha256 để xác nhận không đổi. Xem trực quan mọi trang lời giải: font tiếng Việt, công thức đủ phân số/chỉ số, bảng không tràn, không mất dòng, không trang trắng ngoài ý muốn. Kiểm tra công thức hiển thị bằng libreoffice-math tương thích với Writer; thiếu math renderer có thể gây khoảng trắng dù XML đủ phương trình.
-- Kiểm tra DOCX hợp lệ (ZIP/OOXML), PDF đọc được và có văn bản có thể tìm kiếm; đối chiếu văn bản và trang render sau export. Không tuyên bố đã kiểm tra Word desktop nếu chỉ dùng LibreOffice. Khi lỗi, sửa bản tạm, render lại, không publish bản chưa đạt.
+- Render đề-only đã áp dụng document style và DOCX ghép bằng cùng LibreOffice/Poppler, cùng DPI (150 mặc định QA). So từng trang đề bằng pixel/sha256 để xác nhận không đổi. Xem trực quan mọi trang lời giải: font tiếng Việt, công thức đủ phân số/chỉ số, bảng không tràn, không mất dòng, không trang trắng ngoài ý muốn. Kiểm tra công thức hiển thị bằng libreoffice-math tương thích với Writer; thiếu math renderer có thể gây khoảng trắng dù XML đủ phương trình.
+- Kiểm tra DOCX hợp lệ (ZIP/OOXML), cỡ chữ theo JSON, Times New Roman thật trong PDF (pdffonts; ngoại trừ ký hiệu toán), PDF đọc được và có văn bản có thể tìm kiếm; đối chiếu văn bản và trang render sau export. Không tuyên bố đã kiểm tra Word desktop nếu chỉ dùng LibreOffice. Khi lỗi, sửa bản tạm, render lại, không publish bản chưa đạt.
 - Chỉ sau QA mới thay `exams/<mon>/de_<ma_de>/giai.md` và `de_<ma_de>.docx`. So hash nguồn original trước/sau, đảm bảo không đụng các đề ngoài phạm vi.
 
 ## 6. Xuất PDF tổng hợp theo môn
@@ -93,4 +96,4 @@ python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --d
 - Sau mỗi đề, thêm một mục trong exam_processing_log.md: ngày kiểm chứng, nguồn đã đọc, đáp án/kết quả gốc và mới, lỗi đã sửa, căn cứ/giả định và bất định, tính lại độc lập, kiểm tra DOCX/PDF, giới hạn kiểm tra. Chỉ ghi điều đã thực hiện, không dựng nguồn hoặc kết quả giả.
 - Cập nhật script khi gặp lỗi hoặc thao tác lặp có thể tái sử dụng; kiểm thử với dữ liệu đang làm hoặc fixture tạm, ghi hướng dẫn kỹ thuật ở `scripts/linux/README.md` hoặc `scripts/windows/README.md`. Không buộc đề đã hoàn thành thay định dạng chỉ vì cải tiến code.
 - Dùng Git để xem thay đổi, bảo toàn original, kiểm tra diff/check, commit đầy đủ các thay đổi thuộc yêu cầu, kiểm tra status và integrity. Không tự khôi phục file người dùng đã chủ động xóa. Push repo private và đồng bộ máy khác chỉ khi được yêu cầu; kiểm tra local/remote và không làm mất thay đổi cục bộ.
-- Công cụ Linux: Python 3 + lxml/Pillow, Pandoc, LibreOffice Writer/Math, Poppler. Chi tiết cài đặt và lệnh xem trong [scripts/linux/README.md](scripts/linux/README.md). Windows PowerShell/Word: [scripts/windows/README.md](scripts/windows/README.md); Word COM qua SSH có thể treo, ưu tiên Linux.
+- Công cụ Linux: Python 3 + lxml/Pillow, Pandoc, LibreOffice Writer/Math, Poppler. Cài font bằng scripts/linux/install_fonts.sh; không đưa font độc quyền vào repo public. Chi tiết cài đặt và lệnh xem trong [scripts/linux/README.md](scripts/linux/README.md). Windows PowerShell/Word: [scripts/windows/README.md](scripts/windows/README.md); Word COM qua SSH có thể treo, ưu tiên Linux.

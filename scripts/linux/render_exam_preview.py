@@ -7,6 +7,11 @@ def render(source, out, dpi=140):
     source=Path(source).resolve(); out=Path(out).resolve()
     out.mkdir(parents=True,exist_ok=True)
     if source.suffix.lower()=='.docx':
+        import json
+        cfg=json.loads((Path(__file__).resolve().parents[1]/'config/document_style.json').read_text())
+        font=cfg['font_family']
+        match=subprocess.check_output(['fc-match','-f','%{family}',font],text=True).strip()
+        if match!=font:raise RuntimeError(f'Font {font} not installed; run scripts/linux/install_fonts.sh')
         with tempfile.TemporaryDirectory(prefix='thuytrang-lo-') as tmp:
             subprocess.run(['libreoffice','-env:UserInstallation='+Path(tmp).as_uri(),
                 '--headless','--convert-to','pdf','--outdir',str(out),str(source)],check=True,timeout=120)

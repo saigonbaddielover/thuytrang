@@ -2,6 +2,9 @@
 """Simplify administrative exam layout without changing questions or solutions."""
 import argparse, re, tempfile, zipfile
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
+from normalize_docx import normalize, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
 from lxml import etree as E
 
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -15,7 +18,7 @@ def new(parent,n,**attrs):
     return E.SubElement(parent,q(n),{q(k):str(v) for k,v in attrs.items()})
 def heading(text,sz,bold=True,after=80):
     p=E.Element(q('p')); pp=new(p,'pPr');new(pp,'keepNext');new(pp,'spacing',before=0,after=after,line=260,lineRule='auto');new(pp,'jc',val='center')
-    r=new(p,'r'); rp=new(r,'rPr');new(rp,'rFonts',ascii='Times New Roman',hAnsi='Times New Roman',eastAsia='Times New Roman',cs='Times New Roman')
+    r=new(p,'r'); rp=new(r,'rPr');new(rp,'rFonts',ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
     if bold:new(rp,'b')
     new(rp,'sz',val=sz);new(rp,'szCs',val=sz);new(r,'t').text=text
     return p
@@ -52,7 +55,7 @@ def simplify(source, output, subject, code, basis=None):
         mar=sec.find(q('pgMar'))
         if mar is None:mar=new(sec,'pgMar')
         for k,v in {'top':1000,'bottom':1000,'header':450,'footer':450}.items():mar.set(q(k),str(v))
-    for idx,p in enumerate([heading('MÔN THI: '+subject.upper(),32,after=45),heading('ĐỀ SỐ '+code,30,after=160)]+([heading('Chế độ tài khoản: Thông tư 107/2017/TT-BTC.',22,False,120)] if basis else [])):body.insert(idx,p)
+    for idx,p in enumerate([heading('MÔN THI: '+subject.upper(),2*SIZES['subject'],after=45),heading('ĐỀ SỐ '+code,2*SIZES['exam_code'],after=160)]+([heading('Chế độ tài khoản: Thông tư 107/2017/TT-BTC.',2*SIZES['note'],False,120)] if basis else [])):body.insert(idx,p)
     if solution_index<len(children)-1:
         assert solution==[E.tostring(n,method='c14n') for n in children[solution_index:]], 'Solution XML changed'
     # Clear unused original header/footer XML (avoid retaining administrative text).
@@ -67,8 +70,8 @@ def simplify(source, output, subject, code, basis=None):
         dest=Path(tmp)/'out.docx'
         with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
             for n,b in parts.items():z.writestr(n,b)
-        dest.replace(output)
-    print(source, '->',output, 'question paragraphs verified:',len(exam),'solution preserved:',solution_index<len(children)-1)
+        normalize(dest,output,force=True)
+    print(source, '->',output, 'question paragraphs verified:',len(exam),'solution content preserved:',solution_index<len(children)-1)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
