@@ -91,7 +91,7 @@ def text(p):
     return ''.join(p.xpath('.//w:t/text()',namespaces=NS))
 
 def is_solution_title(t):
-    return bool(re.match(r'^LỜI GIẢI(?:\s*[-–—]\s*|\s+)ĐỀ\b',t.strip(),re.I))
+    return bool(re.match(r'^LỜI GIẢI(?:\s*[-–—]\s*|\s+)(?:ĐỀ\b|\d)',t.strip(),re.I))
 
 def all_bold(p):
     runs=p.xpath('.//w:r[w:t]',namespaces=NS)
@@ -289,6 +289,12 @@ def math_signature(x):
         if E.QName(n).namespace==W and E.QName(n).localname=='rPr': return None
         return (n.tag,tuple(sorted(n.attrib.items())),n.text or '',tuple(v for c in n if (v:=structure(c)) is not None))
     return [structure(n) for n in x.xpath('//m:oMathPara|//m:oMath[not(ancestor::m:oMathPara)]',namespaces=NS)]
+
+def normalize_solution_punctuation(p):
+    """Replace only the configured punctuation in solution text, not OMML or source exams."""
+    replacements=str.maketrans(CHARACTER['solution_punctuation_replacements'])
+    for n in p.xpath('.//w:t[not(ancestor::m:oMath) and not(ancestor::m:oMathPara)]',namespaces=NS):
+        if n.text:n.text=n.text.translate(replacements)
 
 def clean_prose_spaces(p):
     """Collapse only redundant ASCII spaces in plain prose, preserving all other characters."""
@@ -519,6 +525,8 @@ def normalize(source,output,kind='auto',force=False):
     native.save()
     # Marker conversion checks each removed prefix; all remaining body tokens
     # and equation structures must be unchanged by styling.
+    for p,solution,rs in roles:
+        if solution:normalize_solution_punctuation(p)
     if CHARACTER['trim_redundant_prose_spaces']:
         for p,solution,rs in roles:
             if solution and rs==('body',None):clean_prose_spaces(p)

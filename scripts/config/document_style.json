@@ -74,11 +74,20 @@
     "table": "ExamTableText",
     "page_number": "Footer"
   },
-  "style_version": "2.1",
+  "style_version": "2.2",
   "character": {
     "scale_percent": 100,
     "spacing_pt": 0,
     "trim_redundant_prose_spaces": true,
-    "review_justify_gaps": true
+    "review_justify_gaps": true,
+    "solution_punctuation_replacements": {
+      "—": "-",
+      "–": "-",
+      "“": "\"",
+      "”": "\"",
+      "‘": "'",
+      "’": "'",
+      "…": "..."
+    }
   }
 }

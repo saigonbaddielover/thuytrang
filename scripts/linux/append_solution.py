@@ -4,7 +4,7 @@ from lxml import etree as E
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
-from normalize_docx import normalize, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
+from normalize_docx import normalize, is_solution_title, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 P='http://schemas.openxmlformats.org/package/2006/relationships'
@@ -23,10 +23,10 @@ parser.add_argument('--force',action='store_true')
 args=parser.parse_args()
 if args.exam.resolve()==args.output.resolve(): parser.error('Use a separate output; verify before replacing the original')
 if args.output.exists() and not args.force: parser.error('Output exists; pass --force')
-title=args.title or 'LỜI GIẢI – '+args.exam.stem.removeprefix('de_').replace('_','.')
+title=args.title or 'LỜI GIẢI - ĐỀ SỐ '+args.exam.stem.removeprefix('de_').replace('_','.')
 with zipfile.ZipFile(args.exam) as z: parts={n:z.read(n) for n in z.namelist()}
 x=E.fromstring(parts['word/document.xml']); body=x.find(q(W,'body')); sec=body[-1]; assert sec.tag==q(W,'sectPr')
-if any('LỜI GIẢI –' in ''.join(p.itertext()) for p in body.findall(q(W,'p'))): parser.error('Source already contains a solution; use exam-only baseline')
+if any(is_solution_title(''.join(t.text or '' for t in p.iter(q(W,'t')))) for p in body.findall(q(W,'p'))): parser.error('Source already contains a solution; use exam-only baseline')
 if any(n.startswith('word/solution-') for n in parts): parser.error('Source already contains a solution section')
 old=copy.deepcopy(sec); body.remove(sec)
 last=body[-1];assert last.tag==q(W,'p')

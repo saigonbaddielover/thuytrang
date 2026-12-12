@@ -4,7 +4,7 @@ import argparse, re, tempfile, zipfile
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
-from normalize_docx import normalize, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
+from normalize_docx import normalize, is_solution_title, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
 from lxml import etree as E
 
 W='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -27,7 +27,7 @@ def simplify(source, output, subject, code, basis=None):
     with zipfile.ZipFile(source) as z: parts={n:z.read(n) for n in z.namelist()}
     x=E.fromstring(parts['word/document.xml']); body=x.find(q('body'))
     children=list(body)
-    solution_index=next((i for i,n in enumerate(children) if txt(n).strip().startswith('LỜI GIẢI –')),len(children)-1)
+    solution_index=next((i for i,n in enumerate(children) if is_solution_title(txt(n))),len(children)-1)
     # Preserve the solution's XML and section setup, and the entire question text.
     solution=[E.tostring(n,method='c14n') for n in children[solution_index:]]
     exam=children[:solution_index]
