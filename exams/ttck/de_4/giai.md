@@ -50,12 +50,12 @@ Tỷ suất lợi tức yêu cầu: kA = 9,5%/năm; kB = 8%/năm.
 Kỳ hạn phát hành: m = 2019 - 2010 + 1 = 10 năm.
 Số kỳ còn lại: n = 2019 - 2012 + 1 = 8 năm.
 
-### a) Trái phiếu A — Coupon
+### a) Trái phiếu A - Coupon
 
 Thu nhập trái phiếu mỗi năm:
 $$I=i\times M=9\%\times1000=90\ \mathrm{USD}$$
 
-Cuối các năm 2010–2018 nhận 90 USD/năm; cuối 2019 nhận 1.090 USD cả gốc và lãi. Tổng lãi 10 năm: 900 USD; tổng tiền nhận: 1.900 USD.
+Cuối các năm 2010-2018 nhận 90 USD/năm; cuối 2019 nhận 1.090 USD cả gốc và lãi. Tổng lãi 10 năm: 900 USD; tổng tiền nhận: 1.900 USD.
 
 Giá trái phiếu A tại đầu năm 2012:
 $$\mathrm{PV}_A=\frac{I\times[(1+k_A)^n-1]}{k_A\times(1+k_A)^n}+\frac{M}{(1+k_A)^n}$$
@@ -64,14 +64,14 @@ $$\mathrm{PV}_A=\frac{90\times[(1+9{,}5\%)^8-1]}{9{,}5\%\times(1+9{,}5\%)^8}+\fr
 
 Giá tối đa của A ≈ 972,83 USD.
 
-### b) Trái phiếu B — Niên kim cố định
+### b) Trái phiếu B - Niên kim cố định
 
 Khoản gốc và lãi nhận đều mỗi năm:
 $$a=\frac{i\times M\times(1+i)^m}{(1+i)^m-1}$$
 
 $$a=\frac{9\%\times1000\times(1+9\%)^{10}}{(1+9\%)^{10}-1}\approx155{,}8201\ \mathrm{USD}$$
 
-Nhận niên kim vào cuối mỗi năm 2010–2019, không nhận thêm mệnh giá khi đáo hạn. Tổng tiền nhận: 10 × a ≈ 1.558,20 USD; tổng lãi ≈ 558,20 USD.
+Nhận niên kim vào cuối mỗi năm 2010-2019, không nhận thêm mệnh giá khi đáo hạn. Tổng tiền nhận: 10 × a ≈ 1.558,20 USD; tổng lãi ≈ 558,20 USD.
 
 Giá trái phiếu B tại đầu năm 2012 (dùng a chưa làm tròn):
 $$\mathrm{PV}_B=\frac{a\times[(1+k_B)^n-1]}{k_B\times(1+k_B)^n}$$

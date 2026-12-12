@@ -49,12 +49,12 @@ Tỷ suất lợi tức yêu cầu: kA = 9%/năm; kB = 8%/năm.
 Kỳ hạn phát hành: m = 2020 - 2010 + 1 = 11 năm.
 Số kỳ còn lại: n = 2020 - 2014 + 1 = 7 năm.
 
-### a) Trái phiếu A — Coupon
+### a) Trái phiếu A - Coupon
 
 Tiền lãi coupon mỗi năm:
 $$I=i\times M=8{,}5\%\times1000=85\ \mathrm{USD}$$
 
-Cuối các năm 2010–2019 nhận 85 USD/năm; cuối 2020 nhận 1.085 USD cả gốc và lãi. Tổng lãi 11 năm: 85 × 11 = 935 USD; tổng tiền nhận: 1.935 USD.
+Cuối các năm 2010-2019 nhận 85 USD/năm; cuối 2020 nhận 1.085 USD cả gốc và lãi. Tổng lãi 11 năm: 85 × 11 = 935 USD; tổng tiền nhận: 1.935 USD.
 
 Giá trái phiếu A tại đầu năm 2014:
 $$\mathrm{PV}_A=\frac{I\times[(1+k_A)^n-1]}{k_A\times(1+k_A)^n}+\frac{M}{(1+k_A)^n}$$
@@ -63,14 +63,14 @@ $$\mathrm{PV}_A=\frac{85\times[(1+9\%)^7-1]}{9\%\times(1+9\%)^7}+\frac{1000}{(1+
 
 Giá tối đa của A ≈ 974,84 USD.
 
-### b) Trái phiếu B — Niên kim cố định
+### b) Trái phiếu B - Niên kim cố định
 
 Khoản tiền gốc và lãi nhận đều mỗi năm:
 $$a=\frac{i\times M\times(1+i)^m}{(1+i)^m-1}$$
 
 $$a=\frac{8{,}5\%\times1000\times(1+8{,}5\%)^{11}}{(1+8{,}5\%)^{11}-1}\approx143{,}4929\ \mathrm{USD}$$
 
-Nhận niên kim vào cuối mỗi năm 2010–2020, không nhận thêm mệnh giá khi đáo hạn. Tổng tiền nhận: 11 × a ≈ 1.578,42 USD; tổng lãi ≈ 578,42 USD.
+Nhận niên kim vào cuối mỗi năm 2010-2020, không nhận thêm mệnh giá khi đáo hạn. Tổng tiền nhận: 11 × a ≈ 1.578,42 USD; tổng lãi ≈ 578,42 USD.
 
 Giá trái phiếu B tại đầu năm 2014 (dùng a chưa làm tròn):
 $$\mathrm{PV}_B=\frac{a\times[(1+k_B)^n-1]}{k_B\times(1+k_B)^n}$$
