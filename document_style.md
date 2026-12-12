@@ -1,4 +1,4 @@
-# Document Design System — v2
+# Document Design System — v2.1
 
 Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện, độc lập với môn học. **Source of Truth cho thông số máy đọc: [scripts/config/document_style.json](scripts/config/document_style.json)**. Tài liệu này giải thích cách áp dụng. Khi đổi thông số, cập nhật JSON, tài liệu và cơ chế chuẩn hóa. Áp dụng cho tài liệu tạo mới hoặc tài liệu được yêu cầu xuất lại; không tự động ghi đè các sản phẩm cũ.
 
@@ -9,6 +9,7 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 | Khổ giấy | A4 dọc (210 × 297 mm) |
 | Font văn bản | Times New Roman, đủ Regular/Bold/Italic/Bold Italic |
 | Màu chữ | Đen |
+| Khoảng cách ký tự | Normal (0 pt), tỷ lệ chữ 100%; không kéo giãn/nén chữ |
 | Tên môn / tiêu đề lời giải | 16 pt, đậm, căn giữa |
 | Mã đề | 15 pt, đậm, căn giữa |
 | Tiêu đề phần | 14 pt, đậm |
@@ -44,6 +45,11 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 - Dùng Word paragraph styles thực sự: Title, Heading 1 (phần), Heading 2 (câu), Heading 3 (ý a/b), Body Text, List Paragraph, cùng style riêng cho mã đề, ghi chú, dữ liệu, bảng, phương trình và số trang. Giữ nguyên đậm/nghiêng có ý nghĩa; không đồng loạt in đậm phần giải thích đúng/sai.
 - Bật Widow/Orphan Control cho đoạn văn; Keep with Next cho tiêu đề; Keep Lines Together cho mục danh sách ngắn và nhóm bút toán/đáp án khi phù hợp. Không ép cả câu dài hoặc cả danh sách dài vào một trang. Không để nhãn ý, tiêu đề hay dòng dẫn nhập đứng lẻ ở cuối trang.
 
+## Bổ sung định dạng tối thiểu (v2.1)
+
+- Ký tự: dùng khoảng cách chữ mặc định và tỷ lệ 100%. Loại bỏ dấu cách ASCII thừa trong văn xuôi thông thường; không sửa khoảng trắng có ý nghĩa trong số liệu, công thức, dữ liệu có cấu trúc hoặc bố cục đề gốc. Khi duyệt bản render, kiểm tra khoảng trắng giữa các từ do Justify; xử lý ngắt dòng/bố cục nếu bất thường, không nén hay kéo giãn chữ để ép vừa dòng.
+- Bảng: padding trái/phải 0,15 cm, trên/dưới 0,1 cm; giãn dòng 1,0; cột tự điều chỉnh theo nội dung trong vùng in (AutoFit); giữ số liệu và ô gộp, kiểm tra cột dài hoặc rộng bất thường khi render. Dòng có nhãn tổng cộng rõ ràng in đậm toàn hàng. Các quy tắc bảng v2 khác giữ nguyên.
+
 ## Bố cục
 
 - Header nội dung tối giản: tên môn, mã đề, điều kiện chuyên môn nếu đề có. Không thêm logo hay thông tin hành chính. Đề và lời giải dùng cùng hệ thống định dạng; lời giải bắt đầu trang mới.
@@ -57,6 +63,7 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 - Linux: các script dựng, tối giản và ghép DOCX dùng chung bộ chuẩn hóa `scripts/common/normalize_docx.py`. Khi cập nhật file cũ, chạy `python3 scripts/common/normalize_docx.py INPUT.docx --output /tmp/styled.docx`. Không ghi đè trực tiếp đầu vào.
 - Windows: script tương thích cũ dùng để dựng bản thô. Chuẩn hóa đầu ra qua `scripts/windows/normalize_docx.ps1 -Source INPUT.docx -Output OUTPUT.docx` (Python 3 + lxml), hoặc chạy chung normalizer trên Linux. Linux/LibreOffice là môi trường xuất PDF chuẩn để tránh khác biệt pagination giữa renderer.
 - Trước khi ghép, chuẩn hóa và duyệt đề-only. Sau khi ghép, so nội dung và trang đề với đề-only đã chuẩn hóa. Khi được yêu cầu áp dụng quy chuẩn mới lên tài liệu cũ, chấp nhận reflow; đối chiếu toàn bộ text/OMML/bảng, kể cả nhãn danh sách được sinh từ numbering.xml, và xem lại tất cả trang.
+- QA v2.1: kiểm tra thêm khoảng cách ký tự, dấu cách thừa trong văn xuôi, khoảng trắng do Justify, padding/giãn dòng bảng, chiều rộng cột và dòng tổng cộng.
 - QA v2: kiểm tra paragraph styles, alignment, first-line/hanging indent, native numbering, nhãn danh sách hiển thị, phân cấp tiêu đề, căn số liệu, ngắt trang và toàn bộ nội dung. Không đánh giá chỉ bằng font/cỡ chữ.
 - Kiểm tra font thật bằng fontconfig trên Linux và pdffonts trên PDF. Không dùng font thay thế âm thầm cho nội dung thường. Phương trình có thể dùng font toán chuyên dụng. PDF nhúng subset font theo quyền embedding; không nhúng bộ font đầy đủ vào repo.
 

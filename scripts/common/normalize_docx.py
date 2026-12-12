@@ -21,6 +21,8 @@ SIZES = STYLE['sizes_pt']
 FONT = STYLE['font_family']
 PAPER = STYLE['paper']
 PARA = STYLE['paragraph']
+CHARACTER = STYLE['character']
+TABLE = STYLE['table']
 LIST = STYLE['list']
 SEMANTIC = STYLE['semantic_styles']
 Q = lambda n: '{'+W+'}'+n
@@ -65,6 +67,8 @@ def remove(parent,name):
 def rprops(rp,role,bold=None,math=False):
     if not math:
         setv(rp,'rFonts',ascii=FONT,hAnsi=FONT,eastAsia=FONT,cs=FONT)
+        setv(rp,'spacing',val=twip(CHARACTER['spacing_pt']))
+        setv(rp,'w',val=CHARACTER['scale_percent'])
     setv(rp,'sz',val=SIZE(role));setv(rp,'szCs',val=SIZE(role))
     setv(rp,'color',val=STYLE['font_color'])
     if bold is not None:
@@ -220,7 +224,7 @@ def apply_style_definitions(parts):
         if heading:setv(st,'next',val='BodyText');get(st,'qFormat')
         pp=get(st,'pPr')
         for k in ('numPr','tabs','ind','jc','spacing','keepNext','keepLines','widowControl','outlineLvl'):remove(pp,k)
-        setv(pp,'spacing',before=BEFORE if role in ('section','question','subheading') else 0,after=AFTER,line=LINE,lineRule='auto')
+        setv(pp,'spacing',before=BEFORE if role in ('section','question','subheading') else 0,after=AFTER,line=round(TABLE['line_spacing']*240) if role=='table' else LINE,lineRule='auto')
         if role in ('section','question','subheading'):
             get(pp,'outlineLvl',PP_ORDER).set(Q('val'),str({'section':0,'question':1,'subheading':2}[role]))
         if heading:get(pp,'keepNext',PP_ORDER).set(Q('val'),'1')
@@ -286,6 +290,36 @@ def math_signature(x):
         return (n.tag,tuple(sorted(n.attrib.items())),n.text or '',tuple(v for c in n if (v:=structure(c)) is not None))
     return [structure(n) for n in x.xpath('//m:oMathPara|//m:oMath[not(ancestor::m:oMathPara)]',namespaces=NS)]
 
+def clean_prose_spaces(p):
+    """Collapse only redundant ASCII spaces in plain prose, preserving all other characters."""
+    if p.xpath('.//w:tab[not(ancestor::w:pPr)]|.//w:br|.//m:oMath|.//w:fldChar|.//w:instrText|.//w:drawing',namespaces=NS):
+        return
+    nodes=p.xpath('.//w:t',namespaces=NS)
+    before=''.join(n.text or '' for n in nodes)
+    # Avoid rewriting whitespace in paragraphs with layout-like numeric columns.
+    if re.search(r'\d {2,}\d',before):return
+    expected=re.sub(r' {2,}',' ',before).strip(' ')
+    if expected==before:return
+    at_start=True
+    prior_space=False
+    for n in nodes:
+        out=[]
+        for c in n.text or '':
+            if c==' ':
+                if at_start or prior_space:continue
+                prior_space=True
+            else:
+                at_start=False
+                prior_space=False
+            out.append(c)
+        n.text=''.join(out)
+        n.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+    for n in reversed(nodes):
+        if n.text:
+            n.text=n.text.rstrip(' ')
+            break
+    assert ''.join(n.text or '' for n in nodes)==expected,'Unexpected prose whitespace change'
+
 def apply_paragraph(p,solution,kind,role_split=None):
     role,split=role_split or classify(p,solution,kind)
     pp=paragraph_props(p)
@@ -293,7 +327,7 @@ def apply_paragraph(p,solution,kind,role_split=None):
     heading=role in ('subject','exam_code','solution_title','section','question','subheading') or split is not None
     get(pp,'pStyle',PP_ORDER).set(Q('val'),SEMANTIC['question' if split is not None else role])
     for k,v in {'before':BEFORE if heading and role not in ('subject','exam_code','solution_title') else str(twip(PARA['before_pt'])),
-                'after':str(twip(LIST['after_pt'])) if role=='list' else AFTER,'line':LINE,'lineRule':'auto'}.items():
+                'after':str(twip(LIST['after_pt'])) if role=='list' else AFTER,'line':str(round(TABLE['line_spacing']*240)) if role=='table' else LINE,'lineRule':'auto'}.items():
         sp.set(Q(k),v)
     get(pp,'widowControl',PP_ORDER).set(Q('val'),'1' if PARA['widow_control'] else '0')
     if solution and role=='section' and PARA.get('math_section_new_page') and re.match(r'^Phần\s+[IVX]+\.\s*Bài tập',text(p).strip(),re.I) and p.xpath('following-sibling::w:p[.//m:oMath]',namespaces=NS):
@@ -381,7 +415,10 @@ def apply_tables(body):
         pr=tbl.find(Q('tblPr'))
         if pr is None:pr=E.Element(Q('tblPr'));tbl.insert(0,pr)
         setv(pr,'tblW',w=width,type='dxa')
-        setv(pr,'tblLayout',type='fixed')
+        setv(pr,'tblLayout',type=TABLE['column_width_mode'])
+        margins=get(pr,'tblCellMar')
+        for side in ('left','right','top','bottom'):
+            setv(margins,side,w=cm(TABLE['padding_horizontal_cm'] if side in ('left','right') else TABLE['padding_vertical_cm']),type='dxa')
         borders=get(pr,'tblBorders')
         for side in ('top','left','bottom','right','insideH','insideV'):
             setv(borders,side,val='single',sz=4,color=STYLE['table']['border_color'])
@@ -397,13 +434,17 @@ def apply_tables(body):
             setv(trpr,'cantSplit',val=1)
             if i==0:setv(trpr,'tblHeader',val=1)
             col=0
-            for cell in row.xpath('./w:tc',namespaces=NS):
+            cells=row.xpath('./w:tc',namespaces=NS)
+            is_total=TABLE['bold_total_row'] and any(re.fullmatch(r'(?:Tổng cộng|Cộng|Tổng số|Total|Grand total)\s*[:.]?',text(c).strip(),re.I) for c in cells)
+            for cell in cells:
                 tcpr=cell.find(Q('tcPr'))
                 if tcpr is None:tcpr=E.Element(Q('tcPr'));cell.insert(0,tcpr)
                 span=tcpr.find(Q('gridSpan'));count=int(span.get(Q('val'))) if span is not None else 1
                 setv(tcpr,'tcW',w=sum(widths[col:col+count]),type='dxa');col+=count
-                if i==0:
-                    setv(tcpr,'shd',fill=STYLE['table']['header_fill'])
+                # Cell-specific margins must not override the shared table padding.
+                remove(tcpr,'tcMar')
+                if i==0:setv(tcpr,'shd',fill=TABLE['header_fill'])
+                if i==0 or is_total:
                     for r in cell.xpath('.//w:r[w:t]',namespaces=NS):rprops(run_props(r),'table',True)
 
 def apply_sections(parts,x):
@@ -478,6 +519,9 @@ def normalize(source,output,kind='auto',force=False):
     native.save()
     # Marker conversion checks each removed prefix; all remaining body tokens
     # and equation structures must be unchanged by styling.
+    if CHARACTER['trim_redundant_prose_spaces']:
+        for p,solution,rs in roles:
+            if solution and rs==('body',None):clean_prose_spaces(p)
     content_after_markers=content_signature(x)
     assert len(baseline)==len(content_after_markers), 'Paragraph count changed'
     for p,solution,rs in roles:apply_paragraph(p,solution,kind,rs)
