@@ -1,6 +1,6 @@
 # Exam Processing Skill — Số hóa, kiểm chứng và xuất bản đề thi
 
-Quy trình tái sử dụng để chuyển ảnh đề thi và lời giải nguồn thành DOCX, Markdown đã kiểm chứng và PDF tổng hợp theo môn. Áp dụng cho mọi đề/môn mới. Kết quả kiểm chứng từng đề và lịch sử xuất bản được lưu riêng tại [exam_processing_log.md](exam_processing_log.md); chỉ tra khi cần tham khảo tiền lệ, không dùng đáp án cũ thay cho kiểm chứng độc lập.
+Quy trình tái sử dụng để chuyển ảnh đề thi và lời giải nguồn thành DOCX, Markdown đã kiểm chứng và PDF tổng hợp theo môn. Áp dụng cho mọi đề/môn mới. Kết quả kiểm chứng từng đề và lịch sử xuất bản được lưu riêng tại [log.md](log.md); chỉ tra khi cần tham khảo tiền lệ, không dùng đáp án cũ thay cho kiểm chứng độc lập.
 
 ## 1. Input, output và cấu trúc repository
 
@@ -9,7 +9,7 @@ Workspace chính: `/home/manhnd/workspace/SGBL/thuytrang` trên Ubuntu/Mares. B�
 ```text
 thuytrang/
 ├── exam_processing_skill.md          # workflow tái sử dụng
-├── exam_processing_log.md            # nhật ký kiểm chứng, không phải workflow
+├── log.md                            # nhật ký kiểm chứng, không phải workflow
 ├── document_style.md                 # quy chuẩn thẩm mỹ
 ├── scripts/                          # toàn bộ code
 │   ├── config/document_style.json
@@ -44,7 +44,7 @@ thuytrang/
 
 ## 3. Kiểm chứng chuyên môn và chuẩn lời giải
 
-- Tự giải độc lập từng câu, kiểm tra tất cả lựa chọn trắc nghiệm, phép tính, công thức, lập luận và số liệu liên quan. Tra nguồn tin cậy/văn bản có hiệu lực tại ngày thi hoặc chế độ được đề chỉ định. Ghi nguồn, điều khoản và bất định vào exam_processing_log.md; không dùng link chưa kiểm tra làm bằng chứng. Nếu đề mơ hồ, chọn một kịch bản có căn cứ, ghi giả định ngắn trong bài làm và các phương án khác trong exam_processing_log.md.
+- Tự giải độc lập từng câu, kiểm tra tất cả lựa chọn trắc nghiệm, phép tính, công thức, lập luận và số liệu liên quan. Tra nguồn tin cậy/văn bản có hiệu lực tại ngày thi hoặc chế độ được đề chỉ định. Ghi nguồn, điều khoản và bất định vào log.md; không dùng link chưa kiểm tra làm bằng chứng. Nếu đề mơ hồ, chọn một kịch bản có căn cứ, ghi giả định ngắn trong bài làm và các phương án khác trong log.md.
 - Kế toán: kiểm tra chế độ tài khoản, nguồn kinh phí, thuế, số dư, Nợ/Có, bút toán ngoài bảng, FIFO, hao mòn/khấu hao, kết chuyển. Tính lại các câu phụ thuộc, đối chiếu tổng thu/chi và cân đối. Không ép chế độ của đề cũ lên môn/đề mới.
 - Định giá tài chính: xác định dòng tiền, thời điểm, kỳ hạn, số kỳ còn lại, lãi suất và đơn vị. Tính bằng công thức và tổng dòng tiền chiết khấu độc lập; với niên kim kiểm dư nợ cuối kỳ bằng 0 và không cộng mệnh giá hai lần. Giữ đủ độ chính xác nội bộ, làm tròn ở kết quả cuối. Với môn mới khác, xây dựng kiểm tra chuyên môn phù hợp.
 - **Đầu ra là bài làm hoàn chỉnh để nộp (exam-ready, copy-ready), không phải tutorial, lời bình kiểm chứng hay hướng dẫn chấm.** Bám sát original/giai.md: giữ đúng phần đã đúng, thứ tự câu, NV, ý a)/b), dòng Nợ/Có và cách biểu diễn. Chỉ sửa sai, bổ sung ý thiếu để trả lời đủ đề và rút gọn phần thừa.
@@ -56,7 +56,7 @@ thuytrang/
 
 ## 4. Số hóa đề thi và dựng DOCX
 
-- Đề in bất biến về nội dung. Giữ nguyên câu hỏi, phương án, thứ tự, điểm số, số liệu, công thức, bảng và điều kiện giải bài; không sửa cả lỗi đánh máy nếu nó là một phần đề. Header tối giản chỉ gồm MÔN THI, ĐỀ SỐ; giữ điều kiện chuyên môn cần thiết (ví dụ TT107 nếu đề quy định). Bỏ logo, tên trường, khóa, địa điểm, giờ thi, header/footer hành chính. Ngày thi vẫn ghi trong exam_processing_log.md để kiểm chứng pháp lý.
+- Đề in bất biến về nội dung. Giữ nguyên câu hỏi, phương án, thứ tự, điểm số, số liệu, công thức, bảng và điều kiện giải bài; không sửa cả lỗi đánh máy nếu nó là một phần đề. Header tối giản chỉ gồm MÔN THI, ĐỀ SỐ; giữ điều kiện chuyên môn cần thiết (ví dụ TT107 nếu đề quy định). Bỏ logo, tên trường, khóa, địa điểm, giờ thi, header/footer hành chính. Ngày thi vẫn ghi trong log.md để kiểm chứng pháp lý.
 - Tuân thủ [document_style.md](document_style.md) và [scripts/config/document_style.json](scripts/config/document_style.json): A4, Times New Roman thật, nội dung 11 pt, lề 1,75 cm và giãn dòng 1,15. Các script dựng và ghép tự áp dụng cấu hình chung. Không dùng font thay thế âm thầm. Giữ tiêu đề cùng nội dung tiếp theo. Bảng/công thức trong đề phải giữ dữ liệu, biểu diễn chỉnh sửa được khi có thể. Chỉ giữ hình minh họa nếu cần để hiểu câu hỏi.
 - **Đề mới chưa có DOCX:** chép nguyên văn ảnh vào Markdown/structured data tạm, kiểm tra lại bằng mắt, dựng DOCX đề-only. Có thể dùng Pandoc qua `scripts/linux/build_exam_docx.py --markdown ... --output ...`, chỉnh style/section để đúng chuẩn tối giản; không dùng `original/giai.md` làm bản chép đề. Nếu cần dựng bố cục in chi tiết, dùng Windows JSON spec trong `scripts/windows/README.md` hoặc bổ sung công cụ Linux. Công cụ hiện không tự đọc ảnh hay tự giải đề. Kiểm tra mọi nội dung từ ảnh sau khi dựng; chú ý Pandoc có thể tự đánh số danh sách, cần giữ đúng nhãn phương án. Nếu bảng cuối thân đề, bảo đảm có đoạn kết hợp lệ cho append.
 - **Đề đã có DOCX:** dùng bản đề-only đã duyệt, hoặc khôi phục bản đề-only trong Git nếu dựng lại. Không append vào DOCX đã chứa lời giải. Nếu chưa tối giản, dùng `scripts/linux/simplify_exam_docx.py` với tên môn và mã đề; `--tt107` chỉ khi đề yêu cầu. Không áp dụng script này lên file đã tối giản.
@@ -93,7 +93,7 @@ python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --d
 
 ## 7. Nhật ký, code và Git
 
-- Sau mỗi đề, thêm một mục trong exam_processing_log.md: ngày kiểm chứng, nguồn đã đọc, đáp án/kết quả gốc và mới, lỗi đã sửa, căn cứ/giả định và bất định, tính lại độc lập, kiểm tra DOCX/PDF, giới hạn kiểm tra. Chỉ ghi điều đã thực hiện, không dựng nguồn hoặc kết quả giả.
+- Sau mỗi đề, thêm một mục trong log.md: ngày kiểm chứng, nguồn đã đọc, đáp án/kết quả gốc và mới, lỗi đã sửa, căn cứ/giả định và bất định, tính lại độc lập, kiểm tra DOCX/PDF, giới hạn kiểm tra. Chỉ ghi điều đã thực hiện, không dựng nguồn hoặc kết quả giả.
 - Cập nhật script khi gặp lỗi hoặc thao tác lặp có thể tái sử dụng; kiểm thử với dữ liệu đang làm hoặc fixture tạm, ghi hướng dẫn kỹ thuật ở `scripts/linux/README.md` hoặc `scripts/windows/README.md`. Không buộc đề đã hoàn thành thay định dạng chỉ vì cải tiến code.
 - Dùng Git để xem thay đổi, bảo toàn original, kiểm tra diff/check, commit đầy đủ các thay đổi thuộc yêu cầu, kiểm tra status và integrity. Không tự khôi phục file người dùng đã chủ động xóa. Push repo private và đồng bộ máy khác chỉ khi được yêu cầu; kiểm tra local/remote và không làm mất thay đổi cục bộ.
 - Công cụ Linux: Python 3 + lxml/Pillow, Pandoc, LibreOffice Writer/Math, Poppler. Cài font bằng scripts/linux/install_fonts.sh; không đưa font độc quyền vào repo public. Chi tiết cài đặt và lệnh xem trong [scripts/linux/README.md](scripts/linux/README.md). Windows PowerShell/Word: [scripts/windows/README.md](scripts/windows/README.md); Word COM qua SSH có thể treo, ưu tiên Linux.
