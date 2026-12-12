@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
+p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]/"exams")
 a=p.parse_args()
 def names(files,base):
     return ', '.join(str(f.relative_to(base)) for f in files) or '-'

@@ -14,28 +14,29 @@ thuytrang/
 ├── scripts/                          # toàn bộ code
 │   ├── linux/
 │   └── windows/
-├── <mon>/
-│   ├── de_<ma_de>/
-│   │   ├── original/                 # input bất biến
-│   │   │   ├── 1.jpg                 # trang đề 1
-│   │   │   ├── 2.jpg                 # nếu có
-│   │   │   ├── giai.md               # lời giải gốc
-│   │   │   └── giai_*.jpg            # ảnh giải/bảng tính, nếu có
-│   │   ├── giai.md                   # output lời giải đã kiểm chứng
-│   │   └── de_<ma_de>.docx           # output đề + lời giải
-│   └── de_<ma_de_khac>/...
-└── <mon>.pdf                         # PDF tổng hợp các đề của môn
+└── exams/                            # toàn bộ dữ liệu và sản phẩm theo môn
+    └── <mon>/
+        ├── de_<ma_de>/
+        │   ├── original/             # input bất biến
+        │   │   ├── 1.jpg             # trang đề 1
+        │   │   ├── 2.jpg             # nếu có
+        │   │   ├── giai.md           # lời giải gốc
+        │   │   └── giai_*.jpg        # ảnh giải/bảng tính, nếu có
+        │   ├── giai.md               # output lời giải đã kiểm chứng
+        │   └── de_<ma_de>.docx       # output đề + lời giải
+        ├── de_<ma_de_khac>/...
+        └── <mon>.pdf                 # PDF tổng hợp các đề của môn
 ```
 
-- Để thêm đề/môn mới, người dùng chỉ tạo `<mon>/de_<ma_de>/original/` và đưa ảnh đề theo thứ tự 1, 2, ... cùng Markdown lời giải và ảnh giải (nếu có) vào đó. Hỗ trợ JPG/JPEG/PNG. Dùng mã môn ngắn, mã đề nhất quán với tên thư mục, giữ nguyên mã đề in trên tài liệu.
+- Để thêm đề/môn mới, người dùng chỉ tạo `exams/<mon>/de_<ma_de>/original/` và đưa ảnh đề theo thứ tự 1, 2, ... cùng Markdown lời giải và ảnh giải (nếu có) vào đó. Hỗ trợ JPG/JPEG/PNG. Dùng mã môn ngắn, mã đề nhất quán với tên thư mục, giữ nguyên mã đề in trên tài liệu.
 - Chỉ đọc `original/`, không đổi tên, chỉnh sửa, xóa, ghi đè hay thay thế bất kỳ byte nào của nguồn. Nếu thiếu dữ liệu, ghi rõ; không bịa nội dung.
-- Mỗi thư mục đề sau khi hoàn thành chỉ giữ `original/`, `giai.md`, `de_<ma_de>.docx`. File PDF cuối cùng duy nhất của mỗi môn nằm ở root. PDF từng đề, Markdown chép đề, DOCX đề-only, ảnh render, log và file tạm chỉ nằm trong thư mục QA riêng dưới /tmp, không đưa vào repo. Không giữ thêm PDF từng đề tại root trừ khi người dùng yêu cầu.
-- Code, hướng dẫn kỹ thuật và tiện ích nằm trong `scripts/`; không đặt script bên cạnh đề. Không hard-code danh sách môn/đề cũ vào quy trình.
+- Mỗi thư mục đề sau khi hoàn thành chỉ giữ `original/`, `giai.md`, `de_<ma_de>.docx`. File PDF tổng hợp duy nhất của mỗi môn nằm tại exams/<mon>/<mon>.pdf. PDF từng đề, Markdown chép đề, DOCX đề-only, ảnh render, log và file tạm chỉ nằm trong thư mục QA riêng dưới /tmp, không đưa vào repo. Không giữ thêm PDF từng đề trong repo trừ khi người dùng yêu cầu.
+- Toàn bộ dữ liệu và sản phẩm theo môn nằm trong exams/. Code, hướng dẫn kỹ thuật và tiện ích nằm trong `scripts/`; không đặt script bên cạnh đề. Không hard-code danh sách môn/đề cũ vào quy trình.
 - Chỉ xử lý đề mới hoặc đề được yêu cầu sửa. Khi một đề của môn thay đổi, xuất lại PDF tổng hợp môn đó từ toàn bộ DOCX đã duyệt; không tự sửa đề khác. Giữ nguyên các PDF môn không liên quan.
 
 ## 2. Kiểm kê và đọc nguồn
 
-1. Kiểm tra Git status, xác định phạm vi yêu cầu và danh sách đề cần xử lý. Dùng `python3 scripts/linux/list_exam_files.py` (Windows: `scripts/windows/list_exam_files.ps1`). Với đề mới, root có thể chưa có giai.md và DOCX: đó là trạng thái đầu vào hợp lệ.
+1. Kiểm tra Git status, xác định phạm vi yêu cầu và danh sách đề cần xử lý. Dùng `python3 scripts/linux/list_exam_files.py` (Windows: `scripts/windows/list_exam_files.ps1`). Với đề mới, thư mục mã đề có thể chưa có giai.md và DOCX: đó là trạng thái đầu vào hợp lệ.
 2. Đọc trực tiếp toàn bộ ảnh đề theo thứ tự số trang; xử lý EXIF, phóng to chữ/ô bảng khi cần bằng `scripts/linux/export_exam_photo_region.py`. Đọc original/giai.md và từng ảnh lời giải. Ưu tiên nhìn ảnh; OCR chỉ là hỗ trợ, phải đối chiếu lại. Xác nhận tên môn, mã đề, ngày thi, số câu, điểm, dữ kiện, đơn vị, dòng chuyển trang và điều kiện áp dụng.
 3. Lập đối chiếu từng câu/ý giữa đề và lời giải, phát hiện thiếu câu, nhầm mã đề, sai số, mâu thuẫn hoặc chữ không đọc chắc. Không mặc định lời giải gốc đúng.
 
@@ -79,13 +80,13 @@ python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --d
 - Đối chiếu toàn bộ văn bản đề-only với ảnh gốc, bao gồm nhãn, đơn vị và số liệu; đối chiếu lời giải với Markdown đã chốt. Kiểm tra nội dung bảng từng ô và phương trình OMML (không chỉ đếm số lượng).
 - Render đề-only và DOCX ghép bằng cùng LibreOffice/Poppler, cùng DPI (150 mặc định QA). So từng trang đề bằng pixel/sha256 để xác nhận không đổi. Xem trực quan mọi trang lời giải: font tiếng Việt, công thức đủ phân số/chỉ số, bảng không tràn, không mất dòng, không trang trắng ngoài ý muốn. Kiểm tra công thức hiển thị bằng libreoffice-math tương thích với Writer; thiếu math renderer có thể gây khoảng trắng dù XML đủ phương trình.
 - Kiểm tra DOCX hợp lệ (ZIP/OOXML), PDF đọc được và có văn bản có thể tìm kiếm; đối chiếu văn bản và trang render sau export. Không tuyên bố đã kiểm tra Word desktop nếu chỉ dùng LibreOffice. Khi lỗi, sửa bản tạm, render lại, không publish bản chưa đạt.
-- Chỉ sau QA mới thay `<mon>/de_<ma_de>/giai.md` và `de_<ma_de>.docx`. So hash nguồn original trước/sau, đảm bảo không đụng các đề ngoài phạm vi.
+- Chỉ sau QA mới thay `exams/<mon>/de_<ma_de>/giai.md` và `de_<ma_de>.docx`. So hash nguồn original trước/sau, đảm bảo không đụng các đề ngoài phạm vi.
 
 ## 6. Xuất PDF tổng hợp theo môn
 
 1. Lấy danh sách DOCX hoàn chỉnh của môn, mỗi đề đúng một file đã QA. Xác định thứ tự mã đề rõ ràng (thứ tự người dùng chỉ định, nếu không thì thứ tự số tự nhiên). Không tự bỏ qua đề chưa kiểm chứng; ghi rõ phạm vi PDF nếu môn chưa hoàn tất.
 2. Xuất từng DOCX sang PDF tạm bằng LibreOffice headless, profile riêng, không chỉnh source; ví dụ `libreoffice -env:UserInstallation=file:///tmp/lo-profile-unique --headless --convert-to pdf --outdir "$qa" <docx>`. Mỗi profile dùng riêng; không dùng chung cho các tiến trình đồng thời. So số trang, text và render với bản QA.
-3. Gộp theo thứ tự đã chốt bằng `pdfunite <pdf-tam-1> <pdf-tam-2> ... "$qa/<mon>.pdf"` (nếu chỉ có một đề, copy PDF tạm). Kiểm tra tổng số trang, văn bản và toàn bộ trang gộp khớp PDF từng đề. Chỉ publish `<mon>.pdf` ở root sau khi đạt. Không giữ PDF riêng ở root.
+3. Gộp theo thứ tự đã chốt bằng `pdfunite <pdf-tam-1> <pdf-tam-2> ... "$qa/<mon>.pdf"` (nếu chỉ có một đề, copy PDF tạm). Kiểm tra tổng số trang, văn bản và toàn bộ trang gộp khớp PDF từng đề. Chỉ publish `exams/<mon>/<mon>.pdf` sau khi đạt. Không giữ PDF riêng trong repo.
 4. Nếu cần gửi sang máy khác, chuyển file đã QA và đối chiếu SHA-256. Không ghi đè dữ liệu không thuộc phạm vi yêu cầu.
 
 ## 7. Nhật ký, code và Git
@@ -103,13 +104,13 @@ Các mục dưới đây là hồ sơ lịch sử của từng đề, không ph�
 
 ### Ảnh và phạm vi đối chiếu
 
-- [Trang 1](ktc/de_9212_1/original/1.jpg) đọc được tiêu đề, mã đề, Câu 1 và Câu 2 đến NV5. [Trang 2](ktc/de_9212_1/original/2.jpg) đọc được NV6–NV12, yêu cầu FIFO và toàn bộ Câu 3. Ảnh chụp nghiêng, mép trái sát khung ở một số dòng và chân trang hơi mờ. Đọc được toàn bộ câu hỏi và số liệu cần để giải.
-- [Lời giải Markdown gốc](ktc/de_9212_1/original/giai.md) có đủ 5 ý trắc nghiệm, 12 nghiệp vụ và phần cuối năm. Đề mẫu có hai JPG và cả hai đều là trang đề.
+- [Trang 1](exams/ktc/de_9212_1/original/1.jpg) đọc được tiêu đề, mã đề, Câu 1 và Câu 2 đến NV5. [Trang 2](exams/ktc/de_9212_1/original/2.jpg) đọc được NV6–NV12, yêu cầu FIFO và toàn bộ Câu 3. Ảnh chụp nghiêng, mép trái sát khung ở một số dòng và chân trang hơi mờ. Đọc được toàn bộ câu hỏi và số liệu cần để giải.
+- [Lời giải Markdown gốc](exams/ktc/de_9212_1/original/giai.md) có đủ 5 ý trắc nghiệm, 12 nghiệp vụ và phần cuối năm. Đề mẫu có hai JPG và cả hai đều là trang đề.
 - Đề ngày 21/09/2025 ghi dùng bảng hệ thống tài khoản theo Thông tư 107. Bài mẫu dùng Thông tư 107 để đối chiếu bút toán theo yêu cầu trên ảnh. Với nghiệp vụ thực tế, Điều 13 Thông tư 24/2024/TT-BTC quy định chế độ mới áp dụng từ năm tài chính 2025. [Phụ lục 02 Thông tư 107](https://luatvietnam.vn/ke-toan/thong-tu-107-2017-tt-btc-bo-tai-chinh-118117-d1.html) · [Điều 13 Thông tư 24](https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-2024-tt-btc-41775-49886?format=pdf#page=25)
 
 ### Bản Word dựng thử
 
-- [de_9212_1.docx](ktc/de_9212_1/de_9212_1.docx) là bản dựng từ hai ảnh đề và có hai trang A4. Trang 1 kết thúc sau nghiệp vụ 5. Trang 2 bắt đầu từ nghiệp vụ 6. Nội dung đề chỉnh sửa được trong Word.
+- [de_9212_1.docx](exams/ktc/de_9212_1/de_9212_1.docx) là bản dựng từ hai ảnh đề và có hai trang A4. Trang 1 kết thúc sau nghiệp vụ 5. Trang 2 bắt đầu từ nghiệp vụ 6. Nội dung đề chỉnh sửa được trong Word.
 - Bản mẫu dùng Times New Roman 13 pt cho thân đề, ước lượng lề và khoảng cách dòng từ ảnh. Đầu trang dùng bảng hai cột và nhúng logo trích từ ảnh trang 1. Các phương án trắc nghiệm dùng điểm tab. Đường kẻ dưới đầu trang và trên chân trang dùng viền bảng.
 - Mở lại file `.docx` bằng Microsoft Word để xác nhận văn bản đầu trang, thân đề, chân trang và vị trí ngắt trang khớp bản đã đối chiếu với ảnh. Độ nét logo phụ thuộc vùng ảnh nguồn.
 
@@ -158,24 +159,24 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 ## Bản Word — Kế toán công, đề 9212.2
 
-- [de_9212_2.docx](ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](ktc/de_9212_2/original/1.jpg) và [ảnh trang 2](ktc/de_9212_2/original/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
+- [de_9212_2.docx](exams/ktc/de_9212_2/de_9212_2.docx) dựng từ [ảnh trang 1](exams/ktc/de_9212_2/original/1.jpg) và [ảnh trang 2](exams/ktc/de_9212_2/original/2.jpg). Bản Word có hai trang A4, kết thúc trang 1 sau nghiệp vụ 2 và bắt đầu trang 2 ở nghiệp vụ 3.
 - Đã so câu hỏi, phương án, số liệu, chỗ xuống dòng, đầu trang và chân trang với ảnh in. Cỡ chữ và lề được căn theo ảnh. Logo lấy từ ảnh trang 2 và tăng độ tương phản trong bản Word.
 
 ## Bản Word — Kế toán công, đề 10046.1
 
-- [de_10046_1.docx](ktc/de_10046_1/de_10046_1.docx) có một trang A4. Đã đối chiếu đủ bốn câu, số liệu và hai dòng chân trang với [ảnh đề 10046.1](ktc/de_10046_1/original/1.jpg). Cỡ chữ và lề được căn theo ảnh.
-- Mép trên ảnh 10046.1 bị cắt. Phần đọc được ghi ngày 04/10/2026, ca 06 và thời gian 90 phút, trùng với đầu trang của [đề 10046.3](ktc/de_10046_3/original/1.jpg) và [đề 10046.4](ktc/de_10046_4/original/1.jpg). Dùng đầu trang chung của bộ đề và logo từ ảnh 10046.4 để dựng phần bị khuất.
+- [de_10046_1.docx](exams/ktc/de_10046_1/de_10046_1.docx) có một trang A4. Đã đối chiếu đủ bốn câu, số liệu và hai dòng chân trang với [ảnh đề 10046.1](exams/ktc/de_10046_1/original/1.jpg). Cỡ chữ và lề được căn theo ảnh.
+- Mép trên ảnh 10046.1 bị cắt. Phần đọc được ghi ngày 04/10/2026, ca 06 và thời gian 90 phút, trùng với đầu trang của [đề 10046.3](exams/ktc/de_10046_3/original/1.jpg) và [đề 10046.4](exams/ktc/de_10046_4/original/1.jpg). Dùng đầu trang chung của bộ đề và logo từ ảnh 10046.4 để dựng phần bị khuất.
 
 ## Bản Word — Kế toán công, đề 10046.3 và 10046.4
 
-- [de_10046_3.docx](ktc/de_10046_3/de_10046_3.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.3](ktc/de_10046_3/original/1.jpg). Mép phải ảnh cắt một phần chữ “của” ở dòng hai của Câu 4. Đã khôi phục theo cụm “mức hao mòn năm trước của” in đầy đủ ở đề 10046.4 cùng bộ.
-- [de_10046_4.docx](ktc/de_10046_4/de_10046_4.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.4](ktc/de_10046_4/original/1.jpg). Mép dưới ảnh cắt chân trang. Dùng đủ hai dòng chân trang cùng mẫu từ ảnh 10046.3.
+- [de_10046_3.docx](exams/ktc/de_10046_3/de_10046_3.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.3](exams/ktc/de_10046_3/original/1.jpg). Mép phải ảnh cắt một phần chữ “của” ở dòng hai của Câu 4. Đã khôi phục theo cụm “mức hao mòn năm trước của” in đầy đủ ở đề 10046.4 cùng bộ.
+- [de_10046_4.docx](exams/ktc/de_10046_4/de_10046_4.docx) có một trang A4, chép đủ bốn câu từ [ảnh đề 10046.4](exams/ktc/de_10046_4/original/1.jpg). Mép dưới ảnh cắt chân trang. Dùng đủ hai dòng chân trang cùng mẫu từ ảnh 10046.3.
 - Đã mở lại hai bản Word và đối chiếu câu hỏi, số liệu, chỗ xuống dòng và đầu trang với ảnh của từng đề. Mỗi bản dùng logo trích từ chính ảnh đề đó. Cỡ chữ và lề được căn theo ảnh.
 
 ## Bản Word — Thị trường chứng khoán, đề 03, 04 và 06
 
-- [Đề 03](ttck/de_3/de_3.docx), [đề 04](ttck/de_4/de_4.docx) và [đề 06](ttck/de_6/de_6.docx) đều có hai trang A4. Trang 1 kết thúc sau Câu 4. Trang 2 bắt đầu từ Câu 5 và có ghi chú cuối đề. Đã đối chiếu tám câu của từng mã với sáu ảnh nguồn, gồm cả số liệu và các chỉ số dưới của Câu 8. Cỡ chữ và lề được căn theo ảnh.
-- Mép trên [ảnh đề 04](ttck/de_4/original/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](ttck/de_3/original/1.jpg) và [đề 06](ttck/de_6/original/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
+- [Đề 03](exams/ttck/de_3/de_3.docx), [đề 04](exams/ttck/de_4/de_4.docx) và [đề 06](exams/ttck/de_6/de_6.docx) đều có hai trang A4. Trang 1 kết thúc sau Câu 4. Trang 2 bắt đầu từ Câu 5 và có ghi chú cuối đề. Đã đối chiếu tám câu của từng mã với sáu ảnh nguồn, gồm cả số liệu và các chỉ số dưới của Câu 8. Cỡ chữ và lề được căn theo ảnh.
+- Mép trên [ảnh đề 04](exams/ttck/de_4/original/1.jpg) cắt một phần đầu trang. Phần bị khuất được dựng theo [đề 03](exams/ttck/de_3/original/1.jpg) và [đề 06](exams/ttck/de_6/original/1.jpg) cùng ca. Logo của mỗi đề trích từ chính ảnh trang 1 của đề đó.
 - Giữ nguyên cách đánh phương án D–G ở Câu 4 và chữ “niêm kim” ở Câu 6 của đề 06.
 
 ## Cập nhật bố cục tối giản — 11/12/2026
@@ -286,3 +287,8 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 - Người dùng chủ động xóa 8 PDF riêng tại root; giữ ktc.pdf và ttck.pdf làm đầu ra chính. Không khôi phục các PDF riêng. Từ nay PDF từng đề chỉ là file QA tạm, PDF tổng hợp theo môn là output.
 
 - QA cấu trúc: kiểm kê mặc định phát hiện đủ 8 đề; kiểm thử thư mục môn mới không có output, dựng DOCX từ Markdown chép đề, ghép Word Equation, render 2 trang và so trang đề trùng pixel. Đây là smoke test kỹ thuật, chưa phải kiểm chứng chuyên môn một đề mới thực tế. Script PowerShell đã sửa root mặc định, chưa chạy thử trên Windows.
+
+## Gom dữ liệu theo môn — 12/12/2026
+
+- Thư mục exams/ là nơi duy nhất chứa dữ liệu đề thi và sản phẩm theo môn. Di chuyển ktc/ và ttck/ vào exams/; PDF tổng hợp nằm cùng thư mục môn: exams/ktc/ktc.pdf, exams/ttck/ttck.pdf. Các đường dẫn cũ trong lịch sử xuất bản mô tả vị trí tại thời điểm đó.
+- Thêm môn mới bằng cách tạo exams/<mon>/de_<ma_de>/original/ và đặt ảnh, Markdown nguồn vào đó. Không cần sửa code hay cấu hình danh sách môn.

@@ -8,7 +8,7 @@ Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows 
 .\scripts\windows\list_exam_files.ps1 | Format-Table -AutoSize
 
 .\scripts\windows\export_exam_photo_region.ps1 `
-  -ImagePath .\ktc\de_10046_1\original\1.jpg `
+  -ImagePath .\exams\ktc\de_10046_1\original\1.jpg `
   -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
   -Crop 0,0,963,150 -Scale 2
 
@@ -20,7 +20,7 @@ Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows 
 .\scripts\windows\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
 
 .\scripts\windows\build_exam_docx.ps1 `
-  -MarkdownPath .\ktc\de_9212_1\giai.md `
+  -MarkdownPath .\exams\ktc\de_9212_1\giai.md `
   -OutputPath "$env:TEMP\giai.docx"
 ```
 
