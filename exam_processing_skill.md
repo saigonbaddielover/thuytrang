@@ -6,7 +6,7 @@ Tài liệu này có hai phần: **I. Workflow tái sử dụng** (quy trình á
 
 ## 1. Input, output và cấu trúc repository
 
-Workspace chính: `/home/manhnd/workspace/thuytrang` trên Ubuntu/Mares. Bản Windows: `D:\workspace\thuytrang` trên masus. Chạy công cụ từ root repo. Linux là workflow mặc định; Windows là phương án tương thích, không chỉnh song song hai bản.
+Workspace chính: `/home/manhnd/workspace/SGBL/thuytrang` trên Ubuntu/Mares. Bản Windows: `D:\workspace\SGBL\thuytrang` trên masus. Chạy công cụ từ root repo. Linux là workflow mặc định; Windows là phương án tương thích, không chỉnh song song hai bản.
 
 ```text
 thuytrang/
@@ -292,3 +292,7 @@ Tính theo cách hiểu của đề rằng ô tô đã nhượng bán trong năm
 
 - Thư mục exams/ là nơi duy nhất chứa dữ liệu đề thi và sản phẩm theo môn. Di chuyển ktc/ và ttck/ vào exams/; PDF tổng hợp nằm cùng thư mục môn: exams/ktc/ktc.pdf, exams/ttck/ttck.pdf. Các đường dẫn cũ trong lịch sử xuất bản mô tả vị trí tại thời điểm đó.
 - Thêm môn mới bằng cách tạo exams/<mon>/de_<ma_de>/original/ và đặt ảnh, Markdown nguồn vào đó. Không cần sửa code hay cấu hình danh sách môn.
+
+## Di chuyển workspace và GitHub — 12/12/2026
+
+- Workspace chính chuyển vào /home/manhnd/workspace/SGBL/thuytrang; đường dẫn chuẩn Windows là D:/workspace/SGBL/thuytrang. GitHub dự kiến: https://github.com/saigonbaddielover/thuytrang (public theo yêu cầu người dùng).
