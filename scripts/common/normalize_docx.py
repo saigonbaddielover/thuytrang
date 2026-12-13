@@ -512,14 +512,25 @@ def apply_sections(parts,x):
     parts['word/_rels/document.xml.rels']=xml(rels)
     parts['[Content_Types].xml']=xml(ct)
 
+from file_policy import check_output
+
 def normalize(source,output,kind='auto',force=False):
     source,output=Path(source),Path(output)
-    if source.resolve()==output.resolve():raise ValueError('Use a separate output for QA')
-    if output.exists() and not force:raise FileExistsError(output)
+    check_output(output,source,force=force)
     with ZipFile(source) as z:
         if z.testzip() is not None:raise ValueError('Invalid source DOCX')
         parts={n:z.read(n) for n in z.namelist()}
     x=E.fromstring(parts['word/document.xml']);body=x.find(Q('body'))
+    # Word section breaks live in paragraph properties. Prepare an exam-only
+    # baseline ending with a table before its first render, so appending a
+    # solution later cannot shift the table solely by adding a paragraph.
+    titles=[p for p in body.findall(Q('p')) if text(p).strip()]
+    first=text(titles[0]).strip() if titles else ''
+    is_exam_only=(kind=='exam' or (kind=='auto' and not is_solution_title(first) and not re.match(r'^Đề\s+\d',first,re.I))) and not any(is_solution_title(text(p)) for p in titles)
+    markers={Q(n) for n in ('sectPr','bookmarkStart','bookmarkEnd','proofErr','commentRangeStart','commentRangeEnd','permStart','permEnd')}
+    last=next((n for n in reversed(body) if n.tag not in markers),None)
+    if is_exam_only and last is not None and last.tag==Q('tbl'):
+        body.insert(len(body)-1,E.Element(Q('p')))
     baseline=content_signature(x);math=math_signature(x)
     solution=kind=='solution'
     if kind=='auto':

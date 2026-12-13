@@ -5,3 +5,5 @@
 # Python and local preview caches
 __pycache__/
 *.pyc
+
+/scripts/.venv/

@@ -60,7 +60,7 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 
 ## Bố cục
 
-- Header nội dung tối giản: tên môn, mã đề, điều kiện chuyên môn nếu đề có. Không thêm logo hay thông tin hành chính. Đề và lời giải dùng cùng hệ thống định dạng; lời giải bắt đầu trang mới.
+- Header nội dung tối giản: tên môn, mã đề, điều kiện chuyên môn nếu đề có. Không thêm logo hay thông tin hành chính. Đề và lời giải dùng cùng hệ thống định dạng; khi ghép chung, lời giải bắt đầu trang mới. Chế độ chỉ lời giải không có trang đề.
 - Câu hỏi có nội dung trên cùng dòng: chỉ nhãn câu ở cỡ tiêu đề, phần nội dung 11 pt. Giữ nguyên các ký hiệu, đơn vị, chỉ số trên/dưới và nhấn mạnh có ý nghĩa; không sửa đáp án, số liệu hay công thức khi chuẩn hóa.
 - Giữ tiêu đề cùng nội dung theo sau, nhóm câu trắc nghiệm ngắn cùng lựa chọn; nhóm Nợ/Có, nhãn nghiệp vụ và phép tính không bị cắt bất hợp lý. Các câu và phần trong lời giải nối tiếp tự nhiên, kể cả bài tập có phương trình; không mặc định mỗi câu/phần bắt đầu ở trang mới. Chỉ giữ tiêu đề với nội dung ngay sau, không khóa nguyên câu dài vào một trang. Chỉ ngắt trang thủ công khi có yêu cầu cụ thể hoặc thật sự cần để tránh lỗi bố cục, không để khoảng trắng lớn vô lý.
 - Bảng dùng Word Table thật, đường kẻ mảnh màu xám, tiêu đề xám nhạt đậm, cột vừa vùng in. Hàng không bị chia trang; lặp tiêu đề khi cần. Công thức căn giữa, có thể chỉnh sửa. Không raster hóa lời giải.
@@ -71,7 +71,7 @@ Quy chuẩn bắt buộc cho mọi đề thi và lời giải đã hoàn thiện
 ## Thực thi và QA
 
 - Linux: các script dựng, tối giản và ghép DOCX dùng chung bộ chuẩn hóa `scripts/common/normalize_docx.py`. Khi cập nhật file cũ, chạy `python3 scripts/common/normalize_docx.py INPUT.docx --output /tmp/styled.docx`. Không ghi đè trực tiếp đầu vào.
-- Windows: script tương thích cũ dùng để dựng bản thô. Chuẩn hóa đầu ra qua `scripts/windows/normalize_docx.ps1 -Source INPUT.docx -Output OUTPUT.docx` (Python 3 + lxml), hoặc chạy chung normalizer trên Linux. Linux/LibreOffice là môi trường xuất PDF chuẩn để tránh khác biệt pagination giữa renderer.
+- Windows: wrapper PowerShell 7 dùng cùng implementation Python/Pandoc/OOXML trong scripts/common/ như Linux; tự áp dụng normalizer. Có thể chuẩn hóa riêng qua `scripts/windows/normalize_docx.ps1 -Source INPUT.docx -Output OUTPUT.docx`. Mares/LibreOffice/Poppler là môi trường phát hành PDF chuẩn. Không dùng Word COM hoặc JSON spec để dựng tài liệu.
 - Trước khi ghép, chuẩn hóa và duyệt đề-only. Sau khi ghép, so nội dung và trang đề với đề-only đã chuẩn hóa. Khi được yêu cầu áp dụng quy chuẩn mới lên tài liệu cũ, chấp nhận reflow; đối chiếu toàn bộ text/OMML/bảng, kể cả nhãn danh sách được sinh từ numbering.xml, và xem lại tất cả trang.
 - QA v2.2: rà dấu câu trong lời giải Markdown và DOCX; không sửa nguyên văn đề, giữ ngoại lệ toán học và bullet Word.
 - QA v2.1: kiểm tra thêm khoảng cách ký tự, dấu cách thừa trong văn xuôi, khoảng trắng do Justify, padding/giãn dòng bảng, chiều rộng cột và dòng tổng cộng.

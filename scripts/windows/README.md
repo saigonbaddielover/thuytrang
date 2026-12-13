@@ -1,62 +1,46 @@
-# Windows execution — quy trình tương thích cũ
+# Windows / Masus
 
-### Script dùng lại (Windows, quy trình cũ)
+PowerShell 7 gọi cùng implementation Python/Pandoc/OOXML trong ../common như Linux. Không còn Word COM hay JSON spec. Mares vẫn là môi trường phát hành PDF chuẩn để tránh sai khác phiên bản renderer và font giữa OS.
 
-Các lệnh Windows cũ dưới đây chạy từ thư mục repo trên Windows bằng PowerShell 7; đây là hướng dẫn lưu lại để tương thích ngược, không dùng làm tiêu chuẩn bố cục hiện hành. Workflow mặc định hiện tại là Linux; xem ../../exam_processing_skill.md. Script dựng và chuyển Word dùng Microsoft Word bản desktop để lưu và mở lại tài liệu.
+## Cài đặt một lần
 
-```powershell
-.\scripts\windows\list_exam_files.ps1 | Format-Table -AutoSize
+Cần Python 3.10+, Pandoc, Times New Roman thật; để dựng/ghép PDF và preview chuẩn cần LibreOffice Writer/Math và Poppler (pdfinfo, pdftoppm, pdftotext, pdfunite). Cài Python từ python.org hoặc dùng lệnh cài có chủ đích:
 
-.\scripts\windows\export_exam_photo_region.ps1 `
-  -ImagePath .\exams\ktc\de_10046_1\original\1.jpg `
-  -OutputPath "$env:TEMP\de_10046_1-dau-trang.png" `
-  -Crop 0,0,963,150 -Scale 2
+    .\scripts\windows\setup.ps1 -InstallPython
 
-.\scripts\windows\build_exam_docx.ps1 `
-  -SpecPath "$env:TEMP\ban-chep.json" `
-  -OutputPath "$env:TEMP\de_9212_2.docx" `
-  -PreviewPdf "$env:TEMP\de_9212_2-preview.pdf"
+Mở PowerShell mới, tạo venv cục bộ và cài lxml/Pillow:
 
-.\scripts\windows\render_exam_preview.ps1 -PdfPath "$env:TEMP\de_9212_2-preview.pdf"
+    .\scripts\windows\setup.ps1
 
-.\scripts\windows\build_exam_docx.ps1 `
-  -MarkdownPath .\exams\ktc\de_9212_1\giai.md `
-  -OutputPath "$env:TEMP\giai.docx"
-```
+Cài Pandoc và LibreOffice từ nguồn chính thức hoặc winget; cài Poppler cho Windows, thêm thư mục bin vào PATH. Kiểm tra Get-Command pandoc,pdfinfo,pdftoppm,pdftotext,pdfunite. LibreOffice được tìm từ PATH hoặc thư mục cài đặt chuẩn. Không dùng alias Python Microsoft Store thay cho Python thực. Venv scripts/.venv/ đã được ignore.
 
-`list_exam_files.ps1` liệt kê ảnh đề, tệp lời giải và file Word trong từng thư mục đề. Có thể dùng `-Root` để kiểm kê riêng một môn.
+## Lệnh từ root repo
 
-`export_exam_photo_region.ps1` trích và phóng to vùng nhỏ để đọc chữ. Script tự xoay ảnh theo thông tin EXIF trước khi cắt, nên tọa độ `-Crop` lấy theo ảnh hiển thị đúng chiều. Để xem cả ảnh, bỏ `-Crop`. Có thể dùng `-Grayscale` với logo từ ảnh ám màu. Script dựng DOCX dùng cùng thao tác này khi nhúng logo.
+    $qa = Join-Path $env:TEMP ("exam-qa-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory $qa | Out-Null
+    .\scripts\windows\list_exam_files.ps1 | ConvertTo-Json -Depth 4
+    .\scripts\windows\export_exam_photo_region.ps1 -ImagePath SOURCE.jpg -OutputPath "$qa/crop.png" -Crop 0,0,100,100 -Scale 2
 
-`render_exam_preview.ps1` xuất từng trang PDF thành ảnh PNG để đối chiếu với ảnh gốc. Ảnh mặc định nằm cạnh PDF. Dùng `-OutputFolder` để chọn thư mục có sẵn hoặc `-Force` để chủ động ghi đè ảnh xem trước.
+Input tài liệu: DOCX, PDF, Markdown, JPG/JPEG/PNG/WebP/BMP/TIFF/GIF. XLSX chưa hỗ trợ. Phân loại nguồn như Linux. Đọc toàn bộ trang/khung của nguồn; crop dùng khung đầu.
 
-Với `-MarkdownPath`, script xuất theo thứ tự và cách trình bày của lời giải hiện có, gồm tiêu đề, nhãn như `NV1`, các ý `a)`, `b)`, xuống dòng định khoản và bảng Markdown. Ảnh được nhúng ở vị trí tham chiếu trong Markdown, chẳng hạn `![Bảng tính](original/giai_8.jpg)`. Với ảnh lời giải cần chỉnh sửa nội dung trong Word, chép nội dung ảnh thành văn bản hoặc bảng trong Markdown trước khi xuất.
+    .\scripts\windows\build_exam_docx.ps1 -MarkdownPath "$qa/de.md" -OutputPath "$qa/de-only.docx" -Kind exam
+    .\scripts\windows\normalize_docx.ps1 -Source INPUT.docx -Output "$qa/styled.docx" -Kind exam
+    .\scripts\windows\simplify_exam_docx.ps1 -Source INPUT.docx -Output "$qa/simple.docx" -Subject "Tên môn" -Code 01
+    .\scripts\windows\build_exam_docx.ps1 -MarkdownPath "$qa/giai.md" -OutputPath "$qa/solution.docx" -Kind solution
+    .\scripts\windows\append_solution.ps1 -Exam "$qa/de-only.docx" -Markdown "$qa/giai.md" -Output "$qa/combined.docx" -Title "LỜI GIẢI - ĐỀ SỐ 01"
 
-Với `-SpecPath`, chép đề từ ảnh vào file JSON UTF-8 trước khi chạy script. Mỗi phần tử `pages` là một trang, gồm `blocks` theo thứ tự in. Ví dụ dưới đây minh họa cấu trúc dữ liệu, khi làm thật điền đủ nội dung từ ảnh.
+Chỉ dùng -TT107 khi đề yêu cầu. Bảo toàn source; không append vào combined; không dùng ảnh thay lời giải. Quy tắc Markdown, bảng, OMML và QA giống Linux.
 
-```json
-{
-  "font": "Times New Roman",
-  "fontSize": 13,
-  "lineSpacing": 17.85,
-  "pages": [
-    {"blocks": [
-      {"text": "ĐỀ SỐ 9212.1", "align": "center", "size": 16, "bold": true},
-      {"runs": [{"text": "CÂU 1 ", "bold": true}, "Nội dung theo ảnh đề"],
-       "after": 2},
-      {"text": "A. Phương án A\tB. Phương án B", "tabs": [230]}
-    ]},
-    {"blocks": ["Dòng bắt đầu trang 2 theo ảnh đề"]}
-  ]
-}
-```
+    .\scripts\windows\render_exam_preview.ps1 -Source "$qa/combined.docx" -OutputFolder "$qa/after" -Dpi 150
+    .\scripts\windows\export_pdf.ps1 -Sources "$qa/solution.docx" -Output "$qa/solution.pdf"
+    .\scripts\windows\export_pdf.ps1 -Sources @("FIRST.docx","SECOND.docx","THIRD.docx") -Output "$qa/subject.pdf"
 
-- Các thông số lề, khổ giấy và khoảng cách dùng đơn vị point. Có thể ghi đè trong `paper` bằng các trường `width`, `height`, `left`, `right`, `top`, `bottom`, `header` và `footer`. Giá trị mặc định theo mẫu A4 9212.1.
-- `header` và `footer` dùng danh sách khối tương tự `blocks`. Khi đề có đầu hoặc chân trang riêng ở trang 1, khai báo `firstPage.header` và `firstPage.footer`. Phần bỏ trống trong `firstPage` sẽ để trắng ở trang 1. Ví dụ các đề `ttck` có đầu trang riêng ở trang 1 và chân trang mặc định hiện ở trang 2.
-- Bảng dùng `widths` cho độ rộng từng cột và `rows` cho các hàng. Mỗi ô có thể là văn bản hoặc danh sách đoạn. `rule` nhận `top`, `bottom` hoặc `grid` để đặt đường kẻ. Có thể dùng `indent` để dịch khung mã đề hoặc thụt dòng phương án. Đoạn văn còn hỗ trợ `firstLineIndent` để căn dòng đầu.
-- Khối ảnh dùng `image` là đường dẫn tuyệt đối hoặc tương đối với file JSON, `crop` là `[x, y, rộng, cao]` tính bằng pixel và `width` là độ rộng in. Có thể thêm `grayscale: true` để chuyển logo sang thang xám và `levels: [đen, trắng]` theo thang 0–255 để chỉnh độ tương phản. Dùng `align`, `line`, `before`, `after`, `size`, `bold`, `italic` và `underline` để căn từng đoạn. Đặt `verticalAlign: "subscript"` hoặc `"superscript"` trên một phần tử của `runs` để tạo chỉ số thật trong Word. `\n` ngắt dòng và `\t` đưa nội dung tới vị trí khai báo trong `tabs`.
-- Script mở lại file sau khi lưu và kiểm tra số trang, vị trí bắt đầu trang, văn bản và ảnh trong Word. Với `-SpecPath`, script còn so văn bản thân đề, đầu trang và chân trang với bản chép JSON. `-PreviewPdf` tạo bản in để so với ảnh. Dùng `-Force` khi chủ động ghi đè bản xuất đã có.
+Dùng -Force chỉ khi cần thay output; không ghi vào original/ hoặc trùng source. Nếu chỉ cần xem PDF hiện có mà chưa cài Poppler, có thể dùng preview Windows Runtime, không dùng nó làm baseline pixel của renderer Linux:
 
-## Chuẩn hóa bản cuối
+    .\scripts\windows\render_exam_preview.ps1 -PdfPath INPUT.pdf -OutputFolder $qa
 
-Các lệnh dựng spec/Markdown cũ tạo bản thô; không phải output chuẩn thẩm mỹ. Chạy scripts/windows/normalize_docx.ps1 -Source INPUT.docx -Output OUTPUT.docx sau khi dựng và trước khi duyệt bản cuối (Python 3 + lxml). Wrapper dùng cùng scripts/common/normalize_docx.py và scripts/config/document_style.json như Linux. Xem ../../document_style.md. Không phát hành PDF từ bản thô; dùng renderer chuẩn Linux và kiểm tra mọi trang.
+## Kiểm thử
+
+    .\scripts\windows\invoke_document_tool.ps1 -Tool test_workflow
+
+Kiểm tra source và output bằng workflow ../../exam_processing_skill.md, design ../../document_style.md. Script test dùng thư mục tạm và không đổi exams/. Không tuyên bố Word desktop đã được kiểm thử chỉ vì OOXML và LibreOffice đạt. Đồng bộ bằng Git sau khi kiểm tra working tree; chỉ publish từ bản đã duyệt trên Mares.

@@ -7,10 +7,6 @@ param(
     [switch]$Force
 )
 $ErrorActionPreference='Stop'
-$normalizer=Join-Path (Split-Path -Parent $PSScriptRoot) 'common/normalize_docx.py'
-$arguments=@($normalizer,$Source,'--output',$Output,'--kind',$Kind)
-if($Force){$arguments+='--force'}
-if(Get-Command py -ErrorAction SilentlyContinue){& py -3 @arguments}
-elseif(Get-Command python -ErrorAction SilentlyContinue){& python @arguments}
-else{throw 'Install Python 3 and lxml first.'}
-if($LASTEXITCODE -ne 0){throw 'Document style normalization failed.'}
+$a=@($Source,'--output',$Output,'--kind',$Kind)
+if($Force){$a+='--force'}
+& "$PSScriptRoot/invoke_document_tool.ps1" -Tool normalize_docx -Arguments $a
