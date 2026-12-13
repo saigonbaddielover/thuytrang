@@ -1,18 +1,7 @@
 #Requires -Version 7.0
 [CmdletBinding()]
-param(
-    [Parameter(Mandatory)][string]$MarkdownPath,
-    [Parameter(Mandatory)][string]$OutputPath,
-    [ValidateSet('auto','exam','solution')][string]$Kind='auto',
-    [string]$PreviewPdf,
-    [switch]$Force
-)
-$ErrorActionPreference='Stop'
-$a=@('--markdown',$MarkdownPath,'--output',$OutputPath,'--kind',$Kind)
-if($Force){$a+='--force'}
-& "$PSScriptRoot/invoke_document_tool.ps1" -Tool build_exam_docx -Arguments $a
-if($PreviewPdf){
-    $a=@($OutputPath,'--output',$PreviewPdf)
-    if($Force){$a+='--force'}
-    & "$PSScriptRoot/invoke_document_tool.ps1" -Tool export_pdf -Arguments $a
-}
+param([Parameter(Mandatory)][string]$MarkdownPath,[Parameter(Mandatory)][string]$OutputPath,[ValidateSet('auto','exam','solution')][string]$Kind='auto',[string]$PreviewPdf,[switch]$Force)
+. "$PSScriptRoot/native.ps1"
+[ExamNative]::Build((Resolve-LocalPath $MarkdownPath),(Resolve-LocalPath $OutputPath),$Kind,$Force.IsPresent)
+if($PreviewPdf){& "$PSScriptRoot/export_pdf.ps1" -Sources $OutputPath -Output $PreviewPdf -Force:$Force}
+Get-Item -LiteralPath $OutputPath

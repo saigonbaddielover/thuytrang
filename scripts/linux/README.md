@@ -1,6 +1,6 @@
 # Linux / Mares
 
-Mares là môi trường xuất bản chuẩn. Mọi implementation ở ../common; các CLI Linux và PowerShell Windows dùng cùng code và Design System v2.3 (../config/document_style.json). Không cần Word COM, JSON spec hay file DOC cũ.
+Mares là môi trường xuất bản chuẩn. Implementation Linux ở ../common; Windows có implementation native riêng. Cùng workflow và Design System v2.3 (../config/document_style.json). Không cần Word COM, JSON spec hay file DOC cũ.
 
 ## Dependencies
 
