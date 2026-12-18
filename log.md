@@ -323,3 +323,7 @@ Căn cứ là 7 ảnh đề, 7 PDF lời giải nguồn và kết quả kiểm c
 - Đề 6 ca 6 ngày 03/10. Làm rõ mức thuế Pigou tại sản lượng hiệu quả, phạm vi thu ngân sách và khoản vay bù bội chi, bổ sung dẫn chứng cho tính bền vững của nguồn thu.
 
 Đã kiểm tra bảy bản đề và bảy bản lời giải dựng thử trong DOCX/PDF, gồm 127 công thức OMML và hai đồ thị vector. Bản chép đề phân biệt mã trùng bằng ngày và ca. Các tài liệu trong thư mục original giữ nguyên. Lượt này cập nhật nguồn Markdown và hai đồ thị, chưa xuất bản PDF tổng hợp.
+
+## 19/12/2026 - Xuất bản Tài chính công
+
+Chốt nội dung theo commit 949374d, giữ nguyên Markdown và nguồn original. Dựng 7 DOCX bằng pipeline chung đã hỗ trợ đồ thị. Đề 1 ca 5 và đề 3 ca 5 ngày 03/10 mỗi bộ 3 trang; 5 bộ còn lại mỗi bộ 4 trang. Tổng 26 trang A4, 127 OMML và 2 đồ thị. Kiểm tra ZIP, so sánh pixel 150 DPI cả 7 trang đề trước/sau ghép, xem toàn bộ 26 trang qua ảnh preview thu nhỏ. Một số trang cuối ít nội dung do ngắt trang tự nhiên; giữ style chuẩn, không ép thu nhỏ chữ. Xuất tcc.pdf theo thứ tự tên thư mục, sửa bảng tham chiếu PDF bằng qpdf và kiểm tra lại văn bản và pixel cả 26 trang với PDF riêng. Chưa kiểm bằng Word desktop; giới hạn chuyên môn như research_note.md.
