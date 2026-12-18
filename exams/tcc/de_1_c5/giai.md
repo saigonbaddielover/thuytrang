@@ -75,27 +75,6 @@ ro. Việc tăng cường minh bạch ngân sách, giám sát sử dụng vốn 
 bội chi hợp lý, vay nợ trong khả năng kiểm soát và sử dụng vốn vay hiệu quả là cơ sở để
 bảo đảm an toàn tài chính và tính bền vững của nợ công Việt Nam.
 
-## Câu 4
-
-a.
-* Cân bằng trước thuế
-Tại điểm cân bằng: Q(D) = Q (S) hay 210.000 - 6P = 90.000 + 4P
-→ P₀ = 12.000 đồng/SP
-Sản lượng: Q₀ = 210.000 - 6 × 12.000 = 138.000 SP
-* Cân bằng sau thuế
-Thuế đánh vào nhà sản xuất: 1.000 đồng/SP
-Hàm cung mới: Q (S’) = 90.000 + 4(P - 1.000) = 86.000 + 4Pc
-Cân bằng mới: 210.000 - 6Pc = 86.000 + 4Pc
-→ Pc = 12.400 đồng/SP
-Giá nhà sản xuất thực nhận:
-Pp = 12.400 - 1.000 = 11.400 đồng/SP
-Gánh nặng thuế người tiêu dùng = 12.400 - 12.000 = 400 đồng/SP
-Gánh nặng thuế nhà sản xuất = 12.000 - 11.400 = 600 đồng/SP
-b.
-Sản lượng sau thuế: Q₁ = 210.000 - 6 × 12.400 = 135.600 SP
-Tổng thuế Chính phủ thu được = 1.000 × 135.600 = 135.600.000 đồng
-Tổn thất phúc lợi xã hội = 1/2 × 1.000 × (138.000 - 135.600) = 1.200.000 đồng
-
 ## Câu 3
 
 a. Ngày thường, nếu không thu phí thì p = 0: Q = 78.000 - 12 × 0 = 78.000 lượt < 84.000
@@ -118,3 +97,24 @@ Tại Q₀: Q’ = 144.000 - 84.000 = 60.000
 MC(Q₀) = 2 × 60.000 = 120.000 đồng
 Tại Q₀ = 144.000: P = 0
 Tổn thất phúc lợi xã hội = 1/2 × 57.600 × (120.000 - 0) = 3.456.000.000 đồng
+
+## Câu 4
+
+a.
+* Cân bằng trước thuế
+Tại điểm cân bằng: Q(D) = Q (S) hay 210.000 - 6P = 90.000 + 4P
+→ P₀ = 12.000 đồng/SP
+Sản lượng: Q₀ = 210.000 - 6 × 12.000 = 138.000 SP
+* Cân bằng sau thuế
+Thuế đánh vào nhà sản xuất: 1.000 đồng/SP
+Hàm cung mới: Q (S’) = 90.000 + 4(P - 1.000) = 86.000 + 4Pc
+Cân bằng mới: 210.000 - 6Pc = 86.000 + 4Pc
+→ Pc = 12.400 đồng/SP
+Giá nhà sản xuất thực nhận:
+Pp = 12.400 - 1.000 = 11.400 đồng/SP
+Gánh nặng thuế người tiêu dùng = 12.400 - 12.000 = 400 đồng/SP
+Gánh nặng thuế nhà sản xuất = 12.000 - 11.400 = 600 đồng/SP
+b.
+Sản lượng sau thuế: Q₁ = 210.000 - 6 × 12.400 = 135.600 SP
+Tổng thuế Chính phủ thu được = 1.000 × 135.600 = 135.600.000 đồng
+Tổn thất phúc lợi xã hội = 1/2 × 1.000 × (138.000 - 135.600) = 1.200.000 đồng

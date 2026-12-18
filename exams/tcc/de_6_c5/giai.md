@@ -75,23 +75,33 @@ bằng, hiệu quả, khả năng tạo nguồn thu và chi phí quản lý thu�
 a. Ngày thường: Nếu không thu phí: p = 0, Qt = 76.000 - 8 × 0 = 76.000 lượt < 88.000
 Như vậy, lượng phương tiện ngày thường chưa vượt quá giới hạn gây tắc nghẽn.
 → Ngày thường không cần thu phí.
-b. Ngày cao điểm: Nếu không thu phí: p = 0, Qc = 180.000 - 8 × 0 = 180.000 lượt > 88.000
-nên tuyến đường bị tắc nghẽn.
-→ Ngày cao điểm cần thu phí.
-Q = 180.000 - 8p → MB = p = (180.000 - Q)/8
-Chi phí biên: MC = 2,5(Q - 88.000)
-Tại mức hiệu quả: MB = MC
-Hay (180.000 - Q)/8 = 2,5(Q - 88.000)
-→ Q* = 92.381
-→ p = 10.952 đồng/lượt
-Vậy mức phí hiệu quả là 10.952 đồng/lượt.
-c. Khi không thu phí: Q₀ = 180.000
-Mức hiệu quả: Q* = 92.381
-Sản lượng vượt mức hiệu quả: Q₀ - Q = 180.000 - Q* = 92.381 = 87.619 lượt
-Tại Q₀: Q’ = 180.000 - 88.000 = 92.000
-Do đó: MC(Q₀) = 2,5 × 92.000 = 230.000 đồng
-Tại Q₀ = 180.000: MB(Q₀) = (180.000 - 180.000)/8 = 0
-Tổn thất phúc lợi = 1/2 × 87.619 × (230.000 - 0) = 10.076.190.476 đồng
+b. Ngày cao điểm: Nếu không thu phí, p = 0, lưu lượng là 130.000 lượt > 88.000 lượt nên tuyến đường bị tắc nghẽn. Do đó cần thu phí.
+
+$$MB = p = \frac{130000-Q}{8}$$
+
+$$MC = 2{,}5(Q-88000)$$
+
+Tại mức hiệu quả: MB = MC.
+
+$$\frac{130000-Q}{8}=2{,}5(Q-88000)$$
+
+$$Q^*=90000$$
+
+$$p^*=2{,}5(90000-88000)=5000$$
+
+Vậy mức phí hiệu quả là 5.000 đồng/lượt.
+
+c. Khi không thu phí, lưu lượng là 130.000 lượt; mức hiệu quả là 90.000 lượt. Sản lượng vượt mức hiệu quả là 40.000 lượt.
+
+$$MC(Q_0)=2{,}5(130000-88000)=105000$$
+
+$$MB(Q_0)=0$$
+
+Tổn thất phúc lợi xã hội:
+
+$$DWL=\frac{1}{2}\times40000\times105000=2100000000$$
+
+Vậy tổn thất phúc lợi xã hội là 2.100.000.000 đồng.
 
 ## Câu 4
 
@@ -106,7 +116,7 @@ Cân bằng mới: 300.000 - 10P = 82.500 + 5P
 → P = 14.500 đồng/SP
 Giá nhà sản xuất thực nhận = 14.500 - 1.500 = 13.000 đồng/SP
 Gánh nặng thuế lên người tiêu dùng = 14.500 - 14.000 = 500 đồng/SP
-Gánh nặng thuế lên Nhà sản xuất = 1.000 - 13.000 = 1.000 đồng/SP
+Gánh nặng thuế lên Nhà sản xuất = 14.000 - 13.000 = 1.000 đồng/SP
 b.
 Sản lượng sau thuế: Q₁ = 300.000 - 10 × 14.500 = 155.000 SP
 Số Thuế Chính phủ thu được = 1.500 × 155.000 = 232.500.000 đồng

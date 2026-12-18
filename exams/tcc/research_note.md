@@ -15,3 +15,10 @@
 Đã đọc 7 ảnh đề, trích text layer 29 trang PDF bằng pdftotext -layout; chuẩn hóa tiêu đề, giữ nguyên thứ tự câu, chưa chuẩn hóa toàn bộ công thức LaTeX hoặc đối chiếu trực quan từng trang PDF. Ảnh de_3_c5_0410 bị cắt mép trái một phần nhãn đầu câu, khôi phục nhãn theo cấu trúc. Bản chép dùng mẫu chung C3/C4, cần QA từng dấu câu trước khi dựng DOCX.
 
 Phát hiện sơ bộ: de_3_c5_0310 thiếu C1/C2; de_6_c5 C3 ảnh ghi Qc = 130.000 - 8p nhưng PDF giải dùng 180.000 - 8p; C4 PDF ghi phép trừ 1.000 - 13.000 = 1.000. Giữ nguyên lỗi nguồn trong giai.md để kiểm chứng sau, chưa tự giải hoặc sửa đáp án.
+
+## Hiệu chỉnh sau baseline 90da9a1
+
+- de_1_c5: sắp xếp C3 trước C4, không đổi nội dung.
+- de_3_c5_0310: bổ sung C1 (Đ, Đ, Đ, Đ, S, Đ) và C2 theo lý thuyết tài chính công; phân biệt phương thức tài trợ bội chi với biện pháp giảm bội chi. Chưa có giáo trình/thang chấm chính thức để đối chiếu hai câu mới.
+- de_6_c5 C3: dùng Qc = 130.000 - 8p theo ảnh; kiểm chứng bằng Fraction: Q* = 90.000, p* = 5.000, DWL = 2.100.000.000 đồng. C4 sửa phép trừ thành 14.000 - 13.000 = 1.000 đồng/SP, giữ kết quả đúng.
+- Chỉ xử lý các lỗi đã nêu; chưa QA toàn bộ 28 câu, chưa chuẩn hóa toàn bộ Markdown/LaTeX.
