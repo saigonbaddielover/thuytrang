@@ -309,3 +309,17 @@ Xuất PDF tổng hợp trên Mares bằng export_pdf theo thứ tự P1–P4. �
 - Đề 6 ca 6 ngày 03/10. Các đáp số khớp. Cần chặt hơn khi nêu thuế Pigou và viện trợ không hoàn lại trong cơ cấu thu.
 
 Lượt này ghi nhận kết quả, phương pháp và nội dung cần hiệu chỉnh. Chưa dựng DOCX hoặc PDF tổng hợp.
+
+## 18/12/2026 - Hiệu chỉnh bảy đề Tài chính công sau audit
+
+Căn cứ là 7 ảnh đề, 7 PDF lời giải nguồn và kết quả kiểm chứng độc lập trong [ghi chú TCC](exams/tcc/research_note.md). Đã đối chiếu cả 28 câu ở lượt audit và kiểm lại 14 đáp số định lượng sau khi sửa. Giới hạn đối chiếu giáo trình và đáp án chính thức được ghi trong ghi chú môn.
+
+- Đề 1 ca 5 ngày 03/10. Làm rõ thuế lũy tiến, phạm vi bội chi, điều kiện cung hàng hóa công cộng hiệu quả và nguyên tắc vay bù bội chi. Thống nhất ký hiệu giá sau thuế.
+- Đề 3 ca 5 ngày 03/10. Làm rõ bội chi cơ cấu và chu kỳ, phân biệt biện pháp giảm bội chi và nguồn vay bù đắp, giữ dữ kiện riêng của Câu 4.
+- Đề 3 ca 5 ngày 04/10. Sửa nhận định về thuế bảo vệ môi trường theo Điều 36 Luật NSNN 2025, ghi giả định cho ý về thuế TNCN, bổ sung số liệu nợ công và hai đồ thị ngoại ứng. Sửa các phép thế số dùng giá trị đã làm tròn ở Câu 3 và 4.
+- Đề 3 ca 6 ngày 03/10. Nêu giả định của ngoại ứng tích cực, điều kiện điều tiết độc quyền tự nhiên, tác động của thuế đơn vị và thống nhất ký hiệu giá.
+- Đề 4 ca 5 ngày 04/10. Sửa giải thích kỳ quyết toán, phân chia thuế, so sánh Lorenz, bổ sung cơ cấu chi và số liệu 2026. Sửa phép thế số ở Câu 3 và thêm nhãn ý ở Câu 4.
+- Đề 6 ca 5 ngày 03/10. Bổ sung tiêu chí linh hoạt và công bằng của hệ thống thuế. Kiểm lại dữ kiện cầu 130.000 - 8p theo ảnh và gánh nặng nhà sản xuất 1.000 đồng/SP.
+- Đề 6 ca 6 ngày 03/10. Làm rõ mức thuế Pigou tại sản lượng hiệu quả, phạm vi thu ngân sách và khoản vay bù bội chi, bổ sung dẫn chứng cho tính bền vững của nguồn thu.
+
+Đã kiểm tra bảy bản đề và bảy bản lời giải dựng thử trong DOCX/PDF, gồm 127 công thức OMML và hai đồ thị vector. Bản chép đề phân biệt mã trùng bằng ngày và ca. Các tài liệu trong thư mục original giữ nguyên. Lượt này cập nhật nguồn Markdown và hai đồ thị, chưa xuất bản PDF tổng hợp.

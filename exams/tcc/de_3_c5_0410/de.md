@@ -1,6 +1,6 @@
 # MÔN THI: TÀI CHÍNH CÔNG
 
-## ĐỀ SỐ: 3
+## ĐỀ SỐ: 3 - CA 5 NGÀY 04/10/2026
 
 **Câu 1: (3.0 điểm)** Hãy cho biết những nhận định dưới đây là đúng hay sai (giải thích ngắn gọn):
 
@@ -26,9 +26,9 @@ c. Nếu không thu phí, tổn thất phúc lợi xã hội trong ngày cao đi
 
 **Câu 4: (2.0 điểm)** Giả sử một ngành sản xuất cạnh tranh có phương trình đường cung và đường cầu như sau:
 
-(D) Q = 240.000 – 8P
+$$(D)\ Q=240.000-8P$$
 
-(S) Q = 80.000 + 4P
+$$(S)\ Q=80.000+4P$$
 
 a. Giả sử Chính phủ đánh thuế 1.500 đồng/SP và thu từ nhà sản xuất. Xác định gánh nặng thuế đơn vị lên người tiêu dùng và nhà sản xuất.
 

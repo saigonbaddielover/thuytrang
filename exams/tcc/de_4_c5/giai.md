@@ -1,167 +1,107 @@
+# LỜI GIẢI - ĐỀ SỐ 4 - CA 5 NGÀY 04/10/2026
+
 ## Câu 1
 
+1. **Đúng.** Theo điểm e khoản 2 Điều 36 Luật Ngân sách nhà nước số 89/2025/QH15, số thu thuế GTGT sau khi loại số thuế được hoàn được phân chia 70% cho ngân sách trung ương và 30% cho ngân sách các địa phương.
 
-1. Đúng. Thuế Giá trị gia tăng (GTGT) là một trong những khoản thu được phân chia giữa
-ngân sách trung ương và ngân sách địa phương. Số thu từ thuế GTGT được phân chia cho các
-cấp ngân sách theo tỷ lệ phần trăm (%) do cấp có thẩm quyền quy định trong từng thời kỳ.
+2. **Sai.** Truyền hình cáp có thể loại trừ người không đăng ký hoặc không trả phí. Khi số người xem thêm không ảnh hưởng đến người đang xem, dịch vụ có đặc điểm của hàng hóa câu lạc bộ.
 
-2. Sai. Truyền hình cáp không phải là hàng hóa công cộng thuần túy vì dịch vụ này có thể
-loại trừ người sử dụng thông qua việc thu phí thuê bao. Người không đăng ký hoặc không trả
-phí thì có thể không được sử dụng dịch vụ. Vì vậy, truyền hình cáp thuộc loại hàng hóa công
-cộng không thuần túy.
+3. **Đúng.** Năm ngân sách ở Việt Nam bắt đầu ngày 01/01 và kết thúc ngày 31/12 theo Điều 14 Luật Ngân sách nhà nước. Dự toán được chuẩn bị trước kỳ thực hiện. Sau khi kết thúc năm ngân sách, các đơn vị khóa sổ và lập báo cáo quyết toán theo Điều 66.
 
-3. Đúng. Ở Việt Nam, năm ngân sách được tính theo năm dương lịch, bắt đầu từ ngày 01/01
-và kết thúc vào ngày 31/12 hằng năm. Trong khoảng thời gian này, Nhà nước thực hiện lập,
-chấp hành và quyết toán ngân sách theo quy định.
+4. **Sai.** Đường Lorenz cho phép so sánh phân phối thu nhập giữa các quốc gia. Nếu một đường nằm phía trên đường còn lại trên toàn bộ phân bố, phân phối tương ứng bình đẳng hơn theo tiêu chuẩn Lorenz. Khi hai đường cắt nhau, tiêu chuẩn này không cho một thứ hạng chung.
 
-4. Sai. Đường cong Lorenz có thể được sử dụng để đánh giá và so sánh mức độ bất bình đẳng
-trong phân phối thu nhập giữa các quốc gia. Đường Lorenz càng lệch xa đường bình đẳng
-tuyệt đối (đường 45°) thì mức độ bất bình đẳng trong phân phối thu nhập càng lớn.
+5. **Đúng.** Với dữ liệu thu nhập có thể so sánh, hệ số Gini thấp hơn biểu thị mức bất bình đẳng thu nhập thấp hơn theo chỉ tiêu này.
 
-5. Đúng. Hệ số Gini là chỉ tiêu phản ánh mức độ bất bình đẳng trong phân phối thu nhập. Hệ
-số Gini có giá trị từ 0 đến 1: Gini càng gần 0 thì phân phối thu nhập càng bình đẳng; Gini
-càng gần 1 thì mức độ bất bình đẳng càng cao.
-
-6. Sai. Thuế thu nhập doanh nghiệp không phải trong mọi trường hợp đều là khoản thu 100%
-của ngân sách trung ương. Khoản thu này được phân cấp, điều tiết giữa ngân sách trung ương
-và ngân sách địa phương theo quy định của pháp luật về ngân sách nhà nước.
+6. **Sai.** Thuế thu nhập doanh nghiệp thông thường là khoản thu phân chia. Khoản 1 và khoản 2 Điều 36 Luật Ngân sách nhà nước quy định riêng thuế từ hoạt động thăm dò, khai thác dầu khí và thuế TNDN bổ sung theo quy định chống xói mòn cơ sở thuế toàn cầu thuộc nguồn thu ngân sách trung ương hưởng 100%.
 
 ## Câu 2
 
+### 1. Cơ cấu chi ngân sách nhà nước và thực trạng ở Việt Nam
 
-1. Chi ngân sách nhà nước là quá trình Nhà nước sử dụng các nguồn lực tài chính đã huy
-động được để thực hiện các chức năng, nhiệm vụ của mình.
+Theo khoản 2 Điều 5 Luật Ngân sách nhà nước, chi ngân sách gồm các nhóm sau.
 
-* Cơ cấu chi NSNN có thể phân thành các nhóm chủ yếu:
+- **Chi đầu tư phát triển:** Tạo hoặc nâng cấp kết cấu hạ tầng và năng lực phục vụ, như công trình giao thông, trường học và bệnh viện.
+- **Chi dự trữ quốc gia:** Bảo đảm nguồn hàng dự trữ phục vụ các nhiệm vụ theo luật.
+- **Chi thường xuyên:** Duy trì hoạt động của bộ máy nhà nước và cung cấp dịch vụ công, như giáo dục, y tế, quốc phòng và an ninh.
+- **Chi trả nợ lãi:** Thanh toán lãi các khoản vay theo cam kết.
+- **Chi viện trợ và các khoản chi khác:** Thực hiện các nhiệm vụ theo quy định. Khi trình bày dự toán, phân biệt khoản bổ sung quỹ dự trữ tài chính với dự phòng ngân sách để xử lý nhiệm vụ phát sinh.
 
-- Chi đầu tư phát triển: Là các khoản chi nhằm tạo ra cơ sở vật chất và năng lực sản xuất mới
-cho nền kinh tế, như: đầu tư xây dựng đường giao thông, trường học, bệnh viện, công trình hạ
+Dự toán năm 2026 bố trí khoảng 57,3% tổng chi cho chi thường xuyên và 35,5% cho đầu tư phát triển. Chi thường xuyên duy trì dịch vụ công và an sinh. Chi đầu tư phát triển tạo hạ tầng và năng lực dài hạn. Theo Bộ Tài chính, đến ngày 15/09/2026, hai nhóm thực hiện lần lượt khoảng 60,0% và 48,2% dự toán năm. Tiến độ này cho thấy nhu cầu theo dõi, tháo gỡ vướng mắc giải ngân đầu tư và kiểm soát hiệu quả chi.
 
-tầng, công trình thủy lợi… Đây là khoản chi có tác động đến tăng trưởng kinh tế trong trung
-và dài hạn.
+Cơ cấu chi cần cân đối nguồn lực cho dịch vụ thiết yếu, đầu tư và trả lãi. Gắn phân bổ vốn với tiến độ, kết quả đầu ra và kiểm soát dự án dàn trải giúp nâng hiệu quả chi tiêu công.
 
-- Chi thường xuyên: Là các khoản chi để duy trì hoạt động thường xuyên của bộ máy Nhà
-nước và cung cấp các dịch vụ công, như: tiền lương, hoạt động của cơ quan hành chính, giáo
-dục, y tế, quốc phòng, an ninh, văn hóa…
+### 2. Ví dụ về ngoại ứng tiêu cực và hiệu quả xã hội
 
-- Chi trả nợ lãi: Là khoản ngân sách dùng để thanh toán lãi các khoản nợ của Nhà nước theo
-nghĩa vụ đã cam kết.
+Một nhà máy tạo ra sản phẩm cho người tiêu dùng nhưng nước thải gây thiệt hại cho người dân xung quanh. Nếu nhà máy chỉ tính chi phí sản xuất của mình, chi phí xã hội cận biên MSC lớn hơn chi phí tư nhân cận biên MPC. Thị trường chọn mức sản lượng cao hơn mức hiệu quả khi lợi ích cận biên bằng MSC. Các đơn vị sản xuất thêm có chi phí xã hội lớn hơn lợi ích xã hội và gây tổn thất phúc lợi.
 
-- Chi bổ sung quỹ dự trữ tài chính và dự phòng ngân sách: Nhằm tạo nguồn lực để Nhà nước
-ứng phó với thiên tai, dịch bệnh, các nhiệm vụ cấp bách và những biến động bất thường.
-
-* Đánh giá thực trạng chi tiêu công của Việt Nam
-
-- Ưu điểm:
-
-●​ Chi NSNN đã góp phần duy trì hoạt động của bộ máy Nhà nước và cung cấp các dịch
-vụ công thiết yếu.
-●​ Chi đầu tư phát triển góp phần xây dựng kết cấu hạ tầng, thúc đẩy tăng trưởng và phát
-triển kinh tế - xã hội.
-●​ Chi cho giáo dục, y tế, an sinh xã hội, giảm nghèo góp phần nâng cao đời sống người
-dân và bảo đảm công bằng xã hội.
-●​ Nhà nước ngày càng chú trọng quản lý, tiết kiệm và nâng cao hiệu quả sử dụng
-NSNN.
-
-- Hạn chế:
-
-●​ Chi thường xuyên còn chiếm tỷ trọng lớn, làm hạn chế nguồn lực dành cho đầu tư
-phát triển.
-●​ Hiệu quả sử dụng một số khoản chi công chưa cao, còn tình trạng lãng phí, đầu tư dàn
-trải hoặc chậm tiến độ.
-●​ Việc phân bổ và sử dụng ngân sách ở một số nơi chưa thực sự gắn với hiệu quả đầu
-ra.
-●​ Áp lực cân đối ngân sách và nghĩa vụ trả nợ đặt ra yêu cầu phải kiểm soát chi tiêu
-công và nâng cao hiệu quả đầu tư.
-
-2. Ví dụ về ngoại ứng tiêu cực: Nhà máy sản xuất gây ô nhiễm môi trường.
-
-Một nhà máy sản xuất hàng hóa tạo ra lợi ích cho doanh nghiệp và người tiêu dùng. Tuy
-nhiên, quá trình sản xuất có thể thải khói bụi, nước thải hoặc chất độc hại ra môi trường, gây
-ảnh hưởng đến sức khỏe và đời sống của người dân xung quanh. Doanh nghiệp khi quyết
-định sản lượng thường chỉ tính đến chi phí sản xuất của chính mình, mà không tính đầy đủ
-chi phí thiệt hại do ô nhiễm gây ra cho xã hội. Khi đó: Chi phí xã hội biên (MSC) > Chi phí
-cá nhân biên (MPC). Kết quả là sản lượng thị trường cao hơn sản lượng tối ưu xã hội, dẫn
-đến sản xuất quá mức và gây tổn thất phúc lợi xã hội.
-
-Ngoại ứng xảy ra khi hoạt động của một cá nhân hoặc doanh nghiệp tác động đến lợi ích hoặc
-chi phí của người khác nhưng tác động đó không được phản ánh đầy đủ trong giá thị trường.
-Vì vậy, quyết định của thị trường dựa trên chi phí/lợi ích cá nhân, trong khi xã hội phải quan
-tâm đến chi phí/lợi ích xã hội.
-
-Ngoại ứng tiêu cực: MSC > MPC → thị trường sản xuất/tiêu dùng quá mức so với mức tối ưu
-xã hội.
-
-Ngoại ứng tích cực: MSB > MPB → thị trường sản xuất/tiêu dùng thấp hơn mức tối ưu xã
-hội.
-
-Do đó, trong cả hai trường hợp, sản lượng hoặc mức tiêu dùng của thị trường không đạt mức
-tối ưu xã hội, làm phát sinh tổn thất phúc lợi xã hội.
+Khi ngoại ứng chưa được nội hóa, quyết định tư nhân không tính đầy đủ tác động cận biên lên người khác. Ngoại ứng tiêu cực như ô nhiễm thường làm thị trường sản xuất quá mức. Ngoại ứng tích cực như phòng bệnh làm lợi ích xã hội cận biên vượt lợi ích tư nhân cận biên, nên thị trường thường cung cấp dưới mức hiệu quả. Trong cả hai trường hợp, phần sản lượng sai lệch gây tổn thất phúc lợi.
 
 ## Câu 3
 
+### a) Ngày thường
 
-a. Ngày thường: Khi không thu phí: p = 0; Qt = 85.000 - 10 x 0 = 85.000 lượt xe > 65.000
-nên nếu không thu phí, tuyến đường sẽ xảy ra tắc nghẽn.
+$$Q_t=85.000-10\times 0=85.000>65.000$$
 
-Vậy Ngày thường cần thu phí.
+Ngày thường đã tắc nghẽn nếu sử dụng miễn phí, nên cần thu phí.
 
-b. Ngày cao điểm: Khi không thu phí: p = 0, Qc = 145.000 - 10 x 0 = 145.000 lượt xe >
-65.000 nên ngày cao điểm xảy ra tắc nghẽn. Do đó cần thu phí để hạn chế lưu lượng giao
-thông.
+### b) Phí hiệu quả ngày cao điểm
 
-Hàm cầu ngày cao điểm: Q = 145.000 - 10p nên p = (145.000 - Q)/10
+Khi miễn phí, lưu lượng cao điểm là 145.000 lượt, vượt ngưỡng 65.000 lượt. Do phát sinh chi phí tắc nghẽn, cần thu phí.
 
-Khi có tắc nghẽn: Q’ = Q - 65.000, MC = 1,8(Q - 65.000)
+$$MB=p=\frac{145.000-Q}{10},\qquad MC=1{,}8(Q-65.000)$$
 
-Tại mức lưu lượng tối ưu xã hội: p = MC
+Tại mức lưu lượng hiệu quả, lợi ích biên bằng chi phí biên.
 
-Hay (145.000 - Q)/10 = 1,8(Q - 65.000)
+$$\frac{145.000-Q}{10}=1{,}8(Q-65.000)\ \Longrightarrow\ Q^{\text{*}}=\frac{\text{1.315.000}}{19}$$
 
--> Q* = 69.210,53 lượt xe
+$$p^{\text{*}}=\frac{145.000-Q^{\text{*}}}{10}=\frac{144.000}{19}$$
 
-Mức phí hiệu quả: p* = (145.000 - 69.210,53)/10 = 7.578,95 VNĐ/lượt
+Mức phí hiệu quả ngày cao điểm xấp xỉ 7.578,95 đồng/lượt.
 
-Vậy Ngày cao điểm cần thu phí. Mức phí hiệu quả là khoảng 7.579 VNĐ/lượt.
+### c) Tổn thất phúc lợi nếu không thu phí
 
-c. Nếu không thu phí: Qm = 145.000 lượt xe
+Tại lưu lượng khi miễn phí, lợi ích biên bằng 0. Tổn thất là diện tích tam giác giữa đường chi phí biên và đường cầu từ Q* đến lưu lượng khi miễn phí.
 
-Mức lưu lượng tối ưu: Q* = 69.210,53 lượt xe
+$$Q_0=145.000,\qquad MC(Q_0)=1{,}8(145.000-65.000)=144.000,\qquad MB(Q_0)=0$$
 
-Tại Q = 145.000: Q’ = 145.000 - 65.000 = 80.000; MC = 1,8 x 80.000 = 144.000
+$$DWL=\frac{1}{2}\times \left(145.000-\frac{\text{1.315.000}}{19}\right)\times 144.000\approx \text{5.456.842.105}$$
 
-Lợi ích biên tại Q = 145.000 bằng 0.
-
-Tổn thất phúc lợi xã hội = 1/2 x (145.000 - 69.210,53) x 144.000 = 5.456.842.105 VNĐ
+Tổn thất phúc lợi xã hội xấp xỉ 5.456.842.105 đồng.
 
 ## Câu 4
 
-* Cân bằng trước khi đánh thuế
+### a) Cân bằng và gánh nặng thuế đơn vị
 
-Tại điểm cân bằng: 150.000 - 5P = 50.000 + 5P
+**Trước thuế**
 
-→ P0 = 10.000 đồng/SP
+$$150.000-5P=50.000+5P\ \Longrightarrow\ P_0=10.000$$
 
-→ Q0 = 150.000 - 5 x 10.000 = 100.000 SP
+$$Q_0=150.000-5\times 10.000=100.000$$
 
-* Cân bằng sau khi đánh thuế
+**Sau thuế**
 
-Đường cung mới: Q = 50.000 + 5(P - 800) = 46.000 + 5P
+Gọi Pc là giá người tiêu dùng trả và Pp là giá người sản xuất thực nhận.
 
-Tại điểm cân bằng mới: 150.000 - 5P = 46.000 + 5P
+$$P_p=P_c-800,\qquad Q_S=50.000+5(P_c-800)=46.000+5P_c$$
 
-→ Pc = 10.400 đồng/SP
+$$150.000-5P_c=46.000+5P_c\ \Longrightarrow\ P_c=10.400$$
 
-Giá nhà sản xuất thực nhận: 10.400 - 800 = 9.600 đồng/SP
+$$P_p=10.400-800=9.600$$
 
-Gánh nặng thuế người tiêu dùng chịu: 10.400 - 10.000 = 400 đồng/SP
+Gánh nặng thuế trên mỗi sản phẩm của người tiêu dùng và người sản xuất lần lượt là
 
-Gánh nặng thuế người sản xuất chịu: 10.000 - 9.600 = 400 đồng/SP
+$$P_c-P_0=10.400-10.000=400,\qquad P_0-P_p=10.000-9.600=400$$
 
-b. Sản lượng sau thuế: Q1 = 150.000 - 5 x 10.400 = 98.000 SP
+Người tiêu dùng chịu 400 đồng/SP, người sản xuất chịu 400 đồng/SP.
 
-Tổng thuế Chính phủ thu được = 800 x 98.000 = 78.400.000 đồng
+### b) Thuế thu được và tổn thất phúc lợi
 
-Sản lượng giảm: Q0 - Q1 = 100.000 - 98.000 = 2.000 SP
+$$Q_1=150.000-5\times 10.400=98.000$$
 
-Tổn thất phúc lợi xã hội = 1/2 x 800 x 2.000 = 800.000 đồng
+$$T=800\times 98.000=\text{78.400.000}$$
+
+$$Q_0-Q_1=100.000-98.000=2.000$$
+
+$$DWL=\frac{1}{2}\times 800\times 2.000=800.000$$
+
+Chính phủ thu được 78.400.000 đồng. Tổn thất phúc lợi xã hội là 800.000 đồng.

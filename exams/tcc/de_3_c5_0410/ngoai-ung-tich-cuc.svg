@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="363" viewBox="0 0 640 363" role="img">
+  <title>Ngoại ứng tích cực về lợi ích</title>
+  <desc>MSB nằm trên MPB. Điểm MSB cắt MC nằm bên phải điểm MPB cắt MC. Vùng xám nằm giữa MSB và MC trên đoạn sản lượng chưa được cung cấp.</desc>
+  <rect width="640" height="363" fill="#fff"/>
+  <polygon points="299.69,215.37 407.55,164.40 299.69,128.37" fill="#d0d0d0"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <path d="M74 41V322H614M69 50l5-9 5 9m526 267 9 5-9 5"/>
+    <path d="M299.69 215.37V322" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M407.55 164.40V322" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M110.00,305.00 L565.00,90.00"/>
+    <path d="M110.00,65.00 L565.00,217.00"/>
+    <path d="M110.00,152.00 L565.00,304.00"/>
+    <path d="M467 149L335.64 169.38" stroke-width="1.2"/>
+  </g>
+  <g fill="#111" font-family="Times New Roman" font-size="20">
+    <text x="74" y="29">Chi phí, lợi ích cận biên</text>
+    <text x="62" y="345">0</text>
+    <text x="618" y="345">Q</text>
+    <text x="475" y="153">DWL</text>
+    <text x="573" y="96">MC</text>
+    <text x="573" y="223">MSB</text>
+    <text x="573" y="310">MPB</text>
+    <text x="299.69" y="347" text-anchor="middle">Qm</text>
+    <text x="407.55" y="347" text-anchor="middle">Q*</text>
+  </g>
+</svg>

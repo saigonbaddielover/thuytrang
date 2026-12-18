@@ -1,171 +1,116 @@
+# LỜI GIẢI - ĐỀ SỐ 3 - CA 5 NGÀY 04/10/2026
+
 ## Câu 1
 
+1. **Sai.** Ngoại ứng chưa được nội hóa có thể làm thị trường phân bổ nguồn lực thiếu hiệu quả. Ngoại ứng tiêu cực về chi phí thường làm sản lượng vượt mức tối ưu xã hội. Ngoại ứng tích cực về lợi ích thường làm sản lượng thấp hơn mức tối ưu xã hội.
 
-1. Sai. Ngoại ứng tiêu cực và ngoại ứng tích cực đều có thể gây ra sự phi hiệu quả của thị
-trường vì lợi ích hoặc chi phí xã hội không được phản ánh đầy đủ trong quyết định của cá
-nhân. Ngoại ứng tiêu cực có chi phí xã hội biên > chi phí cá nhân biên, thị trường thường sản
-xuất/tiêu dùng quá mức. Ngoại ứng tích cực có lợi ích xã hội biên > lợi ích cá nhân biên, thị
-trường thường cung cấp/tiêu dùng dưới mức tối ưu xã hội. Vì vậy, cả hai trường hợp đều có
-thể dẫn đến thất bại thị trường.
+2. **Sai.** Ngoại ứng tích cực tạo lợi ích cho bên thứ ba. Ngoại ứng ở phía lợi ích làm MSB = MPB + MEB, trong đó lợi ích ngoại ứng cận biên MEB dương. Điều này chưa đủ để kết luận tổng chi phí xã hội giảm.
 
-2. Sai. Ngoại ứng tích cực không được xác định dựa trên việc tổng chi phí xã hội giảm, mà
-dựa trên việc hoạt động của một cá nhân tạo ra lợi ích cho người khác mà không được phản
-ánh đầy đủ trong giá thị trường. Trong trường hợp ngoại ứng tích cực: Lợi ích xã hội biên
-(MSB) > Lợi ích cá nhân biên (MPB). Ví dụ: Một người tiêm vaccine không chỉ bảo vệ bản
-thân mà còn làm giảm nguy cơ lây bệnh cho người khác.
+3. **Sai nếu hiểu tăng thuế suất là biện pháp tự nó làm tăng quy mô vốn.** Giữ các yếu tố khác không đổi, thu nhập khả dụng giảm có thể làm giảm tiết kiệm và đầu tư tư nhân. Nếu nguồn thu tăng thêm được dùng để đầu tư công hiệu quả, vốn công có thể tăng. Tác động ròng lên quy mô vốn của nền kinh tế phụ thuộc vào cả hai khu vực.
 
-3. Sai. Tăng thuế thu nhập cá nhân làm giảm thu nhập khả dụng, từ đó có thể làm giảm tiết
-kiệm và đầu tư của khu vực tư nhân. Ngoài ra, thuế thu nhập cao có thể làm giảm động lực
-làm việc và đầu tư. Vì vậy, việc tăng thuế thu nhập cá nhân không phải là biện pháp trực tiếp
-để thúc đẩy tăng quy mô vốn của nền kinh tế.
+4. **Đúng.** Điểm d khoản 2 Điều 36 Luật Ngân sách nhà nước số 89/2025/QH15 xếp thuế bảo vệ môi trường vào khoản thu phân chia giữa ngân sách trung ương và ngân sách địa phương.
 
-4. Sai. Thuế bảo vệ môi trường thuộc nguồn thu của ngân sách trung ương, không phải là
-khoản thu phân chia giữa ngân sách trung ương và ngân sách địa phương.
+5. **Đúng.** Trong mô hình ngoại ứng tích cực về lợi ích tại mức có lợi ích ngoại ứng cận biên dương. Khi đó, MSB = MPB + MEB nên MSB > MPB. Chẳng hạn, tiêm vắc xin còn mang lại lợi ích cho người khác nhờ giảm nguy cơ lây bệnh.
 
-5. Đúng. Ngoại ứng tích cực xảy ra khi hoạt động của một cá nhân tạo ra lợi ích cho bên thứ
-ba. Do MSB = MPB + Lợi ích ngoại ứng nên MSB > MPB. Ví dụ: Giáo dục mang lại lợi ích
-cho người học, đồng thời tạo lợi ích cho xã hội thông qua nâng cao chất lượng nguồn nhân
-lực.
-
-6. Sai. Khi Chính phủ vay trong nước để bù đắp thâm hụt ngân sách, nhu cầu về vốn trên thị
-trường vốn tăng lên, làm lãi suất thị trường có xu hướng tăng.
+6. **Sai.** Trong mô hình thị trường vốn vay, nếu các yếu tố khác không đổi, Chính phủ tăng vay trong nước để bù bội chi làm tăng cầu vốn và có xu hướng đẩy lãi suất lên.
 
 ## Câu 2
 
+### 1. Khái niệm, nguyên nhân gia tăng và thực trạng nợ công
 
-Nợ công là các khoản nợ của Nhà nước phát sinh từ việc vay trong nước và vay nước ngoài
-để bù đắp bội chi ngân sách, đầu tư phát triển và thực hiện các nhiệm vụ tài chính của Nhà
-nước.
+Theo Luật Quản lý nợ công, nợ công của Việt Nam bao gồm nợ Chính phủ, nợ được Chính phủ bảo lãnh và nợ chính quyền địa phương.
 
-Nợ công thường bao gồm: nợ của Chính phủ, nợ được Chính phủ bảo lãnh và nợ của chính
-quyền địa phương theo phạm vi quy định của pháp luật.
+- Bội chi kéo dài, nhu cầu đầu tư lớn, thu ngân sách suy giảm hoặc chi tiêu kém hiệu quả có thể làm tăng nhu cầu vay mới. Dư nợ tăng khi vay mới và các khoản nợ phát sinh vượt phần trả nợ gốc hoặc phần nợ giảm trong kỳ.
+- Đồng nội tệ mất giá có thể làm tăng giá trị quy đổi của nợ ngoại tệ. Lãi suất cao làm tăng nghĩa vụ trả lãi. Tăng trưởng chậm có thể làm tỷ lệ nợ công/GDP tăng, kể cả khi dư nợ danh nghĩa ít thay đổi.
 
-* Nguyên nhân làm gia tăng nợ công:
+Theo báo cáo tổng kết Bộ Tài chính năm 2025, nợ công ở khoảng 35-36% GDP, dưới trần 60% của giai đoạn đó. Nghĩa vụ trả nợ trực tiếp của Chính phủ vào khoảng 19-20% tổng thu ngân sách. Chỉ tiêu thứ hai phản ánh áp lực trả nợ lên ngân sách ngay cả khi tỷ lệ nợ công/GDP còn dưới trần.
 
-- Ngân sách nhà nước bị thâm hụt kéo dài: Khi chi ngân sách > thu ngân sách, Chính phủ
-phải vay để bù đắp phần thiếu hụt, làm nợ công tăng.
+Việt Nam vẫn có nhu cầu vốn lớn cho hạ tầng và phải bố trí nguồn trả gốc, lãi. Vì vậy, cần theo dõi đồng thời dư nợ và khả năng trả nợ, kiểm soát bội chi, kỳ hạn, chi phí vay, rủi ro tỷ giá và các khoản được bảo lãnh, đồng thời nâng cao hiệu quả sử dụng vốn vay.
 
-- Nhu cầu đầu tư phát triển lớn: Nhà nước cần nguồn vốn để xây dựng cơ sở hạ tầng, giao
-thông, y tế, giáo dục… Trong khi nguồn thu ngân sách có hạn nên phải huy động vốn vay.
+### 2. Ngoại ứng và tổn thất phúc lợi
 
-- Chi tiêu công tăng cao và chưa hiệu quả: Nếu chi thường xuyên lớn, đầu tư dàn trải, lãng
-phí hoặc hiệu quả đầu tư thấp thì khả năng cân đối ngân sách giảm và nhu cầu vay tăng.
+Ngoại ứng xảy ra khi hoạt động sản xuất hoặc tiêu dùng tác động đến bên thứ ba mà chi phí hoặc lợi ích đó chưa được phản ánh đầy đủ trong giá thị trường. Khi ngoại ứng chưa được nội hóa, cân bằng tư nhân thường lệch mức hiệu quả xã hội.
 
-- Nguồn thu ngân sách không ổn định hoặc giảm: Khi nền kinh tế suy giảm, hoạt động sản
-xuất kinh doanh giảm, nguồn thu từ thuế giảm trong khi các khoản chi vẫn phải duy trì, dẫn
-đến tăng bội chi và nợ công.
+**Ngoại ứng tiêu cực trong sản xuất**
 
-- Các nghĩa vụ nợ phát sinh và biến động kinh tế vĩ mô: Lãi suất, tỷ giá, tăng trưởng kinh tế
-hoặc các khoản bảo lãnh của Chính phủ có thể làm nghĩa vụ trả nợ tăng.
+Ví dụ, nhà máy gây ô nhiễm và người dân xung quanh phải chịu thiệt hại. Chi phí xã hội cận biên MSC bằng chi phí tư nhân cận biên MPC cộng chi phí ngoại ứng cận biên MEC. Khi phía lợi ích không có ngoại ứng, MB = MPB = MSB. Cân bằng thị trường tại MB = MPC cho Qm. Mức hiệu quả tại MB = MSC cho Q* < Qm. Phần sản lượng từ Q* đến Qm có MSC > MB. Vùng tô giữa hai đường là tổn thất phúc lợi.
 
-Trong những năm gần đây, nợ công Việt Nam được kiểm soát trong giới hạn an toàn theo các
-chỉ tiêu được Quốc hội cho phép, đồng thời tỷ lệ nợ công so với GDP đã giảm đáng kể so với
-giai đoạn trước. Điều này cho thấy khả năng quản lý và kiểm soát nợ công đã được cải thiện.
+![Ngoại ứng tiêu cực. Đường MSC nằm trên MPC và cắt MB tại Q* bên trái Qm. Vùng giữa MSC và MB từ Q* đến Qm là tổn thất phúc lợi.](ngoai-ung-tieu-cuc.svg){width=13cm}
 
-Tuy nhiên, Việt Nam vẫn phải đối mặt với một số vấn đề:
+**Ngoại ứng tích cực về lợi ích**
 
-- Nhu cầu vốn đầu tư phát triển rất lớn, đặc biệt đối với cơ sở hạ tầng.
+Ví dụ, một người tiêm vắc xin làm giảm nguy cơ lây bệnh cho người khác. Lợi ích xã hội cận biên MSB bằng lợi ích tư nhân cận biên MPB cộng lợi ích ngoại ứng cận biên MEB. Khi phía chi phí không có ngoại ứng, MC = MPC = MSC. Cân bằng thị trường tại MPB = MC cho Qm. Mức hiệu quả tại MSB = MC cho Q* > Qm. Phần sản lượng từ Qm đến Q* có MSB > MC nhưng chưa được thực hiện. Vùng tô giữa hai đường là tổn thất phúc lợi.
 
-- Nghĩa vụ trả nợ gốc và lãi tạo áp lực lên cân đối ngân sách.
-
-- Hiệu quả sử dụng vốn vay cần tiếp tục được nâng cao để bảo đảm vốn vay tạo ra tăng
-trưởng và nguồn thu trong tương lai.
-
-- Cần kiểm soát chặt chẽ bội chi ngân sách, vay mới và các khoản nợ được Chính phủ bảo
-lãnh.
-
-2. Ngoại ứng là tác động của hoạt động sản xuất hoặc tiêu dùng của một cá nhân/doanh
-nghiệp đến phúc lợi của người khác, nhưng tác động này không được phản ánh đầy đủ vào
-giá thị trường.
-
-Ngoại ứng gồm hai loại:
-
-- Ngoại ứng tiêu cực: Là khi hoạt động của một cá nhân/doanh nghiệp gây ra chi phí cho
-người khác. Ví dụ: Nhà máy xả khói bụi gây ô nhiễm môi trường cho người dân xung quanh.
-Khi đó: Chi phí xã hội biên (MSC) > Chi phí cá nhân biên (MPC). Thị trường chỉ căn cứ vào
-MPC nên sản lượng thị trường cao hơn sản lượng tối ưu xã hội.
-
-- Ngoại ứng tích cực: Là khi hoạt động của một cá nhân/doanh nghiệp tạo ra lợi ích cho
-người khác nhưng không được người tạo ra lợi ích nhận đầy đủ. Ví dụ: Một người tiêm
-vaccine vừa bảo vệ bản thân vừa làm giảm nguy cơ lây bệnh cho cộng đồng. Khi đó: Lợi ích
-xã hội biên (MSB) > Lợi ích cá nhân biên (MPB). Thị trường chỉ căn cứ vào MPB nên sản
-lượng/tiêu dùng thị trường thấp hơn mức tối ưu xã hội.
-
-Trong điều kiện không có ngoại ứng, người sản xuất/người tiêu dùng căn cứ vào chi phí và
-lợi ích của chính mình, từ đó thị trường có thể đạt mức sản lượng tối ưu. Nhưng khi có ngoại
-ứng, chi phí hoặc lợi ích của xã hội khác với chi phí hoặc lợi ích mà cá nhân cân nhắc. Vì
-vậy, cả ngoại ứng tiêu cực và ngoại ứng tích cực đều làm cho kết quả thị trường lệch khỏi
-mức tối ưu xã hội, tạo ra tổn thất phúc lợi xã hội.
+![Ngoại ứng tích cực. Đường MSB nằm trên MPB và cắt MC tại Q* bên phải Qm. Vùng giữa MSB và MC từ Qm đến Q* là tổn thất phúc lợi.](ngoai-ung-tich-cuc.svg){width=13cm}
 
 ## Câu 3
 
+### a) Ngày thường
 
-a. Ngày thường: Khi không thu phí thì p = 0, Qt = 75.000 - 8 x 0 = 75.000 lượt xe > 55.000
-lượt xe nên gây ra tắc nghẽn.
+$$Q_t=75.000-8\times 0=75.000>55.000$$
 
-Do đó, Ngày thường cần thu phí.
+Ngày thường đã tắc nghẽn nếu sử dụng miễn phí, nên cần thu phí.
 
-b. Ngày cao điểm: Khi không thu phí thì p = 0, Qc = 135.000 - 8 x 0 = 135.000 lượt xe
+### b) Phí hiệu quả ngày cao điểm
 
-Vì: 135.000 > 55.000 nên ngày cao điểm xảy ra tắc nghẽn. Do đó cần thu phí để hạn chế lưu
-lượng giao thông.
+Khi miễn phí, lưu lượng cao điểm là 135.000 lượt, vượt ngưỡng 55.000 lượt. Do phát sinh chi phí tắc nghẽn, cần thu phí.
 
-Khi có tắc nghẽn: Q’ = Q - 55.000
+$$MB=p=\frac{135.000-Q}{8},\qquad MC=2{,}5(Q-55.000)$$
 
-MC = 2,5(Q - 55.000)
+Tại mức lưu lượng hiệu quả, lợi ích biên bằng chi phí biên.
 
-Hàm cầu ngày cao điểm: Q = 135.000 - 8p nên p = (135.000 - Q)/8
+$$\frac{135.000-Q}{8}=2{,}5(Q-55.000)\ \Longrightarrow\ Q^{\text{*}}=\frac{\text{1.235.000}}{21}$$
 
-Tại mức lưu lượng tối ưu xã hội: p = MC
+$$p^{\text{*}}=\frac{135.000-Q^{\text{*}}}{8}=\frac{200.000}{21}$$
 
-Hay (135.000 - Q)/8 = 2,5(Q - 55.000)
+Mức phí hiệu quả ngày cao điểm xấp xỉ 9.523,81 đồng/lượt.
 
--> Q* = 58.809,52 lượt xe
+### c) Tổn thất phúc lợi nếu không thu phí
 
-Mức phí hiệu quả: p* = (135.000 - 58.809,52)/8 = 9.523,81 VNĐ/lượt
+Tại lưu lượng khi miễn phí, lợi ích biên bằng 0. Tổn thất là diện tích tam giác giữa đường chi phí biên và đường cầu từ Q* đến lưu lượng khi miễn phí.
 
-Vậy Ngày cao điểm cần thu phí. Mức phí hiệu quả là khoảng 9.524 VNĐ/lượt.
+$$Q_0=135.000,\qquad MC(Q_0)=2{,}5(135.000-55.000)=200.000,\qquad MB(Q_0)=0$$
 
-c. Nếu không thu phí: Qm = 135.000 lượt xe
+$$DWL=\frac{1}{2}\times \left(135.000-\frac{\text{1.235.000}}{21}\right)\times 200.000\approx \text{7.619.047.619}$$
 
-Mức lưu lượng tối ưu: Q* = 58.809,52 lượt xe
-
-Tại Q = 135.000: MC = 2,5 x (135.000 - 55.000) = 200.000
-
-Lợi ích biên tại Q = 135.000 bằng 0.
-
-Do đó, tổn thất phúc lợi xã hội = 1/2 x (135.000 - 58.809,52) x 200.000 = 7.619.047.619
-VNĐ
+Tổn thất phúc lợi xã hội xấp xỉ 7.619.047.619 đồng.
 
 ## Câu 4
 
+### a) Cân bằng và gánh nặng thuế đơn vị
 
-* Cân bằng trước khi đánh thuế
+**Trước thuế**
 
-Tại điểm cân bằng: 240.000 - 8P = 80.000 + 4P
+$$240.000-8P=80.000+4P\ \Longrightarrow\ P_0=\frac{40.000}{3}$$
 
-→ P0 = 13.333,33 đồng/SP
+$$Q_0=240.000-8\times \frac{40.000}{3}=\frac{400.000}{3}$$
 
-→ Q0 = 240.000 - 8 x 13.333,33 = 133.333,33 SP
+**Sau thuế**
 
-* Cân bằng sau khi đánh thuế
+Gọi Pc là giá người tiêu dùng trả và Pp là giá người sản xuất thực nhận.
 
-Đường cung mới: Q = 80.000 + 4(P - 1.500) = 74.000 + 4P
+$$P_p=P_c-1.500,\qquad Q_S=80.000+4(P_c-1.500)=74.000+4P_c$$
 
-Tại điểm cân bằng mới: 240.000 - 8P = 74.000 + 4P
+$$240.000-8P_c=74.000+4P_c\ \Longrightarrow\ P_c=\frac{41.500}{3}$$
 
-→ Pc = 13.833,33 đồng/SP
+$$P_p=\frac{41.500}{3}-1.500=\frac{37.000}{3}$$
 
-Giá nhà sản xuất thực nhận: 13.833,33 - 1.500 = 12.333,33 đồng/SP
+Gánh nặng thuế trên mỗi sản phẩm của người tiêu dùng và người sản xuất lần lượt là
 
-Gánh nặng thuế người tiêu dùng chịu: 13.833,33 - 13.333,33 = 500 đồng/SP
+$$P_c-P_0=\frac{41.500}{3}-\frac{40.000}{3}=500$$
 
-Gánh nặng thuế người sản xuất chịu: 13.333,33 - 12.333,33 = 1.000 đồng/SP
+$$P_0-P_p=\frac{40.000}{3}-\frac{37.000}{3}=1.000$$
 
-b. Sản lượng sau thuế: Q1 = 240.000 - 8 x 13.833,33 = 129.333,33 SP
+Người tiêu dùng chịu 500 đồng/SP, người sản xuất chịu 1.000 đồng/SP.
 
-Tổng thuế Chính phủ thu được = 1.500 x 129.333,33 = 194.000.000 đồng
+### b) Thuế thu được và tổn thất phúc lợi
 
-Sản lượng giảm: Q0 - Q1 = 133.333,33 - 129.333,33 = 4.000 SP
+$$Q_1=240.000-8\times \frac{41.500}{3}=\frac{388.000}{3}$$
 
-Tổn thất phúc lợi xã hội: = 1/2 x 1.500 x 4.000 = 3.000.000 đồng
+$$T=1.500\times \frac{388.000}{3}=\text{194.000.000}$$
+
+$$Q_0-Q_1=\frac{400.000}{3}-\frac{388.000}{3}=4.000$$
+
+$$DWL=\frac{1}{2}\times 1.500\times 4.000=\text{3.000.000}$$
+
+Chính phủ thu được 194.000.000 đồng. Tổn thất phúc lợi xã hội là 3.000.000 đồng.

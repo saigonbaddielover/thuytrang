@@ -1,4 +1,4 @@
-Đề 3 TCC
+# LỜI GIẢI - ĐỀ SỐ 3 - CA 5 NGÀY 03/10/2026
 
 ## Câu 1
 
@@ -18,61 +18,85 @@
 
 ### 1. Vai trò của thuế và chi ngân sách trong điều tiết phân phối thu nhập
 
-- Thuế: Thuế thu nhập lũy tiến điều tiết thu nhập theo khả năng đóng góp, giúp giảm chênh lệch thu nhập sau thuế. Các khoản miễn, giảm thuế phù hợp có thể hỗ trợ người có thu nhập thấp. Thuế gián thu có thể tạo gánh nặng tương đối lớn hơn đối với nhóm thu nhập thấp, nên cần xem xét tác động phân phối khi thiết kế thuế.
-- Chi ngân sách: Chi trợ cấp, an sinh xã hội, giáo dục, y tế và hỗ trợ người nghèo giúp tăng thu nhập khả dụng hoặc khả năng tiếp cận dịch vụ thiết yếu của các nhóm yếu thế, đồng thời cải thiện cơ hội phát triển.
-- Kết hợp thuế và chi ngân sách giúp thực hiện phân phối lại thu nhập, bảo đảm công bằng xã hội. Tuy nhiên, cần cân đối mục tiêu công bằng với hiệu quả kinh tế, động lực lao động, đầu tư và khả năng cân đối ngân sách.
+- Thuế thu nhập lũy tiến điều tiết thu nhập theo khả năng đóng góp, giúp giảm chênh lệch thu nhập sau thuế. Các khoản miễn, giảm phù hợp có thể hỗ trợ người thu nhập thấp. Thuế gián thu có thể tạo gánh nặng tương đối lớn hơn cho nhóm thu nhập thấp, tùy cơ cấu tiêu dùng và mức thuế.
+- Chi trợ cấp và an sinh xã hội làm tăng thu nhập khả dụng của đối tượng được hỗ trợ. Chi giáo dục, y tế và giảm nghèo giúp các nhóm yếu thế tiếp cận dịch vụ thiết yếu và cải thiện cơ hội phát triển.
+
+Khi kết hợp thuế và chi ngân sách, cần cân đối mục tiêu công bằng với hiệu quả kinh tế, động lực lao động, đầu tư và khả năng cân đối ngân sách.
 
 ### 2. Nguyên nhân, phương thức tài trợ và hệ quả của bội chi ngân sách
 
-Bội chi ngân sách phát sinh khi chi ngân sách vượt thu ngân sách theo phạm vi xác định bội chi.
+Bội chi phát sinh khi chi ngân sách vượt thu theo phạm vi tính bội chi. Ở Việt Nam, chi dùng để xác định bội chi không gồm trả nợ gốc và thu không gồm các khoản vay.
 
-- Nguyên nhân: Suy giảm kinh tế làm giảm nguồn thu và tăng nhu cầu hỗ trợ; thiên tai, dịch bệnh hoặc nhu cầu đầu tư phát triển làm tăng chi; chính sách giảm thuế, cơ cấu thu thiếu bền vững, quản lý thu chi kém hiệu quả cũng có thể làm tăng bội chi.
-- Phương thức tài trợ: Vay trong nước, chủ yếu qua phát hành trái phiếu Chính phủ; vay nước ngoài từ các tổ chức hoặc chủ thể cho vay. Xét về lý thuyết, tài trợ bằng phát hành tiền cũng là một phương thức nhưng có nguy cơ lạm phát và chịu ràng buộc pháp lý. Tăng thu hoặc tiết kiệm chi là biện pháp giảm bội chi, không phải vay để tài trợ phần bội chi còn lại.
-- Hệ quả: Bội chi có thể hỗ trợ tổng cầu, việc làm và tăng trưởng trong thời kỳ suy giảm nếu chi tiêu hiệu quả. Tuy nhiên, bội chi kéo dài có thể làm tăng nợ công và nghĩa vụ trả nợ; vay trong nước có thể đẩy lãi suất lên và lấn át đầu tư tư nhân; vay nước ngoài có thể làm tăng rủi ro tỷ giá; tài trợ bằng phát hành tiền có thể gây áp lực lạm phát.
-
-Vì vậy, cần kiểm soát bội chi ở mức phù hợp, nâng cao hiệu quả chi ngân sách và bảo đảm khả năng trả nợ.
+- **Nguyên nhân:** Suy thoái có thể làm giảm thu và tăng chi hỗ trợ, dẫn đến bội chi theo chu kỳ. Các quyết định thay đổi thuế, tăng đầu tư hoặc trợ cấp có thể dẫn đến bội chi cơ cấu. Thiên tai, dịch bệnh, cơ cấu thu thiếu bền vững và quản lý thu chi kém hiệu quả cũng có thể làm tăng bội chi.
+- **Phương thức tài trợ:** Vay trong nước qua trái phiếu Chính phủ hoặc các khoản vay hợp pháp khác, và vay nước ngoài cho bội chi ngân sách trung ương. Bài giảng cũng nêu tài trợ bằng phát hành tiền trong phần lý thuyết. Điều 7 Luật Ngân sách nhà nước quy định các nguồn vay để bù bội chi tại Việt Nam. Tăng thu và tiết kiệm chi làm giảm mức bội chi cần tài trợ.
+- **Hệ quả:** Bội chi có thể hỗ trợ tổng cầu, việc làm và tăng trưởng khi nền kinh tế suy giảm và chi tiêu có hiệu quả. Bội chi kéo dài có thể tăng nợ công và nghĩa vụ trả nợ. Vay trong nước có thể đẩy lãi suất lên và lấn át đầu tư tư nhân. Vay nước ngoài phát sinh rủi ro tỷ giá. Tài trợ bằng phát hành tiền có thể tạo áp lực lạm phát.
 
 ## Câu 3
 
-a. Ngày thường: Nếu không thu phí: p = 0 → Qt = 86.000 - 12 × 0 = 86.000 lượt <
-96.000
-Như vậy, lưu lượng ngày thường chưa vượt quá giới hạn gây tắc nghẽn nên ngày
-thường không cần thu phí
-b. Ngày cao điểm: Nếu không thu phí: p = 0 → Qc = 171.000 - 12 × 0 = 171.000 lượt
-> 96.000 nên tuyến đường bị tắc nghẽn.
-Vậy Ngày cao điểm cần thu phí.
-Q = 171.000 - 12p → MB = p = (171.000 - Q)/12
-Chi phí biên: MC = 2 (Q - 96.000)
-Tại mức hiệu quả: MB = MC
-Hay (171.000 - Q)/12 = 2(Q - 96.000)
-Q* = 99.000 lượt
-Số phương tiện vượt ngưỡng tại Q*: Q’ = 99.000 - 96.000 = 3.000 lượt
-Mức phí hiệu quả: p = MC = 2 × 3.000 = 6.000 đồng/lượt
-c.
-Khi không thu phí: Q₀ = 171.000
-Mức hiệu quả: Q* = 99.000
-Sản lượng vượt mức hiệu quả = 171.000 – 99.000 = 72.000 lượt
-Chi phí biên tại Q₀: Q’ = 171.000 - 96.000 = 75.000
-MC(Q₀) = 2 × 75.000 = 150.000 đồng
-Tại Q₀ = 171.000: MB(Q₀) = (171.000 - 171.000)/12 = 0
-Tổn thất phúc lợi = 1/2 × 72.000 × 150.000 = 5.400.000.000 đồng
+### a) Ngày thường
+
+$$Q_t=86.000-12\times 0=86.000<96.000$$
+
+Ngày thường chưa tắc nghẽn, nên không cần thu phí.
+
+### b) Phí hiệu quả ngày cao điểm
+
+Khi miễn phí, lưu lượng cao điểm là 171.000 lượt, vượt ngưỡng 96.000 lượt. Do phát sinh chi phí tắc nghẽn, cần thu phí.
+
+$$MB=p=\frac{171.000-Q}{12},\qquad MC=2(Q-96.000)$$
+
+Tại mức lưu lượng hiệu quả, lợi ích biên bằng chi phí biên.
+
+$$\frac{171.000-Q}{12}=2(Q-96.000)\ \Longrightarrow\ Q^{\text{*}}=99.000$$
+
+$$p^{\text{*}}=\frac{171.000-Q^{\text{*}}}{12}=6.000$$
+
+Mức phí hiệu quả ngày cao điểm là 6.000 đồng/lượt.
+
+### c) Tổn thất phúc lợi nếu không thu phí
+
+Tại lưu lượng khi miễn phí, lợi ích biên bằng 0. Tổn thất là diện tích tam giác giữa đường chi phí biên và đường cầu từ Q* đến lưu lượng khi miễn phí.
+
+$$Q_0=171.000,\qquad MC(Q_0)=2(171.000-96.000)=150.000,\qquad MB(Q_0)=0$$
+
+$$DWL=\frac{1}{2}\times \left(171.000-99.000\right)\times 150.000=\text{5.400.000.000}$$
+
+Tổn thất phúc lợi xã hội là 5.400.000.000 đồng.
 
 ## Câu 4
 
-a.
-* Cân bằng trước khi đánh thuế: 238.000 - 8P = 70.000 + 6P
-→ P₀ = 12.000 đồng/SP
-Sản lượng: Q₀ = 238.000 - 8 × 12.000 = 142.000 SP
-* Cân bằng sau khi đánh thuế
-Hàm cung mới: Q = 70.000 + 6(P - 1.400) = 61.600 + 6P
-Cân bằng mới: 238.000 - 8P = 61.600 + 6P
-→ P = 12.600 đồng/SP
-Giá nhà sản xuất thực nhận = 12.600 - 1.400 = 11.200 đồng/SP
+### a) Cân bằng và gánh nặng thuế đơn vị
 
-Gánh nặng thuế Người tiêu dùng chịu = 12.600 - 12.000 = 600 đồng/SP
-Gánh nặng thuế Nhà sản xuất chịu = 12.000 - 11.200 = 800 đồng/SP
-b.
-Tính sản lượng sau thuế: Q₁ = 238.000 - 8 × 12.600 = 137.200 SP
-Tổng số thuế Chính phủ thu được = 1.400 × 137.200 = 192.080.000 đồng
-Sản lượng giảm: Q₀ - Q₁ = 142.000 - 137.200 = 4.800 SP
-Tổn thất phúc lợi xã hội = 1/2 × 1.400 × 4.800 = 3.360.000 đồng
+**Trước thuế**
+
+$$238.000-8P=70.000+6P\ \Longrightarrow\ P_0=12.000$$
+
+$$Q_0=238.000-8\times 12.000=142.000$$
+
+**Sau thuế**
+
+Gọi Pc là giá người tiêu dùng trả và Pp là giá người sản xuất thực nhận.
+
+$$P_p=P_c-1.400,\qquad Q_S=70.000+6(P_c-1.400)=61.600+6P_c$$
+
+$$238.000-8P_c=61.600+6P_c\ \Longrightarrow\ P_c=12.600$$
+
+$$P_p=12.600-1.400=11.200$$
+
+Gánh nặng thuế trên mỗi sản phẩm của người tiêu dùng và người sản xuất lần lượt là
+
+$$P_c-P_0=12.600-12.000=600,\qquad P_0-P_p=12.000-11.200=800$$
+
+Người tiêu dùng chịu 600 đồng/SP, người sản xuất chịu 800 đồng/SP.
+
+### b) Thuế thu được và tổn thất phúc lợi
+
+$$Q_1=238.000-8\times 12.600=137.200$$
+
+$$T=1.400\times 137.200=\text{192.080.000}$$
+
+$$Q_0-Q_1=142.000-137.200=4.800$$
+
+$$DWL=\frac{1}{2}\times 1.400\times 4.800=\text{3.360.000}$$
+
+Chính phủ thu được 192.080.000 đồng. Tổn thất phúc lợi xã hội là 3.360.000 đồng.

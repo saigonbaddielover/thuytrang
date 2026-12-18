@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="363" viewBox="0 0 640 363" role="img">
+  <title>Ngoại ứng tiêu cực trong sản xuất</title>
+  <desc>MSC nằm trên MPC. Điểm MSC cắt MB nằm bên trái điểm MPC cắt MB. Vùng xám nằm giữa MSC và MB trên đoạn sản lượng sản xuất quá mức.</desc>
+  <rect width="640" height="363" fill="#fff"/>
+  <polygon points="242.87,153.53 355.74,201.35 355.74,112.35" fill="#d0d0d0"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <path d="M74 41V322H614M69 50l5-9 5 9m526 267 9 5-9 5"/>
+    <path d="M242.87 153.53V322" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M355.74 201.35V322" stroke="#666" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M110.00,202.00 L565.00,36.00"/>
+    <path d="M110.00,291.00 L565.00,125.00"/>
+    <path d="M100.00,93.00 L565.00,290.00"/>
+    <path d="M400 132L318.11 155.74" stroke-width="1.2"/>
+  </g>
+  <g fill="#111" font-family="Times New Roman" font-size="20">
+    <text x="74" y="29">Chi phí, lợi ích cận biên</text>
+    <text x="62" y="345">0</text>
+    <text x="618" y="345">Q</text>
+    <text x="408" y="136">DWL</text>
+    <text x="573" y="46">MSC</text>
+    <text x="573" y="131">MPC</text>
+    <text x="573" y="296">MB</text>
+    <text x="242.87" y="347" text-anchor="middle">Q*</text>
+    <text x="355.74" y="347" text-anchor="middle">Qm</text>
+  </g>
+</svg>
