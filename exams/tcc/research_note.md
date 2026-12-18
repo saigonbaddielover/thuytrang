@@ -128,3 +128,9 @@ Với Câu 4, đặt cầu Q = a - bP và cung Q = c + dP. Trước thuế P₀ 
 - Đề 4 ca 5 làm rõ khoản thu phân chia, thời điểm quyết toán, giới hạn so sánh Lorenz và cơ cấu chi. Dẫn chứng ngân sách 2026 phân biệt số dự toán với thực hiện đến 15/09. Đề 6 ca 5 bổ sung tính linh hoạt, công bằng ngang và dọc, chi phí tuân thủ và trách nhiệm giải trình trong lời giải về hệ thống thuế.
 - Đã đối chiếu lại 14 câu định lượng theo dữ kiện ảnh và kết quả tính độc lập ở trên. Các phép thế số giữ giá trị chính xác đến bước cuối. Đã thống nhất ký hiệu, nhãn ý, cách trình bày và công thức. Phần đề thêm ngày và ca trong tiêu đề, chuyển hai phương trình cung cầu của Câu 4 ở mỗi đề sang công thức chỉnh sửa được, giữ dữ kiện và nguyên văn câu hỏi. Hai ảnh đề 3 ca 6 và đề 6 ca 5 ngày 03/10 ghi hệ số 2.5 trong Câu 3.
 - Đã dựng thử DOCX và kiểm tra PDF trên Mares cho cả bảy đề và lời giải. Có 14 phương trình OMML trong phần đề và 113 trong lời giải. Hai đồ thị SVG tự vẽ hiển thị đủ nhãn, giao điểm và vùng tổn thất trong bản PDF thử. Với đề 3 ca 5 ngày 04/10, dựng phần lời giải trực tiếp bằng Pandoc với thư mục tài nguyên chứa hai SVG rồi chạy bộ chuẩn hóa DOCX của repo. Script ghép Markdown hiện từ chối tham chiếu hình, nên bản thử dùng đường dựng này. Chưa xuất bản PDF tổng hợp.
+
+### Nâng cấp pipeline sau audit
+
+- Linux/Mares đã hỗ trợ tham chiếu đồ thị SVG/PNG/JPEG trong cả append_solution và build_exam_docx; SVG có PNG dự phòng qua librsvg2-bin. Không cần dựng riêng đề 3 ca 5 ngày 04/10 nữa.
+- Dựng thử cả 7 bộ bằng pipeline chung: 127 OMML, 2 drawing, ZIP hợp lệ. Render riêng đề có đồ thị ở 150 DPI: trang đề giữ nguyên pixel, hai đồ thị hiển thị đủ trên trang 3. Regression suite 6/6 đạt, gồm kiểm tra ghép hình khi đề đã có hình.
+- Chưa phát hành DOCX/PDF tổng hợp; Windows native chưa hỗ trợ cú pháp đồ thị. Không sửa nội dung lời giải đã chốt trong lượt nâng cấp code.

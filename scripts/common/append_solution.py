@@ -3,6 +3,7 @@ import zipfile, re, copy, argparse, tempfile, os, subprocess
 from lxml import etree as E
 from pathlib import Path
 import sys
+from diagram_assets import diagram_lines, compile_diagrams
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
 from file_policy import check_output
 from normalize_docx import normalize, is_solution_title, STYLE, SIZES, FONT, PAPER, PARA, cm, mm
@@ -79,7 +80,11 @@ def para(text,size=2*SIZES["body"],bold=False,italic=False,center=False,keep=Fal
 # Group lines to keep each debit/credit pair together.
 lines=args.markdown.read_text(encoding='utf-8-sig').splitlines()
 if not any(line.strip() for line in lines):parser.error('Solution Markdown is empty')
-if any('![' in line for line in lines): parser.error('Transcribe image references to editable text/tables before append')
+try:
+    images=diagram_lines(lines,args.markdown)
+    image_nodes=compile_diagrams(images,args.markdown,parts,rels,ct,x)
+except ValueError as exc:
+    parser.error(str(exc))
 # Opt-in single-line display math: compile once to editable Word OMML.
 MATH='http://schemas.openxmlformats.org/officeDocument/2006/math'
 math_indices=[i for i,l in enumerate(lines) if re.fullmatch(r'\$\$.+\$\$',l.strip())]
@@ -145,6 +150,8 @@ for i,raw in enumerate(lines):
     if i<skip_until or i==skip_title: continue
     line=raw.strip()
     if not line or line=='---':continue
+    if i in image_nodes:
+        body.append(image_nodes[i]);continue
     if i in math_nodes:
         nxt=next((j for j in range(i+1,len(lines)) if lines[j].strip()),-1)
         equation(math_nodes[i],keep=nxt in math_nodes);continue

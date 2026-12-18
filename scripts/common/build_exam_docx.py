@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build an editable exam or standalone solution DOCX from Markdown (Pandoc)."""
 import argparse,re,subprocess,tempfile
+from diagram_assets import diagram_lines
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"common"))
@@ -27,8 +28,9 @@ with tempfile.TemporaryDirectory(dir=a.output.resolve().parent) as tmp:
         lines[first]='# LỜI GIẢI - ĐỀ SỐ '+legacy.group(1)+'\n'
         source=Path(tmp)/'solution.md'
         source.write_text(''.join(lines),encoding='utf-8')
-    if is_solution and any('![' in l for l in lines):
-        p.error('Transcribe solution images into editable text/tables before build')
+    if is_solution:
+        try: diagram_lines(lines,a.markdown)
+        except ValueError as exc: p.error(str(exc))
     subprocess.run(['pandoc','--from=markdown+hard_line_breaks-yaml_metadata_block-smart','--to=docx',
         '--resource-path='+str(a.markdown.resolve().parent),str(source),'-o',str(target)],check=True,timeout=90)
     normalize(target,a.output,kind=a.kind,force=a.force)

@@ -6,10 +6,12 @@ Mares là môi trường xuất bản chuẩn. Implementation Linux ở ../commo
 
 Ubuntu: Python 3.10+, lxml, Pillow, Pandoc, LibreOffice Writer/Math, Poppler, Times New Roman thật.
 
-    sudo apt-get install python3 python3-lxml python3-pil pandoc libreoffice-writer libreoffice-math poppler-utils
+    sudo apt-get install python3 python3-lxml python3-pil pandoc libreoffice-writer libreoffice-math poppler-utils librsvg2-bin
     bash scripts/linux/install_fonts.sh
 
 Hoặc dùng venv với scripts/requirements.txt cho Python dependencies. Không commit font, venv, ảnh preview hay file QA. Đọc ../../exam_processing_skill.md và ../../document_style.md trước khi xử lý.
+
+SVG cần librsvg2-bin để Pandoc tạo ảnh dự phòng. Cú pháp một dòng riêng: `![Mô tả](diagram.svg){width=13cm}`. Đường dẫn tương đối với Markdown, không trỏ vào original/ hoặc URL. Dùng được cho combined và solution-only trên Linux; Windows native chưa hỗ trợ, dùng Mares để dựng bản chuẩn.
 
 ## Lệnh từ root repo
 
@@ -31,7 +33,7 @@ Chỉ dùng --tt107 nếu đề chỉ định; không chạy simplify trên bả
     python3 scripts/linux/build_exam_docx.py --markdown "$qa/giai.md" --output "$qa/solution.docx" --kind solution
     python3 scripts/linux/append_solution.py "$qa/de-only.docx" "$qa/giai.md" --output "$qa/combined.docx" --title "LỜI GIẢI - ĐỀ SỐ 01"
 
-Chế độ combined chỉ nhận đề-only, không append lại vào file đã ghép. Giữ đúng nhãn câu, danh sách, bảng, dữ kiện, công thức và nội dung đề. Markdown lời giải dùng heading, bold/italic đơn giản, danh sách, bảng pipe hình chữ nhật và mỗi display math trên một dòng $$...$$ (OMML). Không nhúng ảnh lời giải, không dùng inline LaTeX trong append; kiểm tra văn bản đầu ra và tất cả trang.
+Chế độ combined chỉ nhận đề-only, không append lại vào file đã ghép. Giữ đúng nhãn câu, danh sách, bảng, dữ kiện, công thức và nội dung đề. Markdown lời giải dùng heading, bold/italic đơn giản, danh sách, bảng pipe hình chữ nhật và mỗi display math trên một dòng $$...$$ (OMML). Cho phép đồ thị minh họa tự vẽ SVG/PNG/JPEG nội bộ, không nhúng ảnh chụp lời giải, không dùng inline LaTeX trong append; kiểm tra văn bản đầu ra và tất cả trang.
 
     python3 scripts/linux/render_exam_preview.py "$qa/de-only.docx" "$qa/before" --dpi 150
     python3 scripts/linux/render_exam_preview.py "$qa/combined.docx" "$qa/after" --dpi 150

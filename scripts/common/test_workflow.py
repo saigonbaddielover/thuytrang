@@ -107,6 +107,31 @@ class Workflow(unittest.TestCase):
         with self.assertRaises(ValueError):export([one,one],q/'duplicate.pdf')
         with self.assertRaises(FileExistsError):export([sd],one)
         with self.assertRaises(FileExistsError):render(cd,q/'after',110)
+    def test_diagram_append(self):
+        q=self.q
+        svg=q/'diagram.svg'
+        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="red"/></svg>')
+        md=q/'exam.md';md.write_text('# MÔN THI: TEST\n\n## ĐỀ SỐ 01\n\n![Exam diagram](diagram.svg){width=5cm}\n\nEnd.\n')
+        sol=q/'giai.md';sol.write_text('## Câu 1\n\n![Solution diagram](diagram.svg){width=5cm}\n\n$$x=2$$\n\n![Repeated diagram](diagram.svg){width=5cm}\n')
+        a,b=q/'a.docx',q/'b.docx'
+        call('build_exam_docx','--markdown',md,'--output',a,'--kind','exam')
+        h=digest(a)
+        call('append_solution',a,sol,'--output',b)
+        call('build_exam_docx','--markdown',sol,'--output',q/'standalone.docx','--kind','solution')
+        self.assertEqual(h,digest(a))
+        self.assertEqual(len(xml(b).xpath('//w:drawing',namespaces=NS)),3)
+        self.assertEqual(len(xml(b).xpath('//m:oMath',namespaces=NS)),1)
+        with ZipFile(b) as z:
+            self.assertIsNone(z.testzip())
+            self.assertTrue(any(n.startswith('word/media/solution-diagram-') for n in z.namelist()))
+        sol.write_text('![Missing](missing.svg)\n')
+        call('append_solution',a,sol,'--output',q/'missing.docx',ok=False)
+        sol.write_text('![Remote](https://example.com/image.svg)\n')
+        call('append_solution',a,sol,'--output',q/'remote.docx',ok=False)
+        if not SKIP_PDF:
+            _,before=render(a,q/'before',90);_,after=render(b,q/'after',90)
+            self.assertTrue(all(compare(x,y) for x,y in zip(before,after)))
+
     def test_append_table_at_end(self):
         q=self.q
         md=q/'exam.md';md.write_text('# MÔN THI: TEST\n\n## ĐỀ SỐ 01\n\n| A | B |\n|---|---|\n|1|2|\n',encoding='utf-8')
