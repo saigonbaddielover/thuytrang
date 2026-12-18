@@ -8,7 +8,7 @@
 
 3. **Sai nếu hiểu tăng thuế suất là biện pháp tự nó làm tăng quy mô vốn.** Giữ các yếu tố khác không đổi, thu nhập khả dụng giảm có thể làm giảm tiết kiệm và đầu tư tư nhân. Nếu nguồn thu tăng thêm được dùng để đầu tư công hiệu quả, vốn công có thể tăng. Tác động ròng lên quy mô vốn của nền kinh tế phụ thuộc vào cả hai khu vực.
 
-4. **Đúng.** Điểm d khoản 2 Điều 36 Luật Ngân sách nhà nước số 89/2025/QH15 xếp thuế bảo vệ môi trường vào khoản thu phân chia giữa ngân sách trung ương và ngân sách địa phương.
+4. **Đúng.** Theo mục 6.2.4 Bài giảng Tài chính công của NEU, thuế bảo vệ môi trường thuộc nhóm khoản thu phân chia giữa ngân sách trung ương và ngân sách địa phương, trừ phần thuộc nguồn thu trung ương hưởng 100% theo quy định được trình bày trong bài giảng. Điểm d khoản 2 Điều 36 Luật Ngân sách nhà nước số 89/2025/QH15 cũng xếp sắc thuế này vào nhóm khoản thu phân chia.
 
 5. **Đúng.** Trong mô hình ngoại ứng tích cực về lợi ích tại mức có lợi ích ngoại ứng cận biên dương. Khi đó, MSB = MPB + MEB nên MSB > MPB. Chẳng hạn, tiêm vắc xin còn mang lại lợi ích cho người khác nhờ giảm nguy cơ lây bệnh.
 
@@ -23,7 +23,7 @@ Theo Luật Quản lý nợ công, nợ công của Việt Nam bao gồm nợ Ch
 - Bội chi kéo dài, nhu cầu đầu tư lớn, thu ngân sách suy giảm hoặc chi tiêu kém hiệu quả có thể làm tăng nhu cầu vay mới. Dư nợ tăng khi vay mới và các khoản nợ phát sinh vượt phần trả nợ gốc hoặc phần nợ giảm trong kỳ.
 - Đồng nội tệ mất giá có thể làm tăng giá trị quy đổi của nợ ngoại tệ. Lãi suất cao làm tăng nghĩa vụ trả lãi. Tăng trưởng chậm có thể làm tỷ lệ nợ công/GDP tăng, kể cả khi dư nợ danh nghĩa ít thay đổi.
 
-Theo báo cáo tổng kết Bộ Tài chính năm 2025, nợ công ở khoảng 35-36% GDP, dưới trần 60% của giai đoạn đó. Nghĩa vụ trả nợ trực tiếp của Chính phủ vào khoảng 19-20% tổng thu ngân sách. Chỉ tiêu thứ hai phản ánh áp lực trả nợ lên ngân sách ngay cả khi tỷ lệ nợ công/GDP còn dưới trần.
+Theo Bản tin nợ công của Bộ Tài chính, cuối năm 2024 nợ công bằng 34,01% GDP. Theo báo cáo tổng kết năm 2025 của Bộ Tài chính, tỷ lệ này khoảng 35-36% GDP, dưới trần 60% của giai đoạn đó. Nghĩa vụ trả nợ trực tiếp của Chính phủ vào khoảng 19-20% tổng thu ngân sách. Chỉ tiêu thứ hai phản ánh áp lực trả nợ lên ngân sách ngay cả khi tỷ lệ nợ công/GDP còn dưới trần.
 
 Việt Nam vẫn có nhu cầu vốn lớn cho hạ tầng và phải bố trí nguồn trả gốc, lãi. Vì vậy, cần theo dõi đồng thời dư nợ và khả năng trả nợ, kiểm soát bội chi, kỳ hạn, chi phí vay, rủi ro tỷ giá và các khoản được bảo lãnh, đồng thời nâng cao hiệu quả sử dụng vốn vay.
 

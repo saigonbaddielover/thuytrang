@@ -16,7 +16,7 @@
 1. Phân tích tác động của ngoại ứng tiêu cực đến hiệu quả phân bổ nguồn lực và các biện pháp xử lý của Nhà nước.
 2. Phân tích cơ cấu thu ngân sách nhà nước và các nhân tố ảnh hưởng đến tính bền vững của nguồn thu.
 
-**Câu 3: (2.0 điểm)** Đường cầu về lưu lượng giao thông trên một tuyến đường trong ngày bình thường là Qt = 86.000 – 12p, ngày cao điểm là Qc = 171.000 – 12p. Với Q là số lượt phương tiện qua lại và p là mức phí tính bằng VNĐ. Tuyến đường sẽ tắc nghẽn nếu có quá 96.000 lượt phương tiện qua lại. Khi có tắc nghẽn, chi phí biên của việc sử dụng con đường bắt đầu tăng theo hàm số MC = 2Q’ (Q’ là số lượt phương tiện vượt quá giới hạn gây tắc nghẽn).
+**Câu 3: (2.0 điểm)** Đường cầu về lưu lượng giao thông trên một tuyến đường trong ngày bình thường là Qt = 86.000 – 12p. ngày cao điểm là Qc = 171.000 – 12p. Với Q là số lượt phương tiện qua lại và p là mức phí tính bằng VNĐ. Tuyến đường sẽ tắc nghẽn nếu có quá 96.000 lượt phương tiện qua lại. Khi có tắc nghẽn. chi phí biên của việc sử dụng con đường bắt đầu tăng theo hàm số MC = 2Q’ (Q’ là số lượt phương tiện vượt quá giới hạn gây tắc nghẽn).
 
 a. Ngày thường có cần thu phí không? Tại sao?
 

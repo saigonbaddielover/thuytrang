@@ -16,7 +16,7 @@
 1. Phân tích vai trò của thuế và chi ngân sách trong điều tiết phân phối thu nhập.
 2. Trình bày nguyên nhân bội chi ngân sách, các phương thức tài trợ bội chi và hệ quả kinh tế có thể phát sinh.
 
-**Câu 3: (2.0 điểm)** Đường cầu về lưu lượng giao thông trên một tuyến đường trong ngày bình thường là Qt = 86.000 – 12p, ngày cao điểm là Qc = 171.000 – 12p. Với Q là số lượt phương tiện qua lại và p là mức phí tính bằng VNĐ. Tuyến đường sẽ tắc nghẽn nếu có quá 96.000 lượt phương tiện qua lại. Khi có tắc nghẽn, chi phí biên của việc sử dụng con đường bắt đầu tăng theo hàm số MC = 2Q’ (Q’ là số lượt phương tiện vượt quá giới hạn gây tắc nghẽn).
+**Câu 3: (2.0 điểm)** Đường cầu về lưu lượng giao thông trên một tuyến đường trong ngày bình thường là Qt = 86.000 – 12p. ngày cao điểm là Qc = 171.000 – 12p. Với Q là số lượt phương tiện qua lại và p là mức phí tính bằng VNĐ. Tuyến đường sẽ tắc nghẽn nếu có quá 96.000 lượt phương tiện qua lại. Khi có tắc nghẽn. chi phí biên của việc sử dụng con đường bắt đầu tăng theo hàm số MC = 2Q’ (Q’ là số lượt phương tiện vượt quá giới hạn gây tắc nghẽn).
 
 a. Ngày thường có cần thu phí không? Tại sao?
 
