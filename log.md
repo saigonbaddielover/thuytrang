@@ -294,3 +294,18 @@ Rà soát với ảnh đề và lời giải nguồn trong từng thư mục ori
 - Hai trang đề khớp bản đề-only sau chuẩn hóa. Bản ghép có 7 trang, 16 công thức OMML và 5 dấu đầu dòng trong lời giải.
 
 Xuất PDF tổng hợp trên Mares bằng export_pdf theo thứ tự P1–P4. Đã xem cả 26 trang A4, kiểm lớp văn bản có thể tìm kiếm và font Times New Roman nhúng. Phần công thức dùng thêm Liberation Serif và OpenSymbol khi kết xuất qua LibreOffice Math. Đã dùng qpdf ghi lại bảng tham chiếu PDF bị lỗi sau khi gộp, chạy lại kiểm tra cấu trúc và xác nhận cả 26 trang trùng văn bản và từng pixel ở 150 DPI với bản xuất riêng trước khi gộp. Kiểm bằng LibreOffice và Poppler, chưa kiểm bằng Word desktop. Ảnh original được kiểm bằng SHA-256.
+
+
+## 18/12/2026 - Kiểm chứng nguồn Tài chính công NEU
+
+Đọc 7 ảnh đề và 29 trang PDF lời giải nguồn. Đối chiếu 28 câu với Markdown ở commit 768c05b. Tự tính lại 14 câu định lượng bằng phân số, kiểm phúc lợi và cân bằng cung cầu. Đối chiếu phần chuyên môn với đề cương NHCO1107, các mục đọc được của bài giảng NEU năm 2020 và văn bản ngân sách tương ứng. Chưa có thang chấm chính thức. Chi tiết và nguồn ở [ghi chú kiểm chứng TCC](exams/tcc/research_note.md).
+
+- Đề 1 ca 5 ngày 03/10. Các dữ kiện và đáp số định lượng khớp. Câu 1 và 2 cần chính xác phạm vi bội chi ở chỗ liên hệ Việt Nam.
+- Đề 3 ca 5 ngày 03/10. PDF gốc chỉ có Câu 3 và 4. Phần lý thuyết bổ sung đã được đối chiếu và hai câu định lượng khớp.
+- Đề 3 ca 5 ngày 04/10. Câu 1 ý 4 cần đổi từ Sai sang Đúng và Câu 2 ý 2 thiếu đồ thị. Các đáp số cuối của Câu 3 và 4 khớp. Sửa cách thế số làm tròn và làm rõ giả định ở Câu 1 ý 3.
+- Đề 3 ca 6 ngày 03/10. Các đáp số khớp. Cần làm rõ loại thuế khi bàn công cụ điều tiết độc quyền và thống nhất ký hiệu giá ở Câu 4.
+- Đề 4 ca 5 ngày 04/10. Các đáp số khớp. Cần sửa diễn giải về thời điểm quyết toán, bổ sung ngoại lệ Lorenz và cơ cấu chi, thêm dẫn chứng, dùng số chưa làm tròn ở Câu 3.
+- Đề 6 ca 5 ngày 03/10. Xác nhận Markdown đã sửa đúng hệ số tự do 130.000 của cầu cao điểm và phép trừ gánh nặng thuế. Câu 2 ý 2 còn thiếu tiêu chí linh hoạt trong bài giảng.
+- Đề 6 ca 6 ngày 03/10. Các đáp số khớp. Cần chặt hơn khi nêu thuế Pigou và viện trợ không hoàn lại trong cơ cấu thu.
+
+Lượt này ghi nhận kết quả, phương pháp và nội dung cần hiệu chỉnh. Chưa dựng DOCX hoặc PDF tổng hợp.
