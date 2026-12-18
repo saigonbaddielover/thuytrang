@@ -68,3 +68,162 @@ Chỉ ghi vấn đề và số kiểm tra để review sau; chưa sửa lời gi
 | Tổng TS = Tổng NV cuối quý | 1.252,5 | 1.445 | 1.451 | 1.448 |
 
 Ưu tiên: bổ sung C5 cả 4 đề (12/40 điểm trọng số); sửa lỗi số P1 C4, thiếu HTK P4 C3, nhãn/đơn vị và bước tính thiếu; sau đó rà lý thuyết. Chưa xuất bản.
+
+## Nghiên cứu học liệu bổ sung - 18/12/2026
+
+### 1. Học phần và giáo trình
+
+- A1: https://courses.neu.edu.vn/syllabus/K67/vi/NHTC1120 - đề cương Tài chính doanh nghiệp, 3 tín chỉ, quyết định 628 ngày 18/06/2024. Nội dung lập chỉ mục bao quát toàn bộ nhóm chủ đề của P1-P4. Trang mở trực tiếp chỉ hiện khung động. Đây là mã tham chiếu phù hợp nhất hiện tìm được, không phải mã xác nhận trên đề. Catalog hiển thị Khoa Bảo hiểm; không suy ra đơn vị tổ chức thi.
+- A2: https://courses.neu.edu.vn/syllabus/K64/vi/NHTC1104 và https://courses.neu.edu.vn/syllabus/K66-2024/vi/NHTC1104 - TCDN 1, 3 tín chỉ; bài 1 tổng quan, loại hình, mục tiêu; bài 2 BCTC; seminar 2 thực hành lập BCĐKT, doanh thu, chi phí, BCKQKD (đối chiếu https://courses.neu.edu.vn/syllabus/K66-2024/en/EP02.NHTC1104). Không đồng nhất mã TCDN1 với đề tổng hợp.
+- A3: https://courses.neu.edu.vn/syllabus/K66/vi/NHTC1110 - TCDN2; giáo trình 2016 và slide lecture/seminar của Viện NHTC năm 2023.
+- G1: Vũ Duy Hào, Trần Minh Tuấn, Giáo trình Tài chính doanh nghiệp, NXB ĐHKTQD, 2016; giáo trình chính theo A2/A3, cùng tác giả được A1 chỉ định. Thư mục https://opac.huaf.edu.vn/cgi-bin/koha/opac-detail.pl?biblionumber=9051 . Chưa đọc toàn văn.
+- G2: tái bản 2019, ISBN 9786049465604, https://searchlib.phenikaa-uni.edu.vn/Record/6318/Details ; tái bản lần 2 năm 2023, ISBN 9786043306460, https://lib.qnu.edu.vn/TraCuuTaiLieuTruyenThong2Xem.aspx?intItemID=37739 . Chỉ đọc thư mục; chưa xác nhận lớp dùng bản nào.
+- G3: Ross, Westerfield, Jaffe, Corporate Finance (2003 theo A1, 2010 theo A2); Brigham, Houston, Fundamentals of Financial Management, 12th ed. 2009 theo A2/A3. A3 còn chỉ định Fundamentals of Corporate Finance 2013. Mới xác định danh mục, chưa đọc chương cụ thể.
+- Chưa có slide LMS chính thức, rubric đầy đủ, đáp án/thang chấm đúng bộ đề. Không gán số trang/chương khi chưa đọc sách.
+
+### 2. Nguồn bài tập và phát hiện quan trọng
+
+- B1: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/tai-chinh-doanh-nghiep-1/quan-tri-tai-chinh-doanh-nghiep-tcdn-2023-chien-luoc-va-nguyen-tac/166421002 - đã đọc preview ghi chép sinh viên và đoạn lập chỉ mục. Có biến thể Đại An trùng nhiều dữ kiện P1 C5 (800 vốn, 500 TSCĐ, 200 tồn kho, 770 bán, 400 mua, 20/10 chi phí, 20 khấu hao, 180 tồn cuối). Tuy nhiên tính theo tháng, thuế TNDN 25%, không có cùng khoản dịch vụ; không phải đáp án đề 2025.
+- B2: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/quan-tri-tai-chinh/bai-tap-lap-bctc-lop-qttc/32358753 - đoạn chỉ mục có biến thể P1 và bài tiếp theo vốn 900, TSCĐ 600, tồn 200, tiền 100 giống P2. Chưa xác nhận toàn bộ dữ kiện.
+- B3: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/financial-management/20-bai-tap-tai-chinh-doanh-nghiep/3594625 - đoạn chỉ mục bài An An có VAT dịch vụ, công nợ, khấu hao phân bổ, thuế nộp chậm; khác kỳ và số liệu. Hữu ích đối chiếu cơ chế, không phải đáp án.
+- B4: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/tai-chinh-doanh-nghiep-1/bao-cao-kqkd-va-bang-cdkt-quy-1-tcdn-1/139387027 - đoạn chỉ mục có lời giải Đại An, mẫu BCĐKT, BCKQKD tách giá vốn, chi phí trực tiếp, gián tiếp, khấu hao; có làm tròn và trình bày khác bản nháp. Chưa đủ để khẳng định mẫu bắt buộc.
+- B5: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/kinh-te-vi-mo-1/bai-tap-ke-toan-doanh-nghiep-dai-an-bt-ke-toan-25082025/140717353 - đoạn chỉ mục có phương pháp nhận diện giao dịch và tác động BCTC; nhãn môn không khớp, chỉ dùng bổ trợ.
+- B6: https://letqa.vn/knowledge/tom-tat-chuong-15-quan-tri-tai-chinh-doanh-nghiep-neu/541 - đoạn chỉ mục giải thích ngân quỹ theo thực thu/chi, công nợ chuyển kỳ; nguồn thứ cấp.
+- Các nguồn B không được xác thực bởi NEU; không coi các bản sao cùng bài là chứng cứ độc lập. Chưa tìm được đáp án chính thức trùng bộ P1-P4.
+
+### 3. Ma trận nguồn cần kiểm chứng (20 câu)
+
+| Đề/câu | Chủ đề | Nguồn định hướng | Việc còn thiếu |
+|---|---|---|---|
+| P1/1 | TNHH và cổ phần | A1,A2,G1 | tiêu chí giáo trình |
+| P1/2 | hạn chế NPV | A1,G1,G3 | lập luận theo bài giảng |
+| P1/3 | Gordon/CAPM | A1,G1,G3 | quy ước D0,D1, beta |
+| P1/4 | tỷ số và BCĐKT | A1,A2,G1 | mẫu và công thức |
+| P1/5 | BCTC, ngân quỹ | A2,B1-B6 | mẫu, phân loại chi phí |
+| P2/1 | tỷ số cổ đông | A1,G1 | danh mục ROE,EPS,P/E,cổ tức |
+| P2/2 | nợ và VCSH | A1,G1,G3 | điều kiện lá chắn thuế |
+| P2/3 | WACC | A1,G1,G3 | phí phát hành, trọng số |
+| P2/4 | NPV giao nhau | A1,G1,G3 | nội suy, dấu dòng chênh lệch |
+| P2/5 | BCTC, ngân quỹ | A2,B2-B6 | VAT và TNDN trả sau |
+| P3/1 | tín dụng và trái phiếu | A1,G1 | tiêu chí so sánh |
+| P3/2 | vai trò BCTC | A2,G1,B1 | thuật ngữ và lập luận |
+| P3/3 | IRR | A1,G1,G3 | nội suy, loại trừ |
+| P3/4 | tỷ số và BCĐKT | A1,A2,G1 | công thức và đơn vị |
+| P3/5 | BCTC, ngân quỹ | A2,B3-B6 | VAT trả sau, TNDN trả ngay |
+| P4/1 | BCKQKD và BCLCTT | A2,G1,B1 | kết cấu và cơ sở ghi nhận |
+| P4/2 | mục tiêu QTTC | A2,G1,B1 | giá trị chủ sở hữu |
+| P4/3 | tỷ số và BCĐKT | A1,A2,G1 | công thức và đơn vị |
+| P4/4 | NPV, IRR | A1,G1,G3 | sai số IRR cho trước |
+| P4/5 | BCTC, ngân quỹ | A2,B3-B6 | thuế trả ngay, dịch vụ trả sau |
+
+### 4. Quy tắc và giới hạn
+
+- C5: dữ liệu bản chép hiện tại là cả quý, không nhân 3 theo bài mẫu tháng. VAT theo đề 10%, TNDN 20%, không dùng mức thuế bài mẫu. Doanh thu/chi phí chưa VAT, công nợ và tiền theo giá thanh toán. Vật tư sử dụng = tồn đầu + mua chưa VAT - tồn cuối. Khấu hao không chi tiền; dịch vụ phát sinh ghi chi phí và công nợ dù trả sau. Cụm chi phí gián tiếp chưa kể dịch vụ và khấu hao trong bản chép hỗ trợ cách phân loại hiện tại, nhưng cần đối chiếu ảnh và mẫu giảng viên.
+- Kiểm tra tổng chi phí, lợi nhuận, tiền cuối kỳ và cân đối là cần thiết nhưng không đủ xác nhận đúng rubric. Giữ hai yêu cầu nguyên đề, không tự thêm a/b/c/d.
+- P2 C3 giả định chi phí vốn thành phần không đổi giữa hai cơ cấu; P2 C4 dùng NPV tại 15% để chọn; P3 C3 trả lời theo IRR như đề, kiểm tra thêm NPV; P4 C4 giữ sai số do IRR làm tròn.
+- Trạng thái: đã có bản đồ nguồn và học phần tham chiếu; đủ để tiếp tục nghiên cứu/QA có điều kiện, chưa đủ để tuyên bố 20 câu đã kiểm chứng theo giáo trình. Bốn giai.md hiện là bản nháp. Chưa đọc lại ảnh nguồn trong lượt bổ sung, chưa đọc toàn văn G1/G3, chưa có rubric và chưa hiệu chỉnh lời giải. Không publish trước khi hoàn thành các kiểm tra còn thiếu.
+
+## Kiểm chứng nội dung - lượt 2, 18/12/2026
+
+- Đã xem trực tiếp 4 ảnh đề gốc P1-P4. Header xác nhận hệ từ xa, Viện Ngân hàng tài chính, Bộ môn TCDN, 21/09/2025, 90 phút. C5 cả 4 đề ghi rõ số liệu cả quý; chi phí trực tiếp chưa kể vật tư/khấu hao, gián tiếp chưa kể khấu hao/dịch vụ mua ngoài; VAT khấu trừ, ghi nhận ngay. Do đó phân loại dịch vụ vào gián tiếp có căn cứ trực tiếp từ đề, không còn là giả định tùy ý. P2 C3 cổ tức cuối 2016/2017, định giá đầu 2018; P1 C3 dùng cổ tức vừa trả. P1/P3/P4 bài tỷ số ghi rõ số cuối năm bằng bình quân và 360 ngày. P4 C4 đơn vị triệu đồng, P2 C4 và P3 C3 tỷ đồng. Chưa đối chiếu từng chữ DOCX và chưa đọc lại 15 file lời giải nguồn trong lượt này.
+- B7: https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/quan-tri-tai-chinh/bai-chua-hach-toan-giao-dich/80471388 - đọc đoạn lời chữa: doanh thu 700, VAT đầu ra 70, thu 539, phải thu 231 cho biến thể P1 theo tháng. Chứng cứ bổ trợ phương pháp, không phải đáp án chính thức.
+- A4: https://courses.neu.edu.vn/syllabus/K66-2024/vi/NHTC1120 - đọc nội dung chỉ mục: lecture 2, chương 1 giáo trình chính, loại hình doanh nghiệp, dòng tiền, nguyên tắc và quyết định tài chính.
+- O1: https://openstax.org/books/principles-finance/pages/17-2-the-costs-of-debt-and-equity-capital - đọc công thức Gordon D1/P0+g và CAPM, áp dụng P1 C3, P2 C3.
+- O2: https://openstax.org/books/principles-finance/pages/17-summary - đọc WACC, chi phí nợ sau thuế, lá chắn thuế và rủi ro kiệt quệ tài chính; P2 C2/C3. Phí phát hành P2 trừ khỏi giá thu ròng theo mô hình bài tập; chưa tìm được ví dụ NEU cụ thể.
+- O3: https://openstax.org/books/principles-finance/pages/6-3-liquidity-ratios và https://openstax.org/books/principles-finance/pages/6-summary - đọc công thức thanh toán hiện thời/nhanh, nhóm tỷ số hiệu suất; P1 C4, P2 C1, P3 C4, P4 C3. Kỳ thu tiền dùng 360 theo đề; giả định doanh thu dùng làm cơ sở tính khoản phải thu theo dạng bài.
+- O4: https://openstax.org/books/principles-finance/pages/16-3-internal-rate-of-return-irr-method và https://openstax.org/books/principles-finance/pages/16-key-terms - đọc định nghĩa IRR, điều kiện chấp nhận, NPV, dự án loại trừ, phương pháp chuỗi thay thế/niên kim tương đương. P1 C2, P2 C4, P3 C3, P4 C4. Nội suy chỉ là xấp xỉ; ưu tiên NPV khi xung đột xếp hạng dự án loại trừ.
+- O5: https://openstax.org/books/principles-finance/pages/5-summary - đọc quan hệ BCKQKD, BCĐKT và lợi nhuận giữ lại; P3 C2, P4 C1, C5 cả 4 đề. Nguồn bổ trợ quốc tế, không xác nhận mẫu ngân quỹ NEU.
+- O6: https://openstax.org/books/principles-finance/pages/2-summary - đọc tổng quan loại hình và quan hệ cổ đông/quản lý; không dùng để xác nhận chi tiết pháp lý TNHH Việt Nam. P1 C1, P4 C2, P3 C1 vẫn cần học liệu sát NEU.
+- Trạng thái: đã kiểm chứng trực tiếp dữ kiện ảnh và một phần công thức bằng nguồn học thuật mở. Chưa đủ chứng cứ cho toàn bộ 8 nhóm, chưa có toàn văn giáo trình NEU, mẫu ngân quỹ/rubric chính thức, chưa QA lời giải. Cần đọc tiếp nguồn lý thuyết NEU, kiểm tra lời giải nguồn, đối chiếu bản chép từng chữ và tính độc lập. Không publish.
+
+## Deep dive lượt 3 - 18/12/2026
+
+### Nguồn đọc thêm và căn cứ áp dụng
+
+- A5: https://courses.neu.edu.vn/syllabus/K66-2024/vi/NHTC1120 - nội dung đề cương lập chỉ mục: tuần 3 tổng quan, tuần 5 Lecture 3 BCTC, thuế, phân biệt doanh thu/thu và chi phí/chi, tỷ số; tuần 9-10 Lecture/Seminar 5 huy động và chi phí vốn. Xác nhận phạm vi, không phải toàn văn slide.
+- L1: https://dev.tailieu.vn/doc/bai-giang-tai-chinh-doanh-nghiep-chuong-2-ths-phan-hong-mai-1671265.html - bản sao bài giảng 53 slide của Phan Hồng Mai (NEU), đọc đoạn lập chỉ mục slide 1-4, 14-18: vai trò BCTC, phân biệt chi phí với chi tiền, VAT và công nợ, phân loại khấu hao, vật tư, dịch vụ. Mở trực tiếp lỗi; chưa tải được PDF. Giảng viên có tên trong A5. Áp dụng P3 C2, P4 C1 và C5 cả bốn đề.
+- T1: https://www.quantri123.com/quan-tri-tai-chinh-tx-nhtc01/ - đã mở trang 3052 dòng, đọc các đoạn 76-159, 1147-1160, 1968-1972, 2381-2402, 2471-2500. Tài liệu thứ cấp tập hợp phản hồi trắc nghiệm hệ từ xa, không phải LMS chính thức. Các tham chiếu BG Text do trang ghi, chưa kiểm tra bản gốc. Có lỗi đánh máy và lời giải không nhất quán, không sao chép máy móc.
+  - Dòng 76-117: Gordon với D0, chi phí phát hành tính trên giá thu ròng, WACC sau thuế. Hỗ trợ P1 C3 và P2 C3; công thức số trong ví dụ phù hợp dù văn bản có lỗi dấu ngoặc.
+  - Dòng 136-149: ví dụ nội suy IRR và chọn dự án theo IRR khi đề chỉ định; hỗ trợ P3 C3. Không suy rộng IRR luôn ưu tiên hơn NPV.
+  - Dòng 1147-1154, 2471-2500: phân biệt thu/chi tiền với doanh thu/chi phí, chi phí không xuất quỹ; hỗ trợ C5.
+  - Dòng 1968-1972: mục tiêu giá trị tài sản chủ sở hữu; P4 C2.
+  - Dòng 2381-2402: đòn bẩy và quyền lợi chủ nợ/cổ đông; P2 C2, P3 C1.
+- T2: https://tailieuneu.net/courses/tai-chinh-doanh-nghiep-1/questions - đọc đoạn chỉ mục câu 101-106, 131-136: ROE, EPS dùng số cổ phần bình quân, lợi nhuận giữ lại, chi phí và chi tiền, rủi ro chứng khoán. Nguồn sinh viên, có đáp án sai số (ví dụ câu 102), chỉ dùng nhận diện phạm vi và kiểm tra độc lập.
+- T3: https://fit.neu.edu.vn/scoreup/hoc-phan/tai-chinh-doanh-nghiep-neur-cdn - trang ngân hàng câu hỏi trên tên miền NEU, đọc mô tả 1017 câu/12 chương, chưa đọc ngân hàng đầy đủ; không coi là đáp án bộ đề.
+- G4: https://elib.vnuf.edu.vn/handle/123456789/937?locale=vi - thư mục giáo trình 2002 Lưu Thị Hương, Vũ Duy Hào và cộng sự, có mục PDF 2,38 MB. Chưa tải/đọc, không phải đúng ấn bản 2016/2023.
+- G5: https://thuvien.donga.edu.vn/sach/thong-tin?id=36630 - thư mục bản 2023, 426 trang, ISBN 9786043306460; chỉ metadata.
+
+### Chốt căn cứ và giới hạn theo nhóm
+
+| Nhóm | Căn cứ bổ sung | Kết luận sử dụng |
+|---|---|---|
+| Loại hình DN | A5, O6 | Chưa có nội dung giáo trình Việt Nam cụ thể; giữ tiêu chí nguồn gốc, không cập nhật luật tùy ý |
+| Huy động vốn | A5, T1 | So sánh quyền, nghĩa vụ, chi phí, rủi ro; không tuyệt đối hóa lãi cố định hoặc tài sản bảo đảm |
+| Mục tiêu QTTC | T1, O6 | Giá trị vốn chủ sở hữu, dòng tiền, thời gian và rủi ro |
+| BCTC | L1, O5, T1 | Phân biệt dồn tích và thực thu/chi; báo cáo bổ trợ nhau |
+| Tỷ số | O3, T2 | ROE/EPS có căn cứ; P/E và tỷ suất cổ tức bổ sung nếu phù hợp nguồn gốc, không coi là rubric bắt buộc |
+| Chi phí vốn | T1, O1/O2 | D1 trên giá thu ròng, nợ sau thuế, trọng số theo đề |
+| NPV/IRR | T1, O4 | Nội suy khi đề yêu cầu IRR; NPV ưu tiên khi xung đột với IRR trong lựa chọn loại trừ |
+| C5 | L1, T1, B1-B7, ảnh gốc | Phân loại và cơ chế thuế/công nợ có căn cứ; chưa xác nhận mẫu bảng bắt buộc |
+
+### Điều kiện dừng
+
+Đủ căn cứ bổ trợ để bắt đầu tự giải có điều kiện, không cần đợi toàn văn giáo trình vô hạn. Chưa đủ để tuyên bố khớp rubric NEU. Cần đối chiếu 15 file lời giải nguồn và từng chữ DOCX trước khi chốt; chưa thực hiện ở lượt 3. Chưa tải tài liệu nào, chưa sử dụng Chrome Mares, chưa thay đổi giai.md.
+
+## QA chuyên môn P1 - 18/12/2026
+
+- Đọc lại giai_1.jpg (C1), giai_2.jpg (C4), giai_3.jpg (C3), original/giai.md (C2). Đối chiếu text XML DOCX với ảnh đề đã đọc: dữ kiện, điểm, nội dung câu, bảng và 8 điều kiện C5 phù hợp; chưa kiểm lại nhãn Word hiển thị từng trang trong lượt này.
+- C1 khôi phục các ý chung từ nguồn (đối vốn, cá nhân/tổ chức, quyền chuyển nhượng); giữ trách nhiệm hữu hạn ở phần chung, không lặp bảng. Chưa có toàn văn giáo trình Việt Nam đúng ấn bản.
+- C2 giữ các hạn chế nguồn, sửa diễn giải NPV và điều kiện tuổi thọ, bổ sung nguyên tắc NPV khi loại trừ (O4).
+- C3 tính độc lập bằng phân số: re=11,993333%, Rf=5,693333%, Rm=12,693333%; nguồn làm tròn 12%, 5,7%, 12,7%. Giữ bản nháp chính xác hơn (O1,T1).
+- C4 nguồn nhầm tổng TS 3600 thay vì 3000; nợ 1500, vay dài hạn 500, VCSH 1500. Các bước trước đúng; bảng bản nháp phù hợp (O3).
+- C5 không có nguồn giải. Tính lại bằng phân số: doanh thu 700, VAT 27,5, LNTT 205, LNST 164, tiền 361,5; cân đối 1252,5. Giữ 2 yêu cầu/4 bảng; phân loại chi phí theo ảnh gốc. Mẫu bảng chưa xác nhận rubric NEU.
+- Đã hiệu chỉnh C1/C2, giữ C3-C5. Chưa QA hiển thị/ghép DOCX, chưa ghi log phát hành, chưa commit/push. Hash original kiểm tra OK.
+
+## QA chuyên môn P2-P4 - 18/12/2026
+
+- Đọc lại đủ 8 ảnh lời giải và 3 Markdown nguồn của P2-P4. P2 C1 giữ ROE/EPS đúng trọng tâm nguồn, bỏ P/E và tỷ suất cổ tức tự bổ sung; khôi phục so sánh cùng ngành. C2 khôi phục điều kiện phát hành, giữ phân tích hai mặt. C3 xác nhận WACC 15,1334% và 14,2111%, nguồn so sánh nhầm 14,65%. C4 giữ nội suy 19,48%, chọn B tại 15%; đồ thị nguồn không bắt buộc. C5 tính độc lập: VAT 28, LNTT 220, LNST 176, tiền 489, tổng TS 1445.
+- P3 C1 bổ sung quy mô và tiện ích ngân hàng từ nguồn; giữ sửa các nhận định tuyệt đối. C2 giữ bản nháp; C3 xác nhận nội suy 13,07% và 11,29%, chọn cả hai nếu độc lập, A nếu loại trừ. C4 giữ sửa đơn vị tỷ đồng, tổng TS 3000. C5 tính độc lập: VAT 38, LNTT 270, LNST 216, tiền 444, tổng TS 1451.
+- P4 C1 khôi phục ý chất lượng lợi nhuận; C2 giữ sửa nhãn và mục tiêu giá trị chủ sở hữu; C3 giữ bổ sung tồn kho 700 và đơn vị tỷ đồng; C4 giữ các bước tính bổ sung và quy ước làm tròn CF1 A; C5 tính độc lập: VAT 28, LNTT 245, LNST 196, tiền 579, tổng TS 1448.
+- Căn cứ học thuật theo ma trận A/O/T/L/B ở trên; chưa có rubric chính thức. Đã đọc lại toàn bộ 15 file lời giải nguồn tính cả P1. Chưa đối chiếu từng chữ DOCX P2-P4 trong lượt này, chưa QA hiển thị, chưa ghép hoặc phát hành.
+
+## P1 - giải lại và kiểm tra chéo 18/12/2026
+
+- Đọc lại ảnh đề trực tiếp; 5 câu, dữ kiện C3-C5 khớp bản chép. C1: so sánh cấu trúc sở hữu, trách nhiệm, quyền chuyển nhượng, quản trị và huy động vốn; giữ nội dung nguồn đã rà soát, bổ sung giới hạn thành viên. Căn cứ A2/A5, O6 và lời giải nguồn; chưa có toàn văn giáo trình Việt Nam để xác nhận từng ý.
+- C2: xuất phát từ định nghĩa giá trị hiện tại của dòng tiền, xét quy tắc NPV dương, hạn chế dự báo, chiết khấu, quy mô và tuổi thọ; IRR/PP/PI chỉ bổ trợ, không phủ định tiêu chuẩn NPV. Căn cứ O4.
+- C3: giải bằng Gordon rồi CAPM, kiểm tra ngược bằng phân số chính xác; re=11,993333%, Rf=5,693333%, Rm=12,693333%. Căn cứ O1/T1.
+- C4: dựng lại hệ phương trình từ tỷ số đề cho; kiểm tra ngược thanh toán nhanh 0,5, hiện thời 1,2, kỳ thu 40, hiệu suất TSCĐ 2, nợ/TS 50%. Căn cứ O3. DTT 3600 không phải tổng TS 3000.
+- C5: kiểm tra độc lập bằng sổ giao dịch kép (mỗi giao dịch tổng phát sinh bằng 0), ghi nhận doanh thu, VAT, mua vật tư, công nợ, chi phí, khấu hao, xuất kho, thuế và kết chuyển lợi nhuận. Số dư tiền 361,5, phải thu 231, tồn 180, TSCĐ 480; phải trả 220+27,5, thuế TNDN 41, vốn 800, LNST 164; VAT cuối kỳ 0. Cân đối 1252,5. Căn cứ ảnh gốc, L1/T1/B1-B7. Giữ cấu trúc hai yêu cầu; chưa có mẫu chấm chính thức.
+- Đã đối chiếu bản nháp và hiệu chỉnh C1/C2/C3/C5; C4 giữ nguyên. Đây là kiểm tra chéo sau khi đã biết bản nháp, không phải blind solve. Chỉ sửa P1; bản DOCX ghép tạm trước đó không còn là bản hiện hành, chưa publish.
+
+## P2 - giải lại và kiểm tra chéo 18/12/2026
+
+- Đọc lại ảnh đề P2, xác nhận dữ kiện, thời điểm cổ tức, đơn vị tỷ đồng C4 và triệu đồng C5. C1: xuất phát từ lợi ích cổ đông, chọn ROE/EPS theo nguồn gốc và O3/T2; ROE cao không tự chứng minh cơ cấu vốn tối ưu, EPS không đồng nhất cổ tức. C2: phân tích nghĩa vụ nợ, lá chắn thuế có điều kiện, đòn bẩy, pha loãng và đánh đổi rủi ro; giữ kết luận cơ cấu vốn phù hợp (T1).
+- C3: tính độc lập bằng phân số, g=8%, D1=10,4976, thu ròng 97, ke=18,822268%, kd sau thuế=9,6%, WACC 15,133361% và 14,211134%. Kiểm tra ngược Gordon. Chọn 5:5 với chi phí thành phần không đổi, không suy rộng tăng nợ vô hạn. O1/O2/T1.
+- C4: tính NPV từng dự án và hiệu NPV bằng phân số, chia đôi tìm nghiệm, đối chiếu nội suy 19,48%; chọn B tại 15% theo NPV. Dòng tiền hiệu A-B chỉ đổi dấu một lần khi bỏ CF0=0, nên có duy nhất một nghiệm dương theo biến 1/(1+r). O4. Giữ phương pháp nội suy trong bài làm.
+- C5: kiểm tra giao dịch kép độc lập, từng nghiệp vụ cân bằng; VAT đầu ra 80, đầu vào 52, chưa nộp 28; thuế TNDN 44 chưa nộp; LNST 176, tiền 489, phải thu 176, tồn kho 210, TSCĐ 570; phải trả hàng 275, dịch vụ 22; tổng TS/NV 1445. L1/T1/B1-B7 và điều kiện ảnh đề.
+- Hiệu chỉnh C1-C5 theo kết quả, giữ số liệu đúng. Chưa có rubric/toàn văn giáo trình; kiểm tra chéo sau khi biết bản nháp, không phải blind solve. Chỉ sửa P2 và note, không ghép DOCX.
+
+## P3 - giải lại và kiểm tra chéo 18/12/2026
+
+- Đọc trực tiếp ảnh đề P3, đối chiếu bản chép, xác nhận C3 yêu cầu IRR, C4 đơn vị tỷ đồng, C5 mua hàng đã có VAT và TNDN nộp cuối quý.
+- C1: phân tích bản chất vốn nợ, chủ thể cấp vốn, hợp đồng/chứng khoán, kỳ hạn, điều kiện, chi phí, bảo đảm, giám sát, quy mô, tính linh hoạt. Không tuyệt đối hóa tài sản bảo đảm, kỳ hạn hoặc lãi vay; lá chắn thuế có điều kiện. Căn cứ A5/T1 và nguồn đã đọc; làm rõ hạn mức tín dụng.
+- C2: phân biệt kết quả dồn tích, trạng thái tài sản/nguồn vốn và dòng tiền; không xem lợi nhuận chỉ là con số vô nghĩa. L1/O5/T1; bổ sung giới hạn thông tin của BCKQKD.
+- C3: tính NPV tại 10%/15% bằng phân số, nội suy A 13,071168%, C 11,289080%; chia đôi kiểm tra nghiệm thực A khoảng 12,9877%, C 11,2187%. Cả hai IRR >10%; độc lập chọn cả hai nếu đủ vốn, loại trừ chọn A theo IRR và NPV. Cùng vốn đầu tư/thời hạn; A nhận tiền sớm hơn, hiệu NPV = 1000/(1+r)-1000/(1+r)^3 >0 khi r>0. O4/T1. Giữ nội suy theo cách thi.
+- C4: dựng hệ tỷ số, DTT 3600, TSCĐ 1800, TS 3000, nợ 1500, phải trả 300, tiền 100, tồn kho 700, VCSH 1500; kiểm ngược cả 5 tỷ số bằng phân số. O3. Giữ đơn vị tỷ đồng, bổ sung căn cứ dùng số cuối kỳ.
+- C5: sổ giao dịch kép kiểm tra từng nghiệp vụ và kết chuyển. Mua chưa VAT 500, VAT đầu ra 90, đầu vào 52, còn nợ 38; TNDN 54 đã nộp, số dư 0; LNST 216, tiền 444, phải thu 297, tồn kho 190, TSCĐ 520; phải trả hàng 275, dịch vụ 22; tổng TS/NV 1451. L1/T1/B1-B7 và ảnh đề. Giữ 2 yêu cầu, 4 bảng.
+- Đã hiệu chỉnh P3, giữ kết quả số đúng. Kiểm tra chéo sau khi biết bản nháp, không phải blind solve. Chưa có toàn văn giáo trình/rubric chính thức. Không sửa đề khác, không ghép DOCX.
+
+## P4 - giải lại và kiểm tra chéo 18/12/2026
+
+- Đọc trực tiếp ảnh đề P4; xác nhận C2 là mục tiêu quản trị tài chính (nguồn Markdown nhầm nhãn C1), C3 tỷ đồng, C4 triệu đồng và IRR A 34,83%, C5 cả giá bán/mua đã có VAT, cả hai thuế nộp trong quý.
+- C1: so sánh báo cáo theo cơ sở dồn tích/dòng tiền, kết cấu, chỉ tiêu, ý nghĩa và phương pháp lập; làm rõ giao dịch phi tiền tệ không thuộc dòng tiền. L1/O5/T1.
+- C2: phân biệt lợi nhuận kế toán với giá trị vốn chủ sở hữu, xét thời gian, rủi ro, dòng tiền; khôi phục ý doanh nghiệp công ích/xã hội từ nguồn, không đồng nhất giá trị tài sản kế toán với giá trị chủ sở hữu. O6/T1.
+- C3: dựng hệ tỷ số bằng phân số, kiểm ngược cả 5 điều kiện. DTT 3600, phải thu 400, TS 3000, TSNH 1200, nợ ngắn hạn 1000, tiền 100, tồn kho 700, phải trả 250, VCSH 1500. O3. Giữ bổ sung tồn kho và sửa đơn vị nguồn.
+- C4: đảo phương trình NPV=0 với IRR 34,83%, CF1 A=5999,825...; giả định IRR đã làm tròn và CF nguyên triệu, lấy 6000. Kiểm chứng nghiệm IRR bằng chia đôi; NPV A 1280,99, B 1305,79, IRR B 33,06%. Chênh NPV B-A=3000/121=24,793388...; chọn B dù IRR thấp hơn. Nếu dùng CF suy trực tiếp từ IRR đã cho thì NPV A khoảng 1280,83, kết luận không đổi. O4/T1.
+- C5: kiểm tra từng nghiệp vụ bằng sổ giao dịch kép, DT 900, mua chưa VAT 600, vật tư sử dụng 560, VAT đầu ra 90, đầu vào 62, nộp 28; LNTT 245, TNDN nộp 49, LNST 196, tiền 579, phải thu 99, tồn kho 240, TSCĐ 530; phải trả 330+22, vốn 900, LNST 196; tổng TS/NV 1448. Không còn nợ thuế. L1/T1/B1-B7.
+- Hiệu chỉnh P4; kiểm tra chéo sau khi biết bản nháp, không phải blind solve. Chưa có toàn văn giáo trình/rubric chính thức. Không sửa đề khác, không ghép DOCX. Hoàn tất lượt giải lại 20/20 câu; còn QA tổng thể và log phát hành.
+
+## QA tổng thể Markdown - 18/12/2026
+
+Đọc lại 4 file hiện hành; kiểm tra chéo nhất quán 20 câu, 16 bảng C5, công thức, đơn vị, thuế và kết luận. Script phân số đối chiếu trực tiếp số liệu trong bảng với dữ kiện: 4/4 đạt. Bổ sung giả định chung C5 và ghi chú bình quân P1. Ghi nhật ký theo từng đề trong log.md. Chốt nội dung có điều kiện, chưa QA DOCX/PDF; không coi bản ghép tạm cũ là sản phẩm.
