@@ -45,20 +45,20 @@ $$NPV_A=-6000+\frac{3000}{1+r}+\frac{2500}{(1+r)^2}+\frac{2000}{(1+r)^3}$$
 
 $$NPV_C=-6000+\frac{2000}{1+r}+\frac{2500}{(1+r)^2}+\frac{3000}{(1+r)^3}$$
 
-Chọn hai tỷ suất chiết khấu 10% và 15% sao cho NPV của từng dự án trái dấu.
+Với mỗi dự án, chọn hai tỷ suất chiết khấu gần nhau sao cho NPV trái dấu.
 
-| Dự án | NPV tại 10% | NPV tại 15% |
-|---|---:|---:|
-| A | 296,02 | -185,91 |
-| C | 138,24 | -397,96 |
+| Dự án | Tỷ suất dưới | NPV tại tỷ suất dưới | Tỷ suất trên | NPV tại tỷ suất trên |
+|---|---:|---:|---:|---:|
+| A | 12,98% | 0,7337 | 12,99% | -0,2161 |
+| C | 11,21% | 0,9708 | 11,22% | -0,1426 |
 
 Áp dụng công thức nội suy:
 
 $$IRR=r_1+\frac{NPV_1}{NPV_1-NPV_2}(r_2-r_1)$$
 
-$$IRR_A=10\%+\frac{296,02}{296,02+185,91}(15\%-10\%)\approx13,07\%$$
+$$IRR_A=12,98\%+\frac{0,7337}{0,7337+0,2161}(12,99\%-12,98\%)\approx12,99\%$$
 
-$$IRR_C=10\%+\frac{138,24}{138,24+397,96}(15\%-10\%)\approx11,29\%$$
+$$IRR_C=11,21\%+\frac{0,9708}{0,9708+0,1426}(11,22\%-11,21\%)\approx11,22\%$$
 
 ### a) Các dự án độc lập
 
@@ -66,7 +66,7 @@ Cả hai dự án đều có IRR lớn hơn tỷ suất chiết khấu 10%. Doan
 
 ### b) Các dự án loại trừ
 
-Hai dự án có cùng vốn đầu tư ban đầu và thời hạn. Theo tiêu chuẩn IRR mà đề yêu cầu, chọn dự án A vì IRR của A lớn hơn IRR của C và lớn hơn tỷ suất chiết khấu 10%. Kết quả này cũng phù hợp với tiêu chuẩn NPV tại 10%.
+Hai dự án có cùng vốn đầu tư ban đầu và thời hạn. Theo tiêu chuẩn IRR mà đề yêu cầu, chọn dự án A vì IRR của A lớn hơn IRR của C và lớn hơn tỷ suất chiết khấu 10%. Tại tỷ suất chiết khấu 10%, NPV của A là 296,02 tỷ đồng và NPV của C là 138,24 tỷ đồng, nên tiêu chuẩn NPV cũng cho cùng kết quả.
 
 ## Câu 4
 

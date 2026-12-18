@@ -263,3 +263,34 @@ Nguồn: 4 ảnh đề NEU ngày 21/09/2025, 11 ảnh và 4 Markdown lời giả
 - Dựng lại từ giai.md commit 048cb42; 52 công thức OMML. Khắc phục thay đổi pixel bằng giữ nguyên XML thân đề, styles, numbering, settings, fontTable và dùng pageBreakBefore ở tiêu đề lời giải thay cho section break. Patch thực hiện trong thư mục QA, không sửa pipeline chung.
 - So sánh pixel 7/7 trang đề trước/sau ghép khớp tuyệt đối với baseline DOCX. Kiểm tra trực quan contact sheet 26 trang (P1 7, P2 5, P3 7, P4 7), không thấy tràn; còn trang thưa và bảng tách trang. Font văn bản Times New Roman, PDF còn Liberation Serif/OpenSymbol (công thức; chưa xác minh từng glyph). Chưa xác nhận tuyệt đối nguyên văn ảnh gốc từng dấu câu P2-P4.
 - PDF tổng hợp theo P1-P4, kiểm tra text layer và pixel từng trang bằng export_pdf.py. Đưa 4 DOCX và tcdn.pdf vào repo; giữ nguyên 19 nguồn. Không coi kiểm tra pixel baseline là kiểm chứng nguyên văn ảnh.
+
+
+## 18/12/2026 - Tài chính doanh nghiệp P1–P4
+
+Rà soát với ảnh đề và lời giải nguồn trong từng thư mục original, bản Markdown tại 4cd1b53 và kết quả tính lại theo từng câu. Đề cương NHTC1120 của NEU xác nhận phạm vi học. Bản xem trước giáo trình Vũ Duy Hào và Trần Minh Tuấn (2016) chỉ đủ để đối chiếu phạm vi. Chưa có toàn văn phần cần tra và đáp án hoặc thang chấm chính thức cho bộ đề. Cách kiểm tra và nguồn bổ trợ ghi tại exams/tcdn/research_note.md. [Đề cương NHTC1120](https://courses.neu.edu.vn/syllabus/K66-2024/vi/NHTC1120).
+
+### P1
+
+- Câu 1 đổi cách mô tả thành “đều mang đặc điểm đối vốn” để tránh phân loại tuyệt đối với TNHH hai thành viên trở lên, đồng thời giữ các tiêu chí so sánh.
+- Câu 5 tính lại độc lập bằng sổ giao dịch kép và kiểm chéo biến động tiền theo phương pháp gián tiếp. Khớp 39 ô số gồm LNST 164, tiền cuối quý 361,5 và tổng hai vế 1.252,5 triệu đồng.
+- Hai trang đề khớp bản đề-only sau chuẩn hóa. Bản ghép có 7 trang, 10 công thức OMML và 9 dấu đầu dòng trong lời giải. Giữ phần tính và bảng cân đối ngân quỹ cùng trang.
+
+### P2
+
+- Câu 2 kết luận lựa chọn cơ cấu tài trợ theo chi phí vốn, khả năng trả nợ và rủi ro. Câu 4 thu hẹp khoảng nội suy từ 19%–20% xuống 19,46%–19,47%. Nghiệm tính lại là 19,469400%. Kết quả trình bày là 19,47% thay cho 19,48%. Tại 15%, NPV của A và B lần lượt là 1.168,89 và 1.381,34 tỷ đồng, chọn B.
+- Câu 5 khớp 39 ô số, gồm LNST 176, tiền cuối quý 489 và tổng hai vế 1.445 triệu đồng. Kiểm chéo biến động tiền bằng phương pháp gián tiếp.
+- Trang đề khớp bản đề-only sau chuẩn hóa. Bản ghép có 5 trang, 15 công thức OMML và 4 dấu đầu dòng trong lời giải.
+
+### P3
+
+- Câu 3 thu hẹp khoảng nội suy, cập nhật IRR của A và C từ 13,07% và 11,29% thành 12,99% và 11,22%. NPV ở 10% lần lượt là 296,02 và 138,24 tỷ đồng. Chấp nhận cả hai nếu độc lập và đủ vốn, chọn A nếu loại trừ nhau.
+- Câu 5 khớp 39 ô số, gồm LNST 216, tiền cuối quý 444 và tổng hai vế 1.451 triệu đồng. Kiểm chéo biến động tiền bằng phương pháp gián tiếp.
+- Hai trang đề khớp bản đề-only sau chuẩn hóa. Bản ghép có 7 trang, 11 công thức OMML và 4 dấu đầu dòng trong lời giải. Giữ phần tính và bảng cân đối ngân quỹ cùng trang.
+
+### P4
+
+- Chỉnh trình bày DOCX. Câu 4 kiểm lại giả định CF₁ của A là 6.000 triệu đồng do IRR được làm tròn tới hai chữ số. Dùng giá trị suy trực tiếp 5.999,8253 hoặc giá trị 6.000 đều cho NPV của B lớn hơn tại 10%.
+- Câu 5 khớp 39 ô số, gồm LNST 196, tiền cuối quý 579 và tổng hai vế 1.448 triệu đồng. Kiểm chéo biến động tiền bằng phương pháp gián tiếp.
+- Hai trang đề khớp bản đề-only sau chuẩn hóa. Bản ghép có 7 trang, 16 công thức OMML và 5 dấu đầu dòng trong lời giải.
+
+Xuất PDF tổng hợp trên Mares bằng export_pdf theo thứ tự P1–P4. Đã xem cả 26 trang A4, kiểm lớp văn bản có thể tìm kiếm và font Times New Roman nhúng. Phần công thức dùng thêm Liberation Serif và OpenSymbol khi kết xuất qua LibreOffice Math. Đã dùng qpdf ghi lại bảng tham chiếu PDF bị lỗi sau khi gộp, chạy lại kiểm tra cấu trúc và xác nhận cả 26 trang trùng văn bản và từng pixel ở 150 DPI với bản xuất riêng trước khi gộp. Kiểm bằng LibreOffice và Poppler, chưa kiểm bằng Word desktop. Ảnh original được kiểm bằng SHA-256.

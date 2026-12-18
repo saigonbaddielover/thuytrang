@@ -33,7 +33,7 @@ Phát hành cổ phiếu ra công chúng còn phải đáp ứng các điều ki
 
 Sử dụng nợ có thể tạo lá chắn thuế khi lãi vay được khấu trừ và làm tăng ROE khi tỷ suất sinh lời của tài sản lớn hơn chi phí lãi vay trên cùng cơ sở tính toán. Tuy nhiên, nợ làm phát sinh nghĩa vụ trả lãi, gốc và tăng rủi ro mất khả năng thanh toán.
 
-Doanh nghiệp cần kết hợp nợ và vốn chủ sở hữu để xây dựng cơ cấu vốn hợp lý, giảm chi phí sử dụng vốn và kiểm soát rủi ro tài chính.
+Doanh nghiệp lựa chọn cơ cấu tài trợ phù hợp với chi phí vốn, khả năng trả nợ và mức độ rủi ro tài chính.
 
 ## Câu 3
 
@@ -83,15 +83,15 @@ Dòng tiền chênh lệch giữa dự án A và dự án B:
 
 $$NPV_{A-B}=\frac{1500}{1+r}+\frac{500}{(1+r)^2}-\frac{500}{(1+r)^3}-\frac{1000}{(1+r)^4}-\frac{2000}{(1+r)^5}$$
 
-Chọn tỷ suất chiết khấu 19%, tính được NPV chênh lệch = -19,89.
+Tại tỷ suất chiết khấu 19,46%, NPV chênh lệch xấp xỉ -0,3932.
 
-Chọn tỷ suất chiết khấu 20%, tính được NPV chênh lệch = 21,86.
+Tại tỷ suất chiết khấu 19,47%, NPV chênh lệch xấp xỉ 0,0251.
 
 Nội suy tỷ suất chiết khấu làm NPV chênh lệch bằng 0:
 
-$$r=19\%+\frac{19,89}{19,89+21,86}(20\%-19\%)\approx19,48\%$$
+$$r=19,46\%+\frac{0,3932}{0,3932+0,0251}(19,47\%-19,46\%)\approx19,47\%$$
 
-Vậy tỷ suất chiết khấu làm NPV của hai dự án bằng nhau xấp xỉ 19,48%.
+Vậy tỷ suất chiết khấu làm NPV của hai dự án bằng nhau xấp xỉ 19,47%.
 
 **Lựa chọn dự án tại tỷ suất chiết khấu 15%**
 

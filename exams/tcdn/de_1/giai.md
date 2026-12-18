@@ -5,7 +5,7 @@
 **Giống nhau:**
 
 - Đều chịu sự điều chỉnh của Luật Doanh nghiệp và có tư cách pháp nhân.
-- Đều là công ty đối vốn; thành viên hoặc cổ đông có thể là cá nhân hoặc tổ chức.
+- Đều mang đặc điểm đối vốn. Thành viên, cổ đông có thể là cá nhân hoặc tổ chức.
 - Thành viên, cổ đông có quyền chuyển nhượng vốn theo quy định.
 - Thành viên, cổ đông chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản trong phạm vi vốn góp theo quy định.
 - Đều có thể huy động vốn bằng phát hành trái phiếu khi đáp ứng điều kiện.
